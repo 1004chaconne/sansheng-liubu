@@ -37,6 +37,10 @@ WINDOWS_UNAVAILABLE = {
         "依赖 POSIX shell 的多行脚本校验语义",
     "test_harness_command.py::test_bounded_subprocess_caps_output_and_terminates_timeout":
         "断言 POSIX 会话隔离机制；Windows 用 Job Object（windows_job），机制不同但均正确",
+    "test_general_skills.py::test_general_skill_runner_executes_bash_package_command":
+        "用 bash 执行技能包命令（Windows 无 bash）",
+    "test_general_skills.py::test_general_skill_runner_materializes_folder_package":
+        "pytest 深目录 + 技能包路径超过 Windows 260 字符上限（WinError 206）",
 }
 
 

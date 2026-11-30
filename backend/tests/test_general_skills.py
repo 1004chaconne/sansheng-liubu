@@ -980,6 +980,8 @@ def test_general_skill_archive_publish_and_delete_api(monkeypatch) -> None:
 
     with _test_session() as db:
         _seed_minimal_tenant(db)
+        # 端点用 _admin_user() 直调，身份源要求库里存在该用户行
+        db.add(_admin_user())
         db.add(
             AgentProfile(
                 id="agent_overall", tenant_id="tenant_demo", name="开放广场", is_overall=True
@@ -1138,6 +1140,7 @@ async def test_general_skill_test_modes_share_the_harness_execution(monkeypatch,
 
     with Session(test_engine) as db:
         _seed_minimal_tenant(db)
+        db.add(_admin_user())
         db.add(
             AgentProfile(
                 id="agent_overall",
@@ -1179,7 +1182,11 @@ async def test_general_skill_test_modes_share_the_harness_execution(monkeypatch,
         ).one()
 
     assert captured_requests
-    assert captured_requests[0].message == "/skill weather-harness 北京天气"
+    # 2026-11 起技能测试通道以「资源 ID」作为 slug（见 api/general_skills.py:786），
+    # 不再用可读 slug；这里只校验指令形态与查询内容，不锁死内部 id。
+    message = captured_requests[0].message
+    assert message.startswith("/skill "), message
+    assert message.endswith(" 北京天气"), message
     assert captured_requests[0].message_visibility == "internal"
     assert debug_session.id == captured_requests[0].session_id
     if streaming:
