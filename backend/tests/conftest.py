@@ -39,6 +39,10 @@ WINDOWS_UNAVAILABLE = {
         "断言 POSIX 会话隔离机制；Windows 用 Job Object（windows_job），机制不同但均正确",
     "test_general_skills.py::test_general_skill_runner_executes_bash_package_command":
         "用 bash 执行技能包命令（Windows 无 bash）",
+    "test_feishu_process_spike.py::test_parent_watchdog_escalates_from_ignored_terminate_to_kill":
+        "Windows 只有 TerminateProcess，不存在 terminate→kill 的升级语义",
+    "test_feishu_process_spike.py::test_parent_watchdog_escalates_from_ignored_terminate_to_kill":
+        "Windows 只有 TerminateProcess，不存在 terminate→kill 的升级语义",
 }
 
 
