@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import logging
 import re
@@ -2195,6 +2196,19 @@ def _rank_chunks(
     return [chunk for _score, chunk in scored]
 
 
+def _chunk_content_signature(chunk: KnowledgeChunk) -> str:
+    """正文指纹，用于剔除"同一段话、两个 chunk"的重复命中。
+
+    导入器会把同一段落进「全文桶」和「专题桶」两处，chunk.id 不同但正文一致。
+    只按 id 去重时，同一段话会占掉两个返回名额，并让模型误以为"两处都这么说"。
+    正文为空的片段退回按 id 计，避免把所有空片段折叠成一条。
+    """
+    text = re.sub(r"\s+", " ", (chunk.content or "")).strip()
+    if not text:
+        return f"id:{chunk.id}"
+    return "md5:" + hashlib.md5(text.encode("utf-8")).hexdigest()
+
+
 def _select_diverse_chunk_hits(
     ranked_chunks: list[KnowledgeChunk],
     selected_buckets: list[KnowledgeBucket],
@@ -2203,24 +2217,34 @@ def _select_diverse_chunk_hits(
     if max_chunks <= 0:
         return []
     selected_ids: set[str] = set()
+    used_signatures: set[str] = set()
     diversity_slots = min(len(selected_buckets), max(1, max_chunks - 1))
     for bucket in selected_buckets[:diversity_slots]:
         match = next(
             (
                 chunk
                 for chunk in ranked_chunks
-                if chunk.bucket_id == bucket.id and chunk.id not in selected_ids
+                if chunk.bucket_id == bucket.id
+                and chunk.id not in selected_ids
+                and _chunk_content_signature(chunk) not in used_signatures
             ),
             None,
         )
         if match is not None:
             selected_ids.add(match.id)
+            used_signatures.add(_chunk_content_signature(match))
         if len(selected_ids) >= max_chunks:
             break
     for chunk in ranked_chunks:
         if len(selected_ids) >= max_chunks:
             break
+        if chunk.id in selected_ids:
+            continue
+        signature = _chunk_content_signature(chunk)
+        if signature in used_signatures:
+            continue
         selected_ids.add(chunk.id)
+        used_signatures.add(signature)
     return [chunk for chunk in ranked_chunks if chunk.id in selected_ids]
 
 
