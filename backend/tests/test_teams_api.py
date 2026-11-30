@@ -130,8 +130,8 @@ def _make_task(db: Session, team: Team, *, status: str = "pending") -> TeamTask:
 def _stub_start_wakeup(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """把异步唤醒改成同步收集,避免测试里真的起线程。"""
     started: list[str] = []
-    monkeypatch.setattr(wakeup, "start_wakeup_async", started.append)
-    monkeypatch.setattr(teams_api, "start_wakeup_async", started.append)
+    monkeypatch.setattr(wakeup, "start_wakeup_async", lambda wake_id, *, db=None: started.append(wake_id) or True)
+    monkeypatch.setattr(teams_api, "start_wakeup_async", lambda wake_id, *, db=None: started.append(wake_id) or True)
     return started
 
 
@@ -1422,7 +1422,7 @@ def test_dispatches_abandoned_pending_wake_once(monkeypatch: pytest.MonkeyPatch)
         db.add(wake)
         db.commit()
         started: list[str] = []
-        monkeypatch.setattr(wakeup, "start_wakeup_async", lambda wake_id: started.append(wake_id) or True)
+        monkeypatch.setattr(wakeup, "start_wakeup_async", lambda wake_id, *, db=None: started.append(wake_id) or True)
 
         dispatched = dispatch_pending_wake_events(db, now=utc_now(), grace_seconds=5)
 
