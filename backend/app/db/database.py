@@ -167,6 +167,11 @@ def _migrate_sqlite_skill_schema() -> None:
                 if column_name not in webhook_columns:
                     conn.execute(text(ddl))
 
+        if "mcp_servers" in tables:
+            mcp_columns = {column["name"] for column in inspector.get_columns("mcp_servers")}
+            if "created_by" not in mcp_columns:
+                conn.execute(text("ALTER TABLE mcp_servers ADD COLUMN created_by VARCHAR"))
+
         if "users" in tables:
             user_columns = {column["name"] for column in inspector.get_columns("users")}
             if "role" not in user_columns:

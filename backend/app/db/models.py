@@ -847,6 +847,8 @@ class MCPServer(SQLModel, table=True):
     last_synced_at: Optional[datetime] = None
     capability_scope: str = Field(default="general", index=True)
     enabled: bool = True
+    # 创建者 user id：NULL = 历史遗留/管理员创建（租户公共）；成员创建的只对自己可见可改
+    created_by: Optional[str] = None
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
 

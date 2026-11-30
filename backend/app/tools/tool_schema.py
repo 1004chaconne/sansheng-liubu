@@ -223,6 +223,8 @@ class MCPServerRead(BaseModel):
     enabled: bool
     last_synced_at: Optional[str] = None
     tool_count: int = 0
+    # 创建者 user id：None = 历史遗留/管理员创建（租户公共）
+    created_by: Optional[str] = None
     created_at: str
     updated_at: str
 

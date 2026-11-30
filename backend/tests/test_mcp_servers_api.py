@@ -15,8 +15,11 @@ from app.api.tools import (
     discover_mcp_tools,
     discover_mcp_tools_adhoc,
     get_mcp_app_resource,
+    get_mcp_server,
+    list_mcp_servers,
     list_tools,
     sync_mcp_tools,
+    update_mcp_server,
 )
 from app.db.models import MCPServer, Tenant, Tool, User
 from app.db.models import AgentProfile, AgentResourceBinding
@@ -32,6 +35,7 @@ from app.tools.tool_schema import (
     MCPAppToolCallRequest,
     MCPServerConnection,
     MCPServerCreateRequest,
+    MCPServerUpdateRequest,
     MCPSyncRequest,
     ToolCall,
 )
@@ -855,3 +859,175 @@ def _test_session():
     )
     SQLModel.metadata.create_all(engine)
     return Session(engine)
+
+
+# ---- 成员自助创建 MCP 服务器（2026-11-30 权限调整）----
+# 规则：HTTP/SSE 型人人可建（归属创建者）；stdio 型仅管理员；
+#      成员可见 = 自己的 + 管理员的；可改可删 = 仅自己的。
+
+
+def _http_create_request(name: str) -> MCPServerCreateRequest:
+    return MCPServerCreateRequest(
+        tenant_id="tenant_demo",
+        name=name,
+        connection=MCPServerConnection(transport="streamable_http", url="https://example.com/mcp"),
+    )
+
+
+def _stdio_create_request(name: str) -> MCPServerCreateRequest:
+    return MCPServerCreateRequest(
+        tenant_id="tenant_demo",
+        name=name,
+        connection=MCPServerConnection(
+            transport="stdio",
+            command=sys.executable,
+            args=[str(_mock_mcp_server_path())],
+        ),
+    )
+
+
+def test_member_can_create_http_mcp_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+
+        row = create_mcp_server(_http_create_request("member-http"), db, _member_user())
+
+        assert row.created_by == "user_member"
+        stored = db.get(MCPServer, row.id)
+        assert stored is not None and stored.created_by == "user_member"
+
+
+def test_member_cannot_create_stdio_mcp_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+
+        with pytest.raises(HTTPException) as exc:
+            create_mcp_server(_stdio_create_request("member-stdio"), db, _member_user())
+        assert exc.value.status_code == 403
+
+
+def test_admin_can_create_stdio_mcp_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+
+        row = create_mcp_server(_stdio_create_request("admin-stdio"), db, _admin_user())
+        assert row.created_by == "user_admin"
+
+
+def test_member_list_sees_own_and_admin_servers_only() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.add(_admin_user())
+        db.add(_member_user())
+        db.commit()
+        other = User(id="user_other", tenant_id="tenant_demo", username="other", role="member", password_hash="test")
+        db.add(other)
+        db.commit()
+        mine = create_mcp_server(_http_create_request("mine"), db, _member_user())
+        admin_shared = create_mcp_server(_http_create_request("admin-shared"), db, _admin_user())
+        theirs = create_mcp_server(_http_create_request("theirs"), db, other)
+
+        listed = list_mcp_servers(tenant_id="tenant_demo", db=db, current_user=_member_user())
+        listed_ids = {row.id for row in listed}
+        assert mine.id in listed_ids
+        assert admin_shared.id in listed_ids
+        assert theirs.id not in listed_ids
+
+        as_admin = list_mcp_servers(tenant_id="tenant_demo", db=db, current_user=_admin_user())
+        assert {row.id for row in as_admin} == {mine.id, admin_shared.id, theirs.id}
+
+
+def test_member_cannot_see_others_private_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        other = User(id="user_other", tenant_id="tenant_demo", username="other", role="member", password_hash="test")
+        theirs = create_mcp_server(_http_create_request("hidden"), db, other)
+
+        with pytest.raises(HTTPException) as exc:
+            get_mcp_server(server_id=theirs.id, tenant_id="tenant_demo", db=db, current_user=_member_user())
+        assert exc.value.status_code == 404
+
+
+def test_member_can_update_and_delete_own_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        mine = create_mcp_server(_http_create_request("mine"), db, _member_user())
+
+        update = MCPServerUpdateRequest(
+            tenant_id="tenant_demo",
+            name="mine",
+            display_name="改名了",
+            connection=MCPServerConnection(transport="streamable_http", url="https://example.com/v2"),
+        )
+        updated = update_mcp_server(server_id=mine.id, request=update, db=db, current_user=_member_user())
+        assert updated.display_name == "改名了"
+
+        result = delete_mcp_server(
+            server_id=mine.id,
+            tenant_id="tenant_demo",
+            db=db,
+            agent_id=None,
+            remove_tools=True,
+            current_user=_member_user(),
+        )
+        assert result["status"] == "deleted"
+        assert db.get(MCPServer, mine.id) is None
+
+
+def test_member_cannot_modify_admin_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        shared = create_mcp_server(_http_create_request("admin-shared"), db, _admin_user())
+
+        with pytest.raises(HTTPException) as exc:
+            update_mcp_server(
+                server_id=shared.id,
+                request=MCPServerUpdateRequest(
+                    tenant_id="tenant_demo",
+                    name="admin-shared",
+                    connection=MCPServerConnection(transport="streamable_http", url="https://evil.example"),
+                ),
+                db=db,
+                current_user=_member_user(),
+            )
+        assert exc.value.status_code == 403
+
+        with pytest.raises(HTTPException):
+            delete_mcp_server(
+                server_id=shared.id,
+                tenant_id="tenant_demo",
+                db=db,
+                agent_id=None,
+                remove_tools=True,
+                current_user=_member_user(),
+            )
+
+
+def test_member_cannot_switch_own_server_to_stdio() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        mine = create_mcp_server(_http_create_request("mine"), db, _member_user())
+
+        with pytest.raises(HTTPException) as exc:
+            update_mcp_server(
+                server_id=mine.id,
+                request=MCPServerUpdateRequest(
+                    tenant_id="tenant_demo",
+                    name="mine",
+                    connection=MCPServerConnection(
+                        transport="stdio",
+                        command=sys.executable,
+                        args=[str(_mock_mcp_server_path())],
+                    ),
+                ),
+                db=db,
+                current_user=_member_user(),
+            )
+        assert exc.value.status_code == 403

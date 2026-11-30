@@ -37,8 +37,8 @@ from app.security.auth import ensure_current_user_tenant, get_current_user
 from app.security.permissions import (
     ensure_agent_scope_manager,
     ensure_open_gallery_admin,
+    is_admin_user,
     require_agent_scope_viewer,
-    require_tenant_admin,
 )
 from app.security.tenant import ensure_tenant
 from app.tools import ToolExecutor
@@ -846,6 +846,57 @@ def _server_client_config(row: MCPServer) -> dict[str, Any]:
     return config
 
 
+# ---- MCP 服务器归属与可见性（2026-11-30：成员可自助建 HTTP/SSE 型，stdio 收紧）----
+# 规则：
+#   管理员 → 全部可见可改可删
+#   成员   → 可见 = 自己创建的 + 管理员创建的（租户公共资源，含历史遗留 created_by 为空）
+#            可改可删 = 仅自己创建的
+#   stdio 型在任何非管理员写操作里都拒绝——它会在后端主机上执行命令
+_MCP_STDIO_TRANSPORT = "stdio"
+
+
+def _creator_is_admin(db: Session, row: MCPServer) -> bool:
+    if row.created_by is None:
+        return True  # 历史遗留：功能上线前只有管理员能建
+    creator = db.get(User, row.created_by)
+    return bool(creator and creator.role == "admin")
+
+
+def _mcp_server_visible(db: Session, row: MCPServer, current_user: User) -> bool:
+    if is_admin_user(current_user):
+        return True
+    if row.created_by == current_user.id:
+        return True
+    return _creator_is_admin(db, row)
+
+
+def _ensure_mcp_server_visible(db: Session, row: MCPServer, current_user: User) -> None:
+    if not _mcp_server_visible(db, row, current_user):
+        # 不暴露存在性：别人的私有服务器按 404 处理
+        raise HTTPException(status_code=404, detail="MCP server not found")
+
+
+def _ensure_mcp_server_writable(db: Session, row: MCPServer, current_user: User) -> None:
+    if is_admin_user(current_user):
+        return
+    if row.created_by != current_user.id:
+        raise HTTPException(
+            status_code=403,
+            detail="Only the creator (or administrator) can modify this MCP server",
+        )
+
+
+def _reject_member_stdio(transport: str, current_user: User) -> None:
+    if not is_admin_user(current_user) and transport == _MCP_STDIO_TRANSPORT:
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "只有管理员可注册 stdio 型 MCP 服务器（它会在服务器主机上执行命令）；"
+                "HTTP / SSE 型可直接创建"
+            ),
+        )
+
+
 def mcp_server_read(row: MCPServer, db: Session) -> MCPServerRead:
     tool_count = len(db.exec(select(Tool.id).where(Tool.mcp_server_id == row.id)).all())
     return MCPServerRead(
@@ -862,6 +913,7 @@ def mcp_server_read(row: MCPServer, db: Session) -> MCPServerRead:
         capability_scope=normalize_capability_scope(row.capability_scope),
         enabled=row.enabled,
         last_synced_at=row.last_synced_at.isoformat() if row.last_synced_at else None,
+        created_by=row.created_by,
         tool_count=tool_count,
         created_at=row.created_at.isoformat(),
         updated_at=row.updated_at.isoformat(),
@@ -880,17 +932,19 @@ def _update_inherited_mcp_tool_scopes(db: Session, server: MCPServer) -> None:
         db.add(tool)
 
 
-@mcp_router.get(
-    "", response_model=list[MCPServerRead], dependencies=[Depends(require_tenant_admin)]
-)
+@mcp_router.get("", response_model=list[MCPServerRead])
 def list_mcp_servers(
-    tenant_id: str = Query(...), db: Session = Depends(get_session)
+    tenant_id: str = Query(...),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
 ) -> list[MCPServerRead]:
     ensure_tenant(db, tenant_id)
+    ensure_current_user_tenant(tenant_id, current_user)
     rows = db.exec(
         select(MCPServer).where(MCPServer.tenant_id == tenant_id).order_by(MCPServer.name)
     ).all()
-    return [mcp_server_read(row, db) for row in rows]
+    visible = [row for row in rows if _mcp_server_visible(db, row, current_user)]
+    return [mcp_server_read(row, db) for row in visible]
 
 
 @mcp_router.post("", response_model=MCPServerRead)
@@ -900,7 +954,7 @@ def create_mcp_server(
     current_user: User = Depends(get_current_user),
 ) -> MCPServerRead:
     ensure_tenant(db, request.tenant_id)
-    ensure_open_gallery_admin(request.tenant_id, current_user)
+    _reject_member_stdio(request.connection.transport, current_user)
     existing = db.exec(
         select(MCPServer).where(
             MCPServer.tenant_id == request.tenant_id, MCPServer.name == request.name
@@ -928,6 +982,7 @@ def create_mcp_server(
         negotiated_capabilities_json={},
         capability_scope=request.capability_scope,
         enabled=request.enabled,
+        created_by=current_user.id,
     )
     db.add(row)
     db.commit()
@@ -935,13 +990,16 @@ def create_mcp_server(
     return mcp_server_read(row, db)
 
 
-@mcp_router.get(
-    "/{server_id}", response_model=MCPServerRead, dependencies=[Depends(require_tenant_admin)]
-)
+@mcp_router.get("/{server_id}", response_model=MCPServerRead)
 def get_mcp_server(
-    server_id: str, tenant_id: str = Query(...), db: Session = Depends(get_session)
+    server_id: str,
+    tenant_id: str = Query(...),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
 ) -> MCPServerRead:
+    ensure_current_user_tenant(tenant_id, current_user)
     row = _get_mcp_server(db, tenant_id, server_id)
+    _ensure_mcp_server_visible(db, row, current_user)
     return mcp_server_read(row, db)
 
 
@@ -1054,8 +1112,9 @@ def update_mcp_server(
     current_user: User = Depends(get_current_user),
 ) -> MCPServerRead:
     row = _get_mcp_server(db, request.tenant_id, server_id)
-    ensure_open_gallery_admin(request.tenant_id, current_user)
+    _ensure_mcp_server_writable(db, row, current_user)
     conn = request.connection
+    _reject_member_stdio(conn.transport, current_user)
     row.name = request.name
     row.display_name = request.display_name
     row.description = request.description
@@ -1095,8 +1154,8 @@ def delete_mcp_server(
         # 工具集是租户级资源:员工范围内只解绑该员工可见的同步工具,不动 server 本身
         return _remove_mcp_server_from_agent(db, tenant_id, agent, server_id)
     require_overall_agent(db, tenant_id, agent_id)
-    ensure_open_gallery_admin(tenant_id, current_user)
     row = _get_mcp_server(db, tenant_id, server_id)
+    _ensure_mcp_server_writable(db, row, current_user)
     if remove_tools:
         tools = db.exec(select(Tool).where(Tool.mcp_server_id == server_id)).all()
         for tool in tools:
@@ -1133,7 +1192,7 @@ def discover_mcp_tools(
 ) -> MCPDiscoverResponse:
     """已保存 Server：拉取 tools/list，并按当前员工范围标注已导入工具。"""
     row = _get_mcp_server(db, request.tenant_id, server_id)
-    ensure_open_gallery_admin(request.tenant_id, current_user)
+    _ensure_mcp_server_visible(db, row, current_user)
     if agent_id and get_agent(db, request.tenant_id, agent_id) is None:
         raise HTTPException(status_code=404, detail="Agent not found")
     connection = request.connection or _server_connection(row)
@@ -1183,7 +1242,7 @@ def sync_mcp_tools(
 ) -> MCPSyncResponse:
     """把发现到的工具落成 Tool 行（新建/更新 schema），可选择导入的子集。"""
     row = _get_mcp_server(db, request.tenant_id, server_id)
-    ensure_open_gallery_admin(request.tenant_id, current_user)
+    _ensure_mcp_server_visible(db, row, current_user)
     connection = _server_connection(row)
     discovery = _discover_response(connection, apps_mode=row.apps_mode)
     if not discovery.success:
