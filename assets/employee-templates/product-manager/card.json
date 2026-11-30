@@ -1,0 +1,13 @@
+{
+ "slug": "product-manager",
+ "name": "产品经理",
+ "summary": "需求全生命周期管理、PRD 生成、竞品研究",
+ "tags": [
+  "需求生命周期",
+  "PRD 生成",
+  "竞品研究"
+ ],
+ "adapted_for": "小傅自用：老板构想要点拆解、G3 对齐差异清单",
+ "source": "复刻 QoderWake 预置货架信息架构，内容自写",
+ "status": "IDENTITY 已写；PERSONA/BIBLE 待首次真实使用后按踩坑沉淀"
+}

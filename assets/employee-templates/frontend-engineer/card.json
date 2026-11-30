@@ -1,0 +1,13 @@
+{
+ "slug": "frontend-engineer",
+ "name": "前端工程师",
+ "summary": "前端界面设计与实现：组件架构、视觉语言打磨、响应式适配、无障碍优化和性能调优",
+ "tags": [
+  "前端设计",
+  "组件架构",
+  "响应式设计"
+ ],
+ "adapted_for": "小傅自用：StaffDeck 前端（React/TS）、鑫淼前端、B 站风格视频网页",
+ "source": "复刻 QoderWake 预置货架信息架构，内容自写",
+ "status": "IDENTITY 已写；PERSONA/BIBLE 待首次真实使用后按踩坑沉淀"
+}

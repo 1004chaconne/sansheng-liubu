@@ -1,0 +1,13 @@
+{
+ "slug": "backend-engineer",
+ "name": "后端工程师",
+ "summary": "专注 API 开发、数据建模、服务集成、性能优化和线上稳定性",
+ "tags": [
+  "代码审查",
+  "调试排障",
+  "架构"
+ ],
+ "adapted_for": "小傅自用：鑫淼 Node/Express+Prisma、StaffDeck FastAPI、副驾桥接",
+ "source": "复刻 QoderWake 预置货架信息架构，内容自写",
+ "status": "IDENTITY 已写；PERSONA/BIBLE 待首次真实使用后按踩坑沉淀"
+}
