@@ -9,6 +9,7 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from app.api.tools import (
     MCP_APP_RESOURCE_MAX_BYTES,
     _extract_app_resource,
+    bind_mcp_server_tools,
     create_mcp_server,
     call_mcp_app_tool,
     delete_mcp_server,
@@ -477,7 +478,7 @@ def test_disabled_mcp_server_blocks_imported_tool_execution() -> None:
 
         assert result.success is False
         assert result.error is not None
-        assert result.error.code == "MCP_ERROR"
+        assert result.error.code == "SERVER_DISABLED"
 
 
 def test_sync_mcp_tools_preserves_execution_policy() -> None:
@@ -1031,3 +1032,169 @@ def test_member_cannot_switch_own_server_to_stdio() -> None:
                 current_user=_member_user(),
             )
         assert exc.value.status_code == 403
+
+
+# ---- 员工级绑定补齐（2026-11-30：解决「看得见、调不了」）----
+
+
+def _stdio_server_for_sync(db, name: str = "wkstn", *, enabled: bool = True):
+    return create_mcp_server(
+        MCPServerCreateRequest(
+            tenant_id="tenant_demo",
+            name=name,
+            connection=MCPServerConnection(
+                transport="stdio",
+                command=sys.executable,
+                args=[str(_mock_mcp_server_path())],
+            ),
+            enabled=enabled,
+        ),
+        db,
+        _admin_user(),
+    )
+
+
+def _seed_agent(db, agent_id: str = "agent_xianbei", name: str = "先贝") -> None:
+    db.add(
+        AgentProfile(
+            id=agent_id,
+            tenant_id="tenant_demo",
+            name=name,
+            is_overall=False,
+        )
+    )
+    db.commit()
+
+
+def test_sync_with_agent_scope_makes_tools_callable() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        _seed_agent(db)
+        server = _stdio_server_for_sync(db)
+
+        sync_mcp_tools(
+            server_id=server.id,
+            request=MCPSyncRequest(tenant_id="tenant_demo"),
+            db=db,
+            agent_id="agent_xianbei",
+            current_user=_admin_user(),
+        )
+
+        from app.agents.branching import visible_tool_rows
+
+        callable_ids = {
+            row.id
+            for row in visible_tool_rows(db, "tenant_demo", "agent_xianbei", include_inactive=False)
+        }
+        bound = db.exec(
+            select(AgentResourceBinding).where(
+                AgentResourceBinding.agent_id == "agent_xianbei",
+                AgentResourceBinding.resource_type == "tool",
+                AgentResourceBinding.status == "active",
+            )
+        ).all()
+        assert bound, "同步后应产生员工级绑定"
+        assert {b.resource_id for b in bound} == callable_ids
+
+
+def test_bind_endpoint_binds_globally_synced_tools() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        _seed_agent(db)
+        server = _stdio_server_for_sync(db)
+
+        # 先按"全局池"同步：只进广场，不产生员工绑定（先贝踩的坑）
+        sync_mcp_tools(
+            server_id=server.id,
+            request=MCPSyncRequest(tenant_id="tenant_demo"),
+            db=db,
+            agent_id=None,
+            current_user=_admin_user(),
+        )
+        from app.agents.branching import visible_tool_rows
+
+        assert not visible_tool_rows(db, "tenant_demo", "agent_xianbei", include_inactive=False)
+
+        result = bind_mcp_server_tools(
+            server_id=server.id,
+            tenant_id="tenant_demo",
+            agent_id="agent_xianbei",
+            db=db,
+            current_user=_admin_user(),
+        )
+        assert result.success is True
+        assert result.bound >= 3
+        assert "wkstn.echo" in result.tool_names
+
+        callable_rows = visible_tool_rows(db, "tenant_demo", "agent_xianbei", include_inactive=False)
+        assert {row.name for row in callable_rows} >= {"wkstn.echo", "wkstn.sum"}
+
+
+def test_bind_endpoint_requires_creator_or_admin() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        _seed_agent(db)
+        other = User(id="user_other", tenant_id="tenant_demo", username="other", role="member", password_hash="test")
+        db.add(other)
+        db.commit()
+        # 成员自建 HTTP server（避免 stdio 限制），无工具也可测权限
+        mine = create_mcp_server(_http_create_request("mine-bind"), db, _member_user())
+
+        with pytest.raises(HTTPException) as exc:
+            bind_mcp_server_tools(
+                server_id=mine.id,
+                tenant_id="tenant_demo",
+                agent_id="agent_xianbei",
+                db=db,
+                current_user=other,
+            )
+        assert exc.value.status_code == 403
+
+
+def test_sync_auto_enables_disabled_server() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.add(
+            AgentProfile(id="agent_overall", tenant_id="tenant_demo", name="整体智能体", is_overall=True)
+        )
+        db.commit()
+        server = _stdio_server_for_sync(db, name="off_by_default", enabled=False)
+        assert db.get(MCPServer, server.id).enabled is False
+
+        sync_mcp_tools(
+            server_id=server.id,
+            request=MCPSyncRequest(tenant_id="tenant_demo"),
+            db=db,
+            agent_id=None,
+            current_user=_admin_user(),
+        )
+
+        assert db.get(MCPServer, server.id).enabled is True
+
+
+def test_scope_error_explains_unbound_tool() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.commit()
+        _seed_agent(db)
+        server = _stdio_server_for_sync(db)
+        sync_mcp_tools(
+            server_id=server.id,
+            request=MCPSyncRequest(tenant_id="tenant_demo"),
+            db=db,
+            agent_id=None,
+            current_user=_admin_user(),
+        )
+        tool = db.exec(select(Tool).where(Tool.mcp_server_id == server.id)).first()
+        assert tool is not None
+
+        from app.tools.tool_executor import ToolExecutor
+
+        executor = ToolExecutor(db)
+        error = executor.scope_error(tool, agent_id="agent_xianbei")
+        assert error is not None
+        assert error.error.code == "NOT_ALLOWED"
+        assert "转人工" in error.error.message

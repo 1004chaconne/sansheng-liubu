@@ -282,3 +282,13 @@ class MCPSyncResponse(BaseModel):
     updated: list[str] = Field(default_factory=list)
     removed: list[str] = Field(default_factory=list)
     error: Optional[ToolError] = None
+
+
+class MCPServerBindResponse(BaseModel):
+    """把一个 MCP 工具集的全部工具绑定到指定员工（解决「看得见调不了」）。"""
+
+    success: bool
+    server_id: str
+    agent_id: str
+    bound: int
+    tool_names: list[str] = Field(default_factory=list)

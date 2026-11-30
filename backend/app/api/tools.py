@@ -64,6 +64,7 @@ from app.tools.tool_schema import (
     MCPServerUpdateRequest,
     MCPSyncRequest,
     MCPSyncResponse,
+    MCPServerBindResponse,
     ToolBucketRead,
     ToolCall,
     ToolCreateRequest,
@@ -1252,6 +1253,9 @@ def sync_mcp_tools(
     row.negotiated_capabilities_json = dict(discovery.server_capabilities)
     row.last_synced_at = utc_now()
     row.updated_at = utc_now()
+    # 同步 = 明确要把这个工具集装进来：顺带把工具集启用，避免"同步成功但工具全部停用"的暗坑
+    if not row.enabled:
+        row.enabled = True
 
     selected = set(request.tool_names or [])
     existing = _server_tools_by_leaf_name(db, server_id)
@@ -1345,6 +1349,56 @@ def sync_mcp_tools(
     db.add(row)
     db.commit()
     return MCPSyncResponse(success=True, imported=imported, updated=updated, removed=[])
+
+
+@mcp_router.post("/{server_id}/bind", response_model=MCPServerBindResponse)
+def bind_mcp_server_tools(
+    server_id: str,
+    tenant_id: str = Query(...),
+    agent_id: str = Query(...),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+) -> MCPServerBindResponse:
+    """把工具集下的全部工具绑定到指定员工。
+
+    存在的原因（2026-11-30 实测）：管理员在全局池同步工具集时，只写"广场"绑定，
+    员工的提示词里能看到这些工具（列表走 include_inactive），但 runtime 只认
+    员工级绑定（AgentResourceBinding, status=active），于是每次调用都
+    NOT_ALLOWED ——「看得见、调不了」。本接口是那条断链的正式补齐入口。
+    """
+    row = _get_mcp_server(db, tenant_id, server_id)
+    _ensure_mcp_server_writable(db, row, current_user)
+    agent = get_agent(db, tenant_id, agent_id)
+    if not agent:
+        raise HTTPException(status_code=404, detail="Agent not found")
+    if agent.is_overall:
+        raise HTTPException(status_code=400, detail="整体智能体走广场绑定，不需要员工级绑定")
+
+    tools = db.exec(
+        select(Tool).where(Tool.tenant_id == tenant_id, Tool.mcp_server_id == server_id)
+    ).all()
+    creator_metadata = user_creator_metadata(current_user)
+    for tool in tools:
+        ensure_private_resource_binding(
+            db,
+            tenant_id,
+            agent.id,
+            "tool",
+            tool.id,
+            "active",
+            metadata_json=creator_metadata,
+            revive=True,
+        )
+    if not row.enabled:
+        row.enabled = True
+    db.commit()
+    return MCPServerBindResponse(
+        success=True,
+        server_id=server_id,
+        agent_id=agent.id,
+        bound=len(tools),
+        tool_names=[tool.name for tool in tools],
+    )
 
 
 def _discover_response(

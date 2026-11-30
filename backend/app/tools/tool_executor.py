@@ -131,10 +131,25 @@ class ToolExecutor:
         """Same local resource restrictions before synchronous and deferred transport."""
         if not tool.enabled:
             return self._error(tool.name, "DISABLED", "工具当前未启用。")
+        if tool.mcp_server_id:
+            server = self.db.get(MCPServer, tool.mcp_server_id)
+            if server is not None and not server.enabled:
+                # 说清是"工具集被停用"，别让模型以为是数据没有/去找文件
+                return self._error(
+                    tool.name,
+                    "SERVER_DISABLED",
+                    "该工具所在的工具集已停用（启用工具集后可用）。不要用命令行或沙箱去找数据，"
+                    "改用其他已启用的工具，或转人工。",
+                )
         if agent_id and tool.id not in {
             row.id for row in visible_tool_rows(self.db, tool.tenant_id, agent_id, include_inactive=False)
         }:
-            return self._error(tool.name, "NOT_ALLOWED", "当前员工未启用该工具。")
+            return self._error(
+                tool.name,
+                "NOT_ALLOWED",
+                "该工具尚未绑定到当前员工。不要用命令行或沙箱到文件系统里找数据；"
+                "请改用本员工已绑定的等价工具，或转人工处理。",
+            )
         if active_skill_id and tool.allowed_skills_json and active_skill_id not in tool.allowed_skills_json:
             return self._error(tool.name, "NOT_ALLOWED", "当前技能不允许调用该工具。")
         return None
