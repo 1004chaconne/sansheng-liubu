@@ -81,6 +81,9 @@ class ToolRead(BaseModel):
     mcp_server_id: Optional[str] = None
     capability_scope: CapabilityScope
     enabled: bool
+    # 运行期是否真的能被当前作用域调用（绑定 active + 工具与工具集都启用）。
+    # 与执行期 scope_error 同一判定，避免"看得见、调不了"。
+    executable: bool = True
     metadata: dict[str, Any] = Field(default_factory=dict)
     created_at: str
     updated_at: str

@@ -133,7 +133,9 @@ const TRANSPORT_OPTIONS: { value: MCPTransport; label: string; hint: string }[] 
 
 export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {}) {
   const [rows, setRows] = useState<ToolRead[]>([]);
-  const [agentId, setAgentId] = useState(readEmployeeScope);
+  const [agentId, setAgentId] = useState(
+    () => new URLSearchParams(window.location.search).get('agent_id') || readEmployeeScope(),
+  );
   const [isOverallAgent, setIsOverallAgent] = useState(true);
   const [agentScopeLoaded, setAgentScopeLoaded] = useState(false);
   const [bucketFilter, setBucketFilter] = useState('__all__');
@@ -164,6 +166,16 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
   const canOpenCreateMenu = canManageCurrentScope;
 
   const agentQuery = agentId ? `&agent_id=${encodeURIComponent(agentId)}` : '';
+  // 作用域必须显式：URL 带 agent_id，刷新/转发/从员工档案跳转都不会丢。
+  useEffect(() => {
+    const current = searchParams.get('agent_id') || '';
+    if ((agentId || '') === current) return;
+    const next = new URLSearchParams(searchParams);
+    if (agentId) next.set('agent_id', agentId);
+    else next.delete('agent_id');
+    setSearchParams(next, { replace: true });
+  }, [agentId, searchParams, setSearchParams]);
+
   const load = () => {
     if (!agentScopeLoaded) {
       setRows([]);
@@ -436,7 +448,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
     if (!sourceAgentId) return [];
     try {
       const sourceRows = await api.get<ToolRead[]>(
-        `/api/enterprise/tools?tenant_id=${TENANT_ID}&agent_id=${encodeURIComponent(sourceAgentId)}`,
+        `/api/enterprise/tools?tenant_id=${TENANT_ID}&agent_id=${encodeURIComponent(sourceAgentId)}&include_mine=1`,
       );
       const enabledRows = sourceRows.filter((item) => item.enabled);
       setImportSourceTools(enabledRows);
@@ -773,6 +785,9 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
         <StatusBadge tone={row.tool_type === 'mcp' || row.tool_type === 'a2a' ? 'blue' : 'gray'}>{row.tool_type === 'mcp' ? 'MCP' : row.tool_type === 'a2a' ? 'A2A' : 'HTTP'}</StatusBadge>
         <CapabilityScopeBadge value={row.capability_scope} />
         <StatusBadge tone={row.enabled ? 'green' : 'gray'}>{row.enabled ? '已启用' : '已停用'}</StatusBadge>
+        {row.enabled && row.executable === false && (
+          <StatusBadge tone="orange">未绑定当前员工</StatusBadge>
+        )}
       </div>
       <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-[#858b9c]">
         {row.method} · {row.url}

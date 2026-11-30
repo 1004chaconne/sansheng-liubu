@@ -1198,3 +1198,76 @@ def test_scope_error_explains_unbound_tool() -> None:
         assert error is not None
         assert error.error.code == "NOT_ALLOWED"
         assert "转人工" in error.error.message
+
+
+# ---- 三套口径统一 + 广场复制补自建工具（2026-11-30）----
+
+
+def test_list_tools_marks_server_disabled_tool_not_executable() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.add(AgentProfile(id="agent_overall", tenant_id="tenant_demo", name="整体智能体", is_overall=True))
+        db.commit()
+        server = _stdio_server_for_sync(db, name="toggleme")
+        sync_mcp_tools(
+            server_id=server.id,
+            request=MCPSyncRequest(tenant_id="tenant_demo"),
+            db=db,
+            agent_id=None,
+            current_user=_admin_user(),
+        )
+        rows = list_tools(tenant_id="tenant_demo", bucket=None, agent_id=None, db=db, current_user=_admin_user())
+        assert all(row.executable for row in rows), "启用状态下应全部可调用"
+
+        # 停用工具集：仍列出（便于重新启用），但标为不可调用
+        db.get(MCPServer, server.id).enabled = False
+        db.commit()
+        rows = list_tools(tenant_id="tenant_demo", bucket=None, agent_id=None, db=db, current_user=_admin_user())
+        toggle = [row for row in rows if row.mcp_server_id == server.id]
+        assert toggle and all(not row.executable for row in toggle)
+
+
+def test_list_tools_include_mine_adds_self_built_server_tools() -> None:
+    with _test_session() as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        db.add(AgentProfile(id="agent_overall", tenant_id="tenant_demo", name="整体智能体", is_overall=True))
+        db.add(_member_user())
+        db.commit()
+        server = create_mcp_server(_http_create_request("mine-tools"), db, _member_user())
+        db.add(
+            Tool(
+                id="tool_mine_1",
+                tenant_id="tenant_demo",
+                name="mine-tools.hello",
+                tool_type="mcp",
+                method="POST",
+                url="mcp://mine/hello",
+                mcp_server_id=server.id,
+                config_json={"tool": "hello"},
+                enabled=True,
+            )
+        )
+        db.commit()
+
+        # 未进广场：普通列表看不到
+        plain = list_tools(
+            tenant_id="tenant_demo", bucket=None, agent_id=None, db=db, current_user=_member_user()
+        )
+        assert all(row.id != "tool_mine_1" for row in plain)
+
+        # include_mine=1：当前用户自建工具集下的工具补进来（广场复制要用）
+        with_mine = list_tools(
+            tenant_id="tenant_demo", bucket=None, agent_id=None, db=db,
+            include_mine=True, current_user=_member_user(),
+        )
+        assert any(row.id == "tool_mine_1" for row in with_mine)
+
+        # 别人看不到
+        other = User(id="user_other2", tenant_id="tenant_demo", username="other2", role="member", password_hash="test")
+        db.add(other)
+        db.commit()
+        others = list_tools(
+            tenant_id="tenant_demo", bucket=None, agent_id=None, db=db,
+            include_mine=True, current_user=other,
+        )
+        assert all(row.id != "tool_mine_1" for row in others)

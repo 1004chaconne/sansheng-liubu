@@ -428,6 +428,8 @@ export type ToolRead = {
   allowed_skills: string[];
   mcp_server_id?: string | null;
   enabled: boolean;
+  /** 运行期是否真的能被当前作用域调用（绑定 active + 工具与工具集都启用） */
+  executable?: boolean;
   metadata?: Record<string, unknown>;
   created_at: string;
   updated_at: string;

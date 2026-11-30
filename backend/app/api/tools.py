@@ -120,7 +120,9 @@ class CodexA2AAdapterRead(BaseModel):
     token_configured: bool
 
 
-def tool_read(row: Tool, metadata: dict[str, Any] | None = None) -> ToolRead:
+def tool_read(
+    row: Tool, metadata: dict[str, Any] | None = None, *, executable: bool = True
+) -> ToolRead:
     config = dict(row.config_json or {})
     return ToolRead(
         id=row.id,
@@ -142,6 +144,7 @@ def tool_read(row: Tool, metadata: dict[str, Any] | None = None) -> ToolRead:
         mcp_server_id=row.mcp_server_id,
         capability_scope=normalize_capability_scope(row.capability_scope),
         enabled=row.enabled,
+        executable=executable,
         metadata=dict(metadata or {}),
         created_at=row.created_at.isoformat(),
         updated_at=row.updated_at.isoformat(),
@@ -153,12 +156,53 @@ def list_tools(
     tenant_id: str = Query(...),
     bucket: str | None = Query(default=None),
     agent_id: str | None = Query(default=None),
+    include_mine: bool = False,  # 额外包含当前用户自建工具集下的工具（广场复制用）
     db: Session = Depends(get_session),
+    current_user: User | None = Depends(get_current_user),
 ) -> list[ToolRead]:
+    if isinstance(current_user, User):
+        ensure_current_user_tenant(tenant_id, current_user)
     ensure_tenant(db, tenant_id)
     rows = _visible_tool_rows(db, tenant_id, bucket, agent_id)
+
+    # 「广场复制」的缺口：自建工具集若只在私有作用域里，来源列表看不到。
+    # include_mine=1 时补上当前用户自建服务器下的工具（管理员则补全部自建服务器）。
+    if include_mine and isinstance(current_user, User):
+        seen = {row.id for row in rows}
+        mine_servers = db.exec(
+            select(MCPServer).where(MCPServer.tenant_id == tenant_id)
+        ).all()
+        allowed_server_ids = {
+            server.id
+            for server in mine_servers
+            if is_admin_user(current_user) or server.created_by == current_user.id
+        }
+        if allowed_server_ids:
+            extra = db.exec(
+                select(Tool).where(
+                    Tool.tenant_id == tenant_id,
+                    Tool.mcp_server_id.in_(allowed_server_ids),
+                )
+            ).all()
+            for row in extra:
+                if row.id in seen:
+                    continue
+                if bucket and bucket != "__all__" and row.bucket != bucket:
+                    continue
+                rows.append(row)
+                seen.add(row.id)
+            rows.sort(key=lambda row: (row.bucket or "", row.name))
+
+    # 与执行期 scope_error 同一判定：什么"真的能调"
+    executable_ids = {
+        row.id
+        for row in visible_tool_rows(db, tenant_id, agent_id, include_inactive=False)
+    }
     metadata_by_id = resource_binding_metadata(db, tenant_id, agent_id, "tool")
-    return [tool_read(row, metadata_by_id.get(row.id)) for row in rows]
+    return [
+        tool_read(row, metadata_by_id.get(row.id), executable=row.id in executable_ids)
+        for row in rows
+    ]
 
 
 @router.get(
