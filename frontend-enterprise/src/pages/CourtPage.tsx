@@ -5,24 +5,24 @@ import EmployeeAvatar from '../components/EmployeeAvatar';
 import { loadEmployeeDirectory } from '../api/employee-directory';
 import { EnterpriseRoute } from '../enums/routes';
 import type { AgentProfileRead } from '../types';
-import { applyTheme, readTheme, THEMES, type ThemeKey } from '../lib/theme';
+import { ministryOf as classifyMinistry } from '../lib/six-ministries';
+import { ThemeSwitcher } from '../components/ThemeSwitcher';
 
 type Ministry = {
   slug: string;
-  name: string;
+  name: '吏部' | '户部' | '礼部' | '兵部' | '刑部' | '工部';
   duty: string;
   motto: string;
-  keywords: string[];
 };
 
-/** 六部：把现有员工按职能归入衙门，不改后端数据 */
+/** 六部展示信息；员工归口只使用 six-ministries.ts 的唯一映射。 */
 const MINISTRIES: Ministry[] = [
-  { slug: 'li', name: '吏部', duty: '人事', motto: '掌任免、考绩、名籍', keywords: ['人事', '招聘', '考绩', '培训', '员工'] },
-  { slug: 'hu', name: '户部', duty: '财务', motto: '掌钱粮、账册、度支', keywords: ['财务', '商务', '采购', '报价', '成本', '结算'] },
-  { slug: 'li2', name: '礼部', duty: '宾客', motto: '掌宾客、教化、礼仪', keywords: ['行政', '市场', '销售', '渠道', '客服', '知识'] },
-  { slug: 'bing', name: '兵部', duty: '军务', motto: '掌调度、征发、驿传', keywords: ['单证', '项目', '调度', '运输', '物流', '订舱', '报关'] },
-  { slug: 'xing', name: '刑部', duty: '法务', motto: '掌刑名、律令、审计', keywords: ['法务', '合规', '审计', '风控', '合同'] },
-  { slug: 'gong', name: '工部', duty: '营造', motto: '掌百工、技艺、器用', keywords: ['IT', '研发', '技术', '工程', '数据', '运维'] },
+  { slug: 'li', name: '吏部', duty: '人事', motto: '掌任免、考绩、名籍' },
+  { slug: 'hu', name: '户部', duty: '财务', motto: '掌钱粮、账册、度支' },
+  { slug: 'li2', name: '礼部', duty: '宾客', motto: '掌宾客、教化、礼仪' },
+  { slug: 'bing', name: '兵部', duty: '军务', motto: '掌调度、征发、驿传' },
+  { slug: 'xing', name: '刑部', duty: '法务', motto: '掌刑名、律令、审计' },
+  { slug: 'gong', name: '工部', duty: '营造', motto: '掌百工、技艺、器用' },
 ];
 
 const ZH_MONTH = ['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'];
@@ -36,22 +36,19 @@ function chineseDate(d: Date): string {
   return `${ZH_MONTH[d.getMonth()]}月${ZH_DAY[d.getDate() - 1]}`;
 }
 
+export function courtMinistrySlug(agent: Pick<AgentProfileRead, 'name' | 'description'>): string {
+  const ministry = classifyMinistry(`${agent.name} ${agent.description || ''}`);
+  return MINISTRIES.find((item) => item.name === ministry)?.slug ?? 'shangshu';
+}
+
 function ministryOf(agent: AgentProfileRead): string {
-  const text = `${agent.name} ${agent.description || ''}`;
-  const hit = MINISTRIES.find((m) => m.keywords.some((k) => text.includes(k)));
-  return hit ? hit.slug : 'shangshu';
+  return courtMinistrySlug(agent);
 }
 
 export default function CourtPage({ onLogout }: { onLogout?: () => void }) {
   const navigate = useNavigate();
   const [agents, setAgents] = useState<AgentProfileRead[]>([]);
   const [loading, setLoading] = useState(true);
-  const [theme, setTheme] = useState<ThemeKey>(readTheme);
-
-  const switchTheme = (key: ThemeKey) => {
-    applyTheme(key);
-    setTheme(key);
-  };
 
   useEffect(() => {
     // 不用 AbortController：loadEmployeeDirectory 带共享缓存，取消会连累其他消费者。
@@ -106,27 +103,7 @@ export default function CourtPage({ onLogout }: { onLogout?: () => void }) {
               <div className="mt-[6px] text-[11px] tracking-[0.16em] text-muted-foreground">
                 在朝 {seatedCount} 员 · {loading ? '点卯中' : `${groups.filter((g) => g.members.length > 0).length} 部有人`}
               </div>
-              <div className="mt-[12px] flex items-center justify-end gap-[6px]">
-                {THEMES.map((t) => (
-                  <button
-                    key={t.key}
-                    type="button"
-                    onClick={() => switchTheme(t.key)}
-                    title={`${t.label} · ${t.hint}`}
-                    className={`flex items-center gap-[5px] rounded-[2px] border px-[7px] py-[3px] text-[10.5px] transition-colors ${
-                      theme === t.key
-                        ? 'border-[var(--accent)] text-foreground'
-                        : 'border-transparent text-muted-foreground hover:border-border'
-                    }`}
-                  >
-                    <span
-                      className="size-[9px] rounded-[1px] border"
-                      style={{ background: t.swatch, borderColor: t.ring }}
-                    />
-                    {t.label}
-                  </button>
-                ))}
-              </div>
+              <ThemeSwitcher className="mt-[12px] justify-end" />
             </div>
           </div>
 
