@@ -50,3 +50,4 @@ Use the single-context documentation layout. See `docs/agents/domain.md`.
 - **踩坑清单**：`经验_踩坑清单_2026-11-30.md` —— 动 SOP / 工具 / 知识库 / 数据库之前先通读，别把已踩过的坑再踩一遍。
 - **数字员工资产**：`assets/wenxuansi/` —— 4 员工 / 3 SOP / 9 技能 / 7 知识库 / 18 工具。导入用 `python scripts/import_wenxuansi_assets.py`（自动备份、幂等、冲突改名），导出用 `scripts/export_wenxuansi_assets.py`。该目录**未脱敏，不得外发**。
 - **工作文档**：`docs-work/` —— 能力说明书、差距与三方案、工程介绍、应收整改清单、文选司采集规程、平台使用说明书。
+- **员工搭建器 skill**：`skills/staffdeck-employee-builder/` —— 普通账号可全程完成的建员工流程（问诊→建员工→挂库/SOP→HTTP 工具+绑定→真实任务验收）。安装：复制到 `~/.workbuddy/skills/`。
