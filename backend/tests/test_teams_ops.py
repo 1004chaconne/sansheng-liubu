@@ -96,14 +96,17 @@ def test_member_needs_input_escalates_with_question(monkeypatch: pytest.MonkeyPa
 
         assert finished.status == "done"
         db.refresh(task)
-        assert task.status == "escalated"
+        # 2026-11-26 方案 B：needs_input 不进 escalated（escalated 不在 open_tasks_summary 会沉底），
+        # 改走 review，人答完 TL 用 rework 带回成员。
+        assert task.status == "review"
         assert task.report_json["needs_input"] is True
         assert "合同文本" in task.report_json["full_reply"]
         events = _events(db, task.id, "task_needs_input")
         assert len(events) == 1
         assert "合同文本" in events[0].payload_json["question"]
-        # 不触发 TL 验收唤醒
-        assert _pending_wakes(db, "task_report") == []
+        # 方案 B 的配套：进 review 之后必须唤醒 TL 去问人，否则「等待」就沉底了
+        pending = _pending_wakes(db, "task_report")
+        assert len(pending) == 1
 
 
 def test_member_concurrency_config_fallback() -> None:
