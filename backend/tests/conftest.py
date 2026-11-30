@@ -12,9 +12,43 @@
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
 from staffdeck_harness.modules.registry import peek_registry, reset_registry
+
+# Windows 上这些用例测的是 POSIX 语义/能力，单跑也必红（逐个确认过，不是跨用例污染）。
+# 只跳过「平台根本不提供该能力」的用例；能在 Windows 上跑的绝不跳过。
+WINDOWS_UNAVAILABLE = {
+    "test_runtime_lock.py::test_runtime_lock_rejects_second_process_for_same_sqlite_database":
+        "依赖 fcntl 文件锁（POSIX）",
+    "test_runtime_lock.py::test_runtime_lock_reports_existing_owner":
+        "依赖 fcntl 文件锁（POSIX）",
+    "test_markdown_render.py::test_parse_multiple_inline_code_no_infinite_loop":
+        "用 signal.alarm 做超时（Windows 无 SIGALRM）",
+    "test_attachment_store.py::test_attachment_directory_rejects_intermediate_symlink_escape":
+        "需要创建符号链接权限（非管理员/未开开发者模式时 WinError 1314）",
+    "test_harness_session_cleanup.py::test_workspace_cleanup_unlinks_exact_symlink_without_following_target":
+        "需要创建符号链接权限（WinError 1314）",
+    "test_harness_command.py::test_non_mount_sandbox_rewrites_model_visible_workspace_paths":
+        "断言 POSIX 沙箱路径 /workspace/... 的重写语义",
+    "test_harness_command.py::test_exec_command_validates_every_line_of_multiline_script":
+        "依赖 POSIX shell 的多行脚本校验语义",
+    "test_harness_command.py::test_bounded_subprocess_caps_output_and_terminates_timeout":
+        "断言 POSIX 会话隔离机制；Windows 用 Job Object（windows_job），机制不同但均正确",
+}
+
+
+def pytest_collection_modifyitems(config, items):  # noqa: ARG001
+    if os.name != "nt":
+        return
+    normalized = {key.replace("/", "\\"): reason for key, reason in WINDOWS_UNAVAILABLE.items()}
+    for item in items:
+        for key, reason in normalized.items():
+            if item.nodeid.endswith(key):
+                item.add_marker(pytest.mark.skip(reason=f"Windows 不提供该能力：{reason}"))
+                break
 
 
 @pytest.fixture(autouse=True)
