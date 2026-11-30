@@ -11,6 +11,7 @@ export enum EnterpriseRoute {
   Memories = '/enterprise/memories',
   Feedback = '/enterprise/feedback',
   Channels = '/enterprise/channels',
+  WechatDrafts = '/enterprise/wechat-drafts',
   Knowledge = '/enterprise/knowledge',
   GeneralSkills = '/enterprise/general-skills',
   Skills = '/enterprise/skills',

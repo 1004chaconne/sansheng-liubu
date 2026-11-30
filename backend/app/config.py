@@ -55,6 +55,11 @@ class Settings(BaseSettings):
     # "releases" = frontend-enterprise, "business" = staffdeck business SPA.
     staffdeck_ui_variant: str = "releases"
     wechat_ilink_base_url: str = "https://ilinkai.weixin.qq.com"
+    wechatvibe_enabled: bool = False
+    wechatvibe_base_url: str = ""
+    wechatvibe_http_token: str = ""
+    wechatvibe_connect_timeout_seconds: float = 2.0
+    wechatvibe_read_timeout_seconds: float = 10.0
     channel_delivery_poll_seconds: float = 1.0
     channel_delivery_max_attempts: int = 8
     public_api_enabled: bool = True

@@ -41,6 +41,7 @@ import AccountsPage from "./pages/AccountsPage";
 import AgentsPage from "./pages/AgentsPage";
 import CourtPage from "./pages/CourtPage";
 import ChannelsPage from "./pages/ChannelsPage";
+import WechatDraftWorkbench from "./pages/channels/WechatDraftWorkbench";
 import ChatPage from "./pages/chat/ChatPage";
 import ChatGalleryPage from "./pages/chat/ChatGalleryPage";
 import DashboardPage from "./pages/dashboard/DashboardPage";
@@ -694,9 +695,15 @@ function Shell({
                 }
               />
               <Route
-                path="/enterprise/channels"
+                path={EnterpriseRoute.Channels}
                 element={
                   <ChannelsPage currentUser={auth.user} onLogout={onLogout} />
+                }
+              />
+              <Route
+                path={EnterpriseRoute.WechatDrafts}
+                element={
+                  <WechatDraftWorkbench currentUser={auth.user} onLogout={onLogout} />
                 }
               />
               <Route

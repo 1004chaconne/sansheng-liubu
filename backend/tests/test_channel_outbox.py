@@ -193,6 +193,27 @@ def test_public_api_session_returns_through_api_without_channel_delivery() -> No
         assert db.exec(select(ChannelDelivery)).all() == []
 
 
+def test_wechat_draft_session_never_stages_channel_delivery() -> None:
+    engine = _test_engine()
+    with Session(engine) as db:
+        db.add(Tenant(id="tenant_demo", name="Demo"))
+        draft_session = ChatSession(
+            id="session_wechat_draft",
+            tenant_id="tenant_demo",
+            agent_id="agent_1",
+            channel="wechat_draft",
+        )
+        message = _assistant_message("session_wechat_draft", "msg_wechat_draft")
+        db.add(draft_session)
+        db.add(message)
+        db.commit()
+
+        stage_channel_delivery(db, draft_session, message)
+        db.commit()
+
+        assert db.exec(select(ChannelDelivery)).all() == []
+
+
 def test_skill_test_session_returns_through_debug_stream_without_channel_delivery() -> None:
     engine = _test_engine()
     with Session(engine) as db:

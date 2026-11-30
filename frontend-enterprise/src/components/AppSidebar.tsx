@@ -73,6 +73,7 @@ const PRIMARY_NAV: NavItem[] = [
   { route: EnterpriseRoute.Agents, label: '我的数字员工', Icon: IconAgents },
   { route: EnterpriseRoute.Teams, label: '我的团队', Icon: IconTeams },
   { route: EnterpriseRoute.Channels, label: '渠道接入', Icon: IconGlobe },
+  { route: EnterpriseRoute.WechatDrafts, label: '微信草稿', Icon: IconChatBubble },
 ];
 
 const PROFILE_NAV: NavItem[] = [

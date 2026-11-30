@@ -51,6 +51,7 @@ from app.scheduled_tasks.worker import start_background_worker, stop_background_
 from app.tools.a2a_recovery import recover_a2a_client_tasks
 from app.teams.sweeper import start_timeout_sweeper, stop_timeout_sweeper
 from app.version import app_version
+from app.wechat_drafts.router import router as wechat_drafts_router
 
 logger = logging.getLogger(__name__)
 
@@ -170,6 +171,7 @@ app.include_router(channels.router)
 from app.channels.execution_scope import router as channel_scope_router
 app.include_router(channel_scope_router)
 app.include_router(wechat_kf.router)
+app.include_router(wechat_drafts_router)
 app.include_router(teams.router, dependencies=[Depends(module_policy("team", use_endpoints=("tl_chat_endpoint", "create_team_task_endpoint")))])
 app.include_router(teams.threads_router)
 app.include_router(tools.router, dependencies=[Depends(module_policy("tool", use_endpoints=("test_tool", "probe_tool")))])
