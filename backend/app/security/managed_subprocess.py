@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import os
 import signal
+
+# Windows 没有 SIGKILL：用 SIGTERM 兜底，避免强杀路径直接 AttributeError
+_terminate_signal = getattr(signal, "SIGKILL", signal.SIGTERM)
 import subprocess
 from contextlib import suppress
 from dataclasses import dataclass, field
@@ -283,7 +286,7 @@ def _terminate_process_tree(proc: subprocess.Popen[Any], platform_name: str) -> 
     except subprocess.TimeoutExpired:
         if platform_name != "nt":
             with suppress(ProcessLookupError, PermissionError):
-                os.killpg(proc.pid, signal.SIGKILL)
+                os.killpg(proc.pid, _terminate_signal)
         with suppress(OSError):
             proc.kill()
         with suppress(subprocess.TimeoutExpired):

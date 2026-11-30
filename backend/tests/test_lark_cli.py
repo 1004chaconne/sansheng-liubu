@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import stat
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -299,7 +300,7 @@ _FAKE_BINARY = r'''#!/usr/bin/env python3
 import json, os, sys
 
 args = sys.argv[1:]
-home = os.environ["HOME"]
+home = os.environ.get("HOME") or os.environ.get("USERPROFILE") or ""
 if "--help" in args or "-h" in args:
     # 模拟真实 CLI：help 文本携带 Risk 分级与 --as 说明（动态裁决依据）。
     joined = " ".join(args)
@@ -370,12 +371,29 @@ def db() -> Session:
         yield session
 
 
+def _write_fake_cli(tmp_path: Path) -> Path:
+    """写一个可执行的假 lark CLI。
+
+    POSIX 直接写带 shebang 的脚本；Windows 上没有可执行的解释器行，
+    必须包一层 .cmd，否则 subprocess 会报 WinError 193。
+    """
+    if os.name == "nt":
+        script = tmp_path / "fake-lark-cli.py"
+        script.write_text(_FAKE_BINARY, encoding="utf-8")
+        wrapper = tmp_path / "fake-lark-cli.cmd"
+        wrapper.write_text(
+            '@echo off\r\n"%s" "%s" %%*\r\n' % (sys.executable, script),
+            encoding="ascii",
+        )
+        return wrapper
+    binary = _write_fake_cli(tmp_path)
+    return binary
+
+
 @pytest.fixture()
 def lark_env(monkeypatch, tmp_path: Path, db: Session):
     monkeypatch.setenv("ULTRARAG_DATA_DIR", str(tmp_path / "data"))
-    binary = tmp_path / "fake-lark-cli"
-    binary.write_text(_FAKE_BINARY, encoding="utf-8")
-    binary.chmod(0o755)
+    binary = _write_fake_cli(tmp_path)
     monkeypatch.setattr(service, "ensure_lark_cli", lambda: binary)
     monkeypatch.setattr(
         service, "get_settings", lambda: Settings(lark_cli_enabled=True)
@@ -401,9 +419,7 @@ def lark_env_unbound(monkeypatch, tmp_path: Path, db: Session):
     """无渠道绑定、无 settings 凭据的环境：验证对话内配置路径。"""
 
     monkeypatch.setenv("ULTRARAG_DATA_DIR", str(tmp_path / "data"))
-    binary = tmp_path / "fake-lark-cli"
-    binary.write_text(_FAKE_BINARY, encoding="utf-8")
-    binary.chmod(0o755)
+    binary = _write_fake_cli(tmp_path)
     monkeypatch.setattr(service, "ensure_lark_cli", lambda: binary)
     monkeypatch.setattr(
         service, "get_settings", lambda: Settings(lark_cli_enabled=True)
@@ -1151,12 +1167,19 @@ def test_audit_arguments_redact_secret_flag_values() -> None:
 def test_background_failure_reports_output_tail(tmp_path: Path) -> None:
     from app.lark_cli import background
 
-    binary = tmp_path / "failing-cli"
-    binary.write_text(
-        "#!/usr/bin/env python3\nimport sys\nprint('boom: cannot create app')\nsys.exit(2)\n",
-        encoding="utf-8",
-    )
-    binary.chmod(0o755)
+    payload = "#!/usr/bin/env python3\nimport sys\nprint('boom: cannot create app')\nsys.exit(2)\n"
+    if os.name == "nt":
+        script = tmp_path / "failing-cli.py"
+        script.write_text(payload, encoding="utf-8")
+        binary = tmp_path / "failing-cli.cmd"
+        binary.write_text(
+            '@echo off\r\n"%s" "%s" %%*\r\n' % (sys.executable, script),
+            encoding="ascii",
+        )
+    else:
+        binary = tmp_path / "failing-cli"
+        binary.write_text(payload, encoding="utf-8")
+        binary.chmod(0o755)
     home = tmp_path / "home"
     home.mkdir()
     status = background.config_init_new_status(binary, home)

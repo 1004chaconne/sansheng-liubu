@@ -12,6 +12,9 @@ import json
 import os
 import re
 import signal
+
+# Windows 没有 SIGKILL：用 SIGTERM 兜底，避免强杀路径直接 AttributeError
+_terminate_signal = getattr(signal, "SIGKILL", signal.SIGTERM)
 import stat
 import subprocess
 import sys
@@ -166,7 +169,7 @@ def process_environment(home: Path) -> dict[str, str]:
 def _kill_process_tree(process: subprocess.Popen[str]) -> None:
     if os.name == "posix":
         try:
-            os.killpg(process.pid, signal.SIGKILL)
+            os.killpg(process.pid, _terminate_signal)
             return
         except (ProcessLookupError, PermissionError):
             pass

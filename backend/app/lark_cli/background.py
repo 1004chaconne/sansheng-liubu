@@ -14,6 +14,9 @@ import contextlib
 import os
 import re
 import signal
+
+# Windows 没有 SIGKILL：用 SIGTERM 兜底，避免强杀路径直接 AttributeError
+_terminate_signal = getattr(signal, "SIGKILL", signal.SIGTERM)
 import subprocess
 import threading
 import time
@@ -206,9 +209,9 @@ def _kill_pid(pid: int) -> None:
         return
     if os.name == "posix":
         try:
-            os.killpg(pid, signal.SIGKILL)
+            os.killpg(pid, _terminate_signal)
             return
         except (ProcessLookupError, PermissionError):
             pass
     with contextlib.suppress(OSError):
-        os.kill(pid, signal.SIGKILL)
+        os.kill(pid, _terminate_signal)
