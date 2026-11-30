@@ -60,6 +60,10 @@ def test_manager_reconciles_pause_resume_revision_and_shutdown(tmp_path) -> None
                 tenant_id="tenant_a",
                 agent_id="agent_a",
                 channel="feishu",
+                # 飞书管理器只拉起「配置齐全」的绑定（凭据 + app_id + bot 身份），
+                # 空壳绑定会被门控跳过——这些用例测的是调度，不是配置校验。
+                credentials_enc="enc:test",
+                config_json={"app_id": "cli_test", "bot_open_id": "ou_test"},
                 status="active",
                 config_revision=4,
             )
@@ -111,6 +115,10 @@ def test_manager_keeps_tracking_binding_when_stop_times_out(tmp_path) -> None:
                 tenant_id="tenant_a",
                 agent_id="agent_a",
                 channel="feishu",
+                # 飞书管理器只拉起「配置齐全」的绑定（凭据 + app_id + bot 身份），
+                # 空壳绑定会被门控跳过——这些用例测的是调度，不是配置校验。
+                credentials_enc="enc:test",
+                config_json={"app_id": "cli_test", "bot_open_id": "ou_test"},
                 status="active",
                 config_revision=1,
             )
@@ -152,6 +160,10 @@ def test_manager_writes_disconnected_truth_and_accepts_backoff_as_stopped(tmp_pa
                 tenant_id="tenant_a",
                 agent_id="agent_a",
                 channel="feishu",
+                # 飞书管理器只拉起「配置齐全」的绑定（凭据 + app_id + bot 身份），
+                # 空壳绑定会被门控跳过——这些用例测的是调度，不是配置校验。
+                credentials_enc="enc:test",
+                config_json={"app_id": "cli_test", "bot_open_id": "ou_test"},
                 status="active",
                 config_revision=1,
             )
@@ -191,6 +203,10 @@ def test_pause_starts_stop_without_consuming_wait_deadline(tmp_path) -> None:
                 tenant_id="tenant_a",
                 agent_id="agent_a",
                 channel="feishu",
+                # 飞书管理器只拉起「配置齐全」的绑定（凭据 + app_id + bot 身份），
+                # 空壳绑定会被门控跳过——这些用例测的是调度，不是配置校验。
+                credentials_enc="enc:test",
+                config_json={"app_id": "cli_test", "bot_open_id": "ou_test"},
                 status="active",
                 config_revision=1,
             )
@@ -226,6 +242,10 @@ def test_connected_writeback_is_revision_fenced_in_single_update(tmp_path) -> No
                 tenant_id="tenant_a",
                 agent_id="agent_a",
                 channel="feishu",
+                # 飞书管理器只拉起「配置齐全」的绑定（凭据 + app_id + bot 身份），
+                # 空壳绑定会被门控跳过——这些用例测的是调度，不是配置校验。
+                credentials_enc="enc:test",
+                config_json={"app_id": "cli_test", "bot_open_id": "ou_test"},
                 status="active",
                 connected=False,
                 config_revision=1,

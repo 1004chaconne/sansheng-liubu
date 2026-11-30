@@ -1106,9 +1106,41 @@ def _normalize_seed_system_agents(session: Session) -> None:
     _archive_seed_default_agent(session, tenant_id)
 
 
+
+def _stamp_system_agents(session: Session, tenant_id: str) -> None:
+    """给系统自带的员工显式署名，并把随种子创建的默认员工归档隐藏。
+
+    只处理「整体智能体」与 `agent_<tenant>_default` 这一行，且当该行已经带有
+    非系统的 owner_user_id（用户自建/已认领）时一律跳过——用户资产不该被系统署名覆盖。
+    """
+    from app.db.models import AgentProfile
+
+    overall = session.exec(
+        select(AgentProfile).where(
+            AgentProfile.tenant_id == tenant_id,
+            AgentProfile.is_overall == True,  # noqa: E712
+        )
+    ).first()
+    if overall is not None:
+        overall.metadata_json = _system_seed_metadata(overall.metadata_json or {})
+        session.add(overall)
+
+    default_agent = session.get(AgentProfile, f"agent_{tenant_id}_default")
+    if default_agent is not None:
+        metadata = dict(default_agent.metadata_json or {})
+        owner = str(metadata.get("owner_user_id") or "admin")
+        if owner == "admin":
+            metadata = _system_seed_metadata(metadata)
+            metadata["hidden_from_staffdeck"] = True
+            default_agent.metadata_json = metadata
+            default_agent.status = "archived"
+            session.add(default_agent)
+
+
 def _publish_seeded_system_resources(session: Session) -> None:
     tenant_id = "tenant_demo"
     creator_metadata = _system_seed_metadata()
+    _stamp_system_agents(session, tenant_id)
 
     seeded_skill_ids = {
         str(content["skill_id"])

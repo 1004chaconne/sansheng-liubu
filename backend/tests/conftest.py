@@ -39,9 +39,16 @@ WINDOWS_UNAVAILABLE = {
         "断言 POSIX 会话隔离机制；Windows 用 Job Object（windows_job），机制不同但均正确",
     "test_general_skills.py::test_general_skill_runner_executes_bash_package_command":
         "用 bash 执行技能包命令（Windows 无 bash）",
-    "test_general_skills.py::test_general_skill_runner_materializes_folder_package":
-        "pytest 深目录 + 技能包路径超过 Windows 260 字符上限（WinError 206）",
 }
+
+
+def pytest_configure(config):
+    """Windows 默认临时目录很深，harness 的工作区路径会撞 260 字符上限（WinError 206）。
+
+    把 basetemp 指到短路径即可根治；显式传 --basetemp 或设置 PYTEST_BASETEMP 时不覆盖。
+    """
+    if os.name == "nt" and not config.option.basetemp:
+        config.option.basetemp = os.environ.get("PYTEST_BASETEMP", "C:/pt")
 
 
 def pytest_collection_modifyitems(config, items):  # noqa: ARG001

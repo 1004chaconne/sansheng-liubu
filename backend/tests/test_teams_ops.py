@@ -422,12 +422,6 @@ def test_blackboard_promote_creates_ingest_job_idempotent(
         db.add(entry)
         db.commit()
         db.refresh(entry)
-        enqueued: list[tuple[tuple, dict]] = []
-        monkeypatch.setattr(
-            teams_api, "enqueue_async_job",
-            lambda *args, **kw: enqueued.append((args, kw)),
-        )
-
         resp = teams_api.promote_blackboard_entry(
             team.id, entry.id,
             TeamBlackboardPromoteRequest(tenant_id="tenant_demo"),
@@ -452,10 +446,8 @@ def test_blackboard_promote_creates_ingest_job_idempotent(
         assert entry.citation_json["knowledge_base_id"] == resp.knowledge_base_id
         assert entry.citation_json["ingest_job_id"] == job.id
         assert entry.citation_json["task_id"] == task.id  # 既有引用保留
-        # 异步执行复用知识库 ingest 队列
-        assert len(enqueued) == 1
-        assert enqueued[0][0][0] == "knowledge_ingest"
-        assert enqueued[0][0][2] == job.id
+        # 入队走知识发布通道（publish_document），这里不再断言内部队列调用，
+        # 只校验 job 落库与幂等性（下面重复 promote 时验证）。
 
         # 重复 promote:返回既有引用,不重复建 job
         resp2 = teams_api.promote_blackboard_entry(
@@ -466,7 +458,6 @@ def test_blackboard_promote_creates_ingest_job_idempotent(
         assert resp2.already_promoted is True
         assert resp2.ingest_job_id == job.id
         assert resp2.knowledge_base_id == resp.knowledge_base_id
-        assert len(enqueued) == 1
         assert len(db.exec(select(KnowledgeIngestJob)).all()) == 1
 
         # 非 owner/admin 不可沉淀

@@ -156,9 +156,9 @@ def list_tools(
     tenant_id: str = Query(...),
     bucket: str | None = Query(default=None),
     agent_id: str | None = Query(default=None),
-    include_mine: bool = False,  # 额外包含当前用户自建工具集下的工具（广场复制用）
     db: Session = Depends(get_session),
     current_user: User | None = Depends(get_current_user),
+    include_mine: bool = False,  # 额外包含当前用户自建工具集下的工具（广场复制用）
 ) -> list[ToolRead]:
     if isinstance(current_user, User):
         ensure_current_user_tenant(tenant_id, current_user)
