@@ -180,10 +180,13 @@ def test_chat_slash_commands_only_list_bound_executable_resources() -> None:
             db=db,
         )
 
+        # lark_cli 是租户级内置能力（harness manifest 自带），无需 per-agent 绑定
+        # 也会出现在可执行目录里；未绑定的普通工具仍然不出现
         assert {(row.kind, row.target) for row in rows} == {
             ("sop", "refund_v1"),
             ("skill", "weather"),
             ("tool", "price_query"),
+            ("tool", "lark_cli"),
         }
 
 

@@ -54,6 +54,12 @@ def runtime_environment(
     env["VIRTUAL_ENV"] = str(bin_dir.parent)
     env["GENERAL_SKILL_RUNTIME_PYTHON"] = str(python_path)
     env.setdefault("PYTHONUNBUFFERED", "1")
+    # 子进程 stdout/stderr 必须是 UTF-8：父进程按 UTF-8 解码（runner.run），
+    # Windows 默认 locale 是 GBK，不锁编码的话中文输出会变乱码。
+    # 必须直接赋值（不能用 setdefault）：父进程若残留旧的编码设置会顶掉正确值。
+    # 这两个变量还必须在 _managed_process_environment 的白名单里，否则会被过滤掉。
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     return env
 
 

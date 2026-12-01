@@ -1959,7 +1959,10 @@ def test_harness_reads_published_deliverable_from_an_earlier_task_frame(
             db=db,
         )
         (workspace / "results").mkdir(parents=True)
-        (workspace / "results" / "schedule.md").write_text(content, encoding="utf-8")
+        # newline="\n"：Windows 文本模式会把 \n 翻译成 \r\n，哈希与字节数就随平台漂移
+        (workspace / "results" / "schedule.md").write_text(
+            content, encoding="utf-8", newline="\n"
+        )
         db.add(
             Message(
                 tenant_id="tenant-demo",

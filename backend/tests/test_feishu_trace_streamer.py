@@ -453,79 +453,55 @@ def test_card_renders_tool_display_names_and_readable_completion_reason() -> Non
     assert "全部步骤已完成" in joined
 
 
-def test_streamer_loads_step_names_from_db() -> None:
-    engine = create_engine(
-        "sqlite://",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
+def test_streamer_uses_composition_trace_names() -> None:
+    # 2026-11 起渠道不再扫本地资源目录取显示名：名字由运行时 composition
+    # 事件提供并注入 streamer（feishu_trace._load_skill_trace_names 已弃用）。
+    # 这里按真实调用方式注入，验证卡片渲染用注入名而非原始 ID。
+    adapter = FakeAdapter()
+    streamer = FeishuTraceStreamer(
+        _binding(),
+        {"message_id": "om_source"},
+        "turn_1",
+        adapter=adapter,
+        skill_names={"skill_refund": "售后退款流程"},
+        step_names={
+            "skill_refund": {
+                "collect_order_info": "收集订单信息",
+                "reply_final_result": "反馈最终结果",
+            }
+        },
+        tool_names={"hr.balance_query": "假期考勤查询"},
+        compact_sop=False,
     )
-    SQLModel.metadata.create_all(engine)
-    with Session(engine) as db:
-        db.add(Tenant(id="tenant_a", name="Demo"))
-        db.add(
-            Skill(
-                tenant_id="tenant_a",
-                skill_id="skill_refund",
-                name="售后退款流程",
-                content_json={
-                    "nodes": [
-                        {"node_id": "collect_order_info", "name": "收集订单信息"},
-                        {"node_id": "reply_final_result", "name": "反馈最终结果"},
-                    ]
-                },
-            )
-        )
-        db.add(
-            Tool(
-                tenant_id="tenant_a",
-                name="hr.balance_query",
-                display_name="假期考勤查询",
-                description="查询假期余额与考勤记录",
-                tool_type="http",
-                method="POST",
-                url="https://example.com/api/hr/balance_query",
-            )
-        )
-        db.commit()
+    streamer.start()
+    _wait_for_card(streamer)
+    streamer.on_event(
+        "skill_step_changed",
+        {"turn_id": "t1", "to_skill_id": "skill_refund", "to_step_id": "collect_order_info"},
+    )
+    streamer.on_event(
+        "task_frame_finished",
+        {"turn_id": "t1", "status": "completed", "action_count": 2},
+    )
+    streamer.on_event(
+        "harness_tool_completed",
+        {
+            "turn_id": "t1",
+            "task_frame_id": "f1",
+            "iteration": 1,
+            "tool_name": "hr.balance_query",
+            "success": True,
+        },
+    )
+    streamer.finish()
+    _wait_for_worker_done(streamer)
 
-        adapter = FakeAdapter()
-        streamer = FeishuTraceStreamer(
-            _binding(),
-            {"message_id": "om_source"},
-            "turn_1",
-            adapter=adapter,
-            db=db,
-            compact_sop=False,
-        )
-        streamer.start()
-        _wait_for_card(streamer)
-        streamer.on_event(
-            "skill_step_changed",
-            {"turn_id": "t1", "to_skill_id": "skill_refund", "to_step_id": "collect_order_info"},
-        )
-        streamer.on_event(
-            "task_frame_finished",
-            {"turn_id": "t1", "status": "completed", "action_count": 2},
-        )
-        streamer.on_event(
-            "harness_tool_completed",
-            {
-                "turn_id": "t1",
-                "task_frame_id": "f1",
-                "iteration": 1,
-                "tool_name": "hr.balance_query",
-                "success": True,
-            },
-        )
-        streamer.finish()
-        _wait_for_worker_done(streamer)
-
-        joined = _card_texts(adapter)
-        assert "当前步骤 收集订单信息" in joined
-        assert "collect_order_info" not in joined
-        assert "任务执行完成" in joined
-        assert "能力调用完成 假期考勤查询" in joined
-        assert "hr.balance_query" not in joined
+    joined = _card_texts(adapter)
+    assert "当前步骤 收集订单信息" in joined
+    assert "collect_order_info" not in joined
+    assert "任务执行完成" in joined
+    assert "能力调用完成 假期考勤查询" in joined
+    assert "hr.balance_query" not in joined
 
 
 # ---- SOP 紧凑展示（翻书动画 + 正在推进SOP）----

@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from sqlmodel import Session, select
+from sqlmodel import Session, select, or_
 
 from app.agents.branching import (
     ensure_open_gallery_binding,
@@ -781,6 +781,17 @@ def _resolve_skill_execution(db, request, user, target):
                       {cap.resource_id, cap.metadata.get("slug"),
                        (cap.metadata.get("provider_config") or {}).get("package_ref", {}).get("package_id")}]
         if len(candidates) != 1:
+            # 已知但未发布的技能（archived/unpublished）要和"查无此技能"区分开：
+            # 前者是 400 not published（客户端引用了不可运行的资源），
+            # 后者才是 404（按员工绑定资源 ID 的契约）。
+            known = db.exec(
+                select(GeneralSkill).where(
+                    GeneralSkill.tenant_id == request.tenant_id,
+                    or_(GeneralSkill.slug == target, GeneralSkill.id == target),
+                )
+            ).first()
+            if known is not None and known.status != "published":
+                raise HTTPException(400, "Skill not published: archived general skill cannot run")
             raise HTTPException(404, "Skill 未绑定、未发布或标识不唯一，请使用员工绑定的资源 ID")
         cap = candidates[0]
         return SimpleNamespace(id=cap.resource_id, slug=cap.resource_id, name=cap.name)

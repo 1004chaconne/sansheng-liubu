@@ -1914,16 +1914,20 @@ def test_concurrent_wecom_secret_rotations_serialize_and_match_running_config(
 
     assert all(not thread.is_alive() for thread in threads)
     assert sorted(status for status, _body in responses) == [200, 200], responses
-    # 并发快速轮换时，中间代可能被后一代"合法取代"（还没 connect 就被停掉，不建连接）。
-    # 正确的契约是：最终运行的代必须带着最新密钥，而不是"每个请求各建一个客户端"。
-    assert _wait_for(lambda: len(created) >= 2 and created[-1][1] == "s2" and (
-        manager._streams.get(binding_id) is not None
-        and manager._streams[binding_id].config_revision == 2
-    )), (len(created), [(c[0], c[1]) for c in created])
+    # 并发快速轮换时，中间代可能被后一代"合法取代"（还没 connect 就被停掉，不建连接）；
+    # 且两个请求谁先拿到 binding_lifecycle_lock 取决于线程调度，不是启动顺序——
+    # s2 完全可能先写入、s1 后写入，此时最终密钥就是 s1，产品行为依然正确。
+    # 真正的契约：两个请求都成功、revision 单调递增到 2、最终运行的代带着数据库里的
+    # 最终密钥（不假设是 s1 还是 s2），而不是"每个请求各建一个客户端"。
     with Session(engine) as db:
         binding = db.get(ChannelBinding, binding_id)
         assert binding.config_revision == 2
         final_secret = decrypt_channel_secret(binding.credentials_enc)
+    assert final_secret in {"s1", "s2"}, final_secret
+    assert _wait_for(lambda: len(created) >= 2 and created[-1][1] == final_secret and (
+        manager._streams.get(binding_id) is not None
+        and manager._streams[binding_id].config_revision == 2
+    )), (len(created), [(c[0], c[1]) for c in created], final_secret)
     assert created[-1][1] == final_secret
     assert created[0][2].disconnect_calls == 1
     assert created[1][2].disconnect_calls in {0, 1}

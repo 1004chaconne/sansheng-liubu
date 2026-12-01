@@ -35,6 +35,10 @@ WINDOWS_UNAVAILABLE = {
         "断言 POSIX 沙箱路径 /workspace/... 的重写语义",
     "test_harness_command.py::test_exec_command_validates_every_line_of_multiline_script":
         "依赖 POSIX shell 的多行脚本校验语义",
+    "test_harness_artifact_download.py::test_secure_open_rejects_file_and_parent_symlinks":
+        "需要创建符号链接权限（非管理员 WinError 1314）",
+    "test_runner_bash_guard.py::test_bash_supported_on_dev_posix":
+        "断言 POSIX 开发环境必须支持 bash（Windows 无 bash）",
     "test_harness_command.py::test_bounded_subprocess_caps_output_and_terminates_timeout":
         "断言 POSIX 会话隔离机制；Windows 用 Job Object（windows_job），机制不同但均正确",
     "test_general_skills.py::test_general_skill_runner_executes_bash_package_command":

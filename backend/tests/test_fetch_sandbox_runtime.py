@@ -19,9 +19,12 @@ def test_reviewed_node_archives_have_built_in_hashes() -> None:
         "win-arm64", "win-x64",
     }
 
+    # 版本无关：node 升级（如 22.14→22.19）不应让平台覆盖检查失效
     assert expected == {
-        filename.removeprefix("node-v22.14.0-").removesuffix(".tar.gz").removesuffix(".zip")
-        for filename in fetch.NODE_SHA256
+        stem.split("-", 2)[2]
+        for stem in (
+            f.removesuffix(".tar.gz").removesuffix(".zip") for f in fetch.NODE_SHA256
+        )
     }
 
 

@@ -848,6 +848,7 @@ def _managed_process_environment(env: dict[str, str] | None) -> dict[str, str]:
         for key, value in (env or {}).items()
         if key in {
             "PATH", "HOME", "PWD", "TMPDIR", "LANG", "LC_ALL",
+            "PYTHONIOENCODING", "PYTHONUTF8",
             "ARGUMENTS", "QUERY", "SKILL_WORKSPACE", "ARTIFACT_DIR", "SKILL_SLUG",
             "SKILL_NAME", "USER_ID", "SKILL_FILES_JSON", "SSL_CERT_FILE", "PIP_CERT",
         }

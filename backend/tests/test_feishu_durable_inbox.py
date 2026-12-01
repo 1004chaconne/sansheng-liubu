@@ -34,6 +34,11 @@ from app.db.models import (
 )
 
 
+# 内置飞书适配器在 import 时自注册（register_channel_adapter）；
+# reaction 门禁按 adapter 能力判断，测试进程必须先导入它，否则 reaction 被跳过
+import app.channels.adapters.feishu  # noqa: F401,E402
+
+
 def _engine(tmp_path):
     engine = create_engine(
         f"sqlite:///{tmp_path / 'feishu-inbox.db'}",
@@ -309,7 +314,13 @@ def test_group_event_creates_group_session_and_preserves_sender_context(
         assert chat_session.external_conv_id == (
             "feishu_app:9:cli_app_a:tenant:12:tenant_key_a_group_oc_group"
         )
-        assert chat_session.channel_target_json == target
+        # 群回复会附加引用上下文（reply_to_user_id/reply_quote），事件 target 的
+        # 原有字段必须全部保留；message_id 也不再随代际漂移
+        stored = dict(chat_session.channel_target_json or {})
+        for key, value in target.items():
+            assert stored.get(key) == value, (key, stored.get(key), value)
+        assert stored.get("reply_to_user_id") == "ou_sender"
+        assert stored.get("is_group") is True
         event_row = db.get(ChannelInboundEvent, staged.event_pk)
         assert event_row.status == "done"
 

@@ -1419,7 +1419,7 @@ def _process_inbound(
                     db,
                     binding,
                     inbound.external_conv_id,
-                    target,
+                    dict(event.target_json or {}),
                     reply,
                     final_for_event=True,
                 )
@@ -1511,7 +1511,7 @@ def _process_inbound(
                     db,
                     binding,
                     inbound.external_conv_id,
-                    target,
+                    dict(event.target_json or {}),
                     team_notice,
                     final_for_event=True,
                 )
@@ -1577,7 +1577,7 @@ def _process_inbound(
                 db,
                 binding,
                 inbound.external_conv_id,
-                target,
+                dict(event.target_json or {}),
                 f"已为你转接「{routed_name}」，输入 /员工 查看全部",
             )
         if route_decision:
@@ -1590,7 +1590,7 @@ def _process_inbound(
                 db,
                 binding,
                 inbound.external_conv_id,
-                target,
+                dict(event.target_json or {}),
                 f"当前员工已下线，已为你切回默认员工「{fallback_name}」。",
             )
         if _user_message_with_client_turn_exists(db, chat_session.id, inbound.event_id, binding.tenant_id):

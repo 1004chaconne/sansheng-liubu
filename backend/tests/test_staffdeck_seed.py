@@ -94,14 +94,28 @@ def test_staffdeck_seed_requires_every_bundled_fixture(tmp_path) -> None:
 def test_expanded_staffdeck_skills_match_runtime_schema() -> None:
     data = json.loads(staffdeck_seed.EXPANDED_FIXTURE_PATH.read_text(encoding="utf-8"))
 
-    for key in (
-        "skills",
-        "skill_versions",
-        "agent_skill_branches",
-        "agent_skill_branch_versions",
-    ):
+    # 按名字断言而不是按数量：数量断言在每加一个预置员工时都会红（如 2026-11 的飞书审批）
+    expected_skill_ids = {
+        "sales_opportunity_guidance",
+        "marketing_content_brief",
+        "procurement_request_checklist",
+        "project_delivery_plan",
+        "business_metric_analysis",
+        "lark_approval_submit",  # 2026-11 新增：飞书审批提交（挂在 admin 下，无领域分支）
+    }
+    preset_agent_ids = {f"agent_preset_{key}_001" for key in (
+        "sales", "marketing", "procurement", "project", "data",
+    )}
+    sections = {
+        "skills": expected_skill_ids,
+        "skill_versions": expected_skill_ids,
+        "agent_skill_branches": preset_agent_ids,
+        "agent_skill_branch_versions": preset_agent_ids,
+    }
+    for key, expected_ids in sections.items():
         rows = data[key]
-        assert len(rows) == len(EXPECTED_EXPANDED_EMPLOYEE_PROFILES)
+        id_field = "skill_id" if key.startswith("skill") else "agent_id"
+        assert {row[id_field] for row in rows} == expected_ids, key
         for row in rows:
             SkillCard.model_validate(row["content_json"])
 

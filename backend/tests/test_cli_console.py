@@ -1,4 +1,5 @@
 import io
+import os
 import json
 from unittest.mock import MagicMock
 
@@ -87,9 +88,14 @@ def test_install_registers_an_executable_without_replacing_another_command(tmp_p
     directory = tmp_path / 'bin'
     target = install(root, bin_dir=directory, executable='/usr/bin/python3',
                      base_url='http://127.0.0.1:5186', config_dir=tmp_path / 'profiles')
-    assert target.name == 'staffdeck' and target.stat().st_mode & 0o111
+    # Windows 上包装器是 staffdeck.cmd（产品正确行为），可执行位仅 POSIX 有意义
+    expected_name = 'staffdeck.cmd' if os.name == 'nt' else 'staffdeck'
+    assert target.name == expected_name
+    if os.name != 'nt':
+        assert target.stat().st_mode & 0o111
     text = target.read_text()
-    assert 'STAFFDECK_TENANT_ID=local' in text and 'staffdeck_harness.cli "$@"' in text
+    arg_marker = '%*' if os.name == 'nt' else '"$@"'
+    assert 'STAFFDECK_TENANT_ID=local' in text and f'staffdeck_harness.cli {arg_marker}' in text
     assert 'STAFFDECK_INSTALL_ROOT=' in text and 'app with spaces' in text
     install(root, bin_dir=directory, executable='/usr/bin/python3')
     target.write_text('#!/bin/sh\necho another application\n')

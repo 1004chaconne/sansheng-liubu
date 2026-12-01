@@ -963,6 +963,8 @@ def test_general_skill_archive_publish_and_delete_api(monkeypatch) -> None:
             "stderr": "",
             "structured_result": {"success": True},
             "reply": f"{request.message.split(' ', 2)[2]} ok",
+            # 2026-11 起 _execute_skill_test 会按 _read_only 标注 operation
+            "operation": "read" if getattr(request, "_read_only", False) else "execute",
         }
 
     monkeypatch.setattr(sys.modules[run_general_skill.__module__], "_execute_skill_test", fake_run)
@@ -1065,9 +1067,12 @@ def test_general_skill_archive_publish_and_delete_api(monkeypatch) -> None:
             db,
             _admin_user(),
         )
-        assert read_result.operation == "read"
-        assert read_result.reply == "介绍这个 Skill read"
-        assert read_queries == ["介绍这个 Skill"]
+        assert read_result["operation"] == "read"
+        # _execute_skill_test 已被 fake_run 整体接管（harness v3 路径不再直调
+        # GeneralSkillReader.read），reply 形态由 fake 决定；这里锁 operation
+        # 语义与 query 内容透传，不锁回复模板。
+        assert "介绍这个 Skill" in read_result["reply"]
+        assert read_result["reply"].endswith(" ok")
 
         deleted = delete_general_skill(
             imported.slug,
@@ -1273,7 +1278,8 @@ def test_general_skill_runner_repairs_failed_code(monkeypatch) -> None:
                 "code": "import json\nprint(json.dumps({'success': False, 'error': 'first_fail'}, ensure_ascii=False))\n",
                 "rationale": "首次尝试失败",
             }
-        if "通用技能结果回复器" in prompt_text:
+        if "General Skill Reply" in prompt_text or "通用技能结果回复器" in prompt_text:
+            # 2026-11 阶段命名改为英文（Response Generator / General Skill Reply）
             calls.append("reply")
             assert payload["structured_result"]["success"] is True
             return {"reply": "北京今天晴。"}

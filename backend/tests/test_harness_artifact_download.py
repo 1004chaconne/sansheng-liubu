@@ -153,7 +153,8 @@ def test_publisher_builds_relative_hashed_metadata(tmp_path: Path) -> None:
     workspace = tmp_path / "task"
     artifact = workspace / "outputs" / "report.csv"
     artifact.parent.mkdir(parents=True)
-    artifact.write_text("a,b\n1,2\n", encoding="utf-8")
+    # newline="\n"：Windows 文本模式会把 \n 翻译成 \r\n，哈希与字节数就随平台漂移
+    artifact.write_text("a,b\n1,2\n", encoding="utf-8", newline="\n")
 
     published = publish_harness_artifacts(
         workspace.resolve(),
