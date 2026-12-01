@@ -37,7 +37,8 @@ def resolve_members(db, tenant_id, user_ids):
 def require_internal_member(db, tenant_id, user_id, *, materialize=False, resolved=None):
     member = (resolve_members(db, tenant_id, [user_id]) if resolved is None else resolved).get(user_id)
     if member is None:
-        raise HTTPException(404, {'code': 'MEMBER_NOT_FOUND', 'message': '成员不存在于当前租户的身份目录'})
+        # 请求体里引用了不存在的成员 = 客户端给的参数有误（400），不是「资源路径不存在」（404）。
+        raise HTTPException(400, {'code': 'MEMBER_NOT_FOUND', 'message': '成员不存在于当前租户的身份目录'})
     if member.disabled:
         raise HTTPException(409, {'code': 'MEMBER_DISABLED', 'message': '该成员已停用，不能绑定或分配任务'})
     if not materialize:
