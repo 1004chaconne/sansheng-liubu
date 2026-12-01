@@ -13,12 +13,15 @@ from staffdeck_harness.contracts.sources import SourceContext
 from staffdeck_harness.security.profile import Guard
 
 
-def test_saved_tool(db, *, registry, profile, tenant_id, agent_id, user_id, tool_id, arguments):
+def test_saved_tool(db, *, registry, profile, tenant_id, agent_id, user_id, tool_id, arguments,
+                    client_request_id: str | None = None):
     """One authorized invocation, same catalog/schema/PEP/provider/ledger as conversation."""
     try:
         staff, identity = resolve_staff(registry, db, SourceContext(tenant_id, agent_id, user_id=user_id), profile)
         snapshot = CompositionCompiler().compile(staff, generation=registry.generation, strict=False)
-        identifier = new_id("tooltest")
+        # 客户端指定的请求 ID 作为本轮 trace id：异步工具的幂等键由它派生，
+        # 重试同一 client_request_id 才能复用既有任务而不是重复提交
+        identifier = str(client_request_id or "") or new_id("tooltest")
         # Use the existing hidden execution-test channel and persistence, not a new test runner.
         session = ChatSession(id=new_id("session"), tenant_id=tenant_id, agent_id=staff.staff_id,
                               user_id=user_id, channel="skill_test", title="工具测试")

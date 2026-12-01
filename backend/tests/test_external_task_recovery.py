@@ -21,14 +21,21 @@ def test_worker_recovers_from_exception_using_fresh_session(monkeypatch):
     calls, sessions = [], []
     stop = threading.Event()
     monkeypatch.setattr(worker, "_stop_event", stop)
-    monkeypatch.setattr(
-        worker, "Session", lambda _: sessions.append(object()) or nullcontext(sessions[-1])
-    )
+
+    # 2026-11 重构：worker 不再自管 Session，改由 maintenance_sessions 逐个供给
+    def fake_sessions():
+        while True:
+            s = object()
+            sessions.append(s)
+            yield s
+
+    from staffdeck_harness.runtime import services as _rt_services
+    monkeypatch.setattr(_rt_services, "maintenance_sessions", fake_sessions)
     monkeypatch.setattr(
         worker, "get_settings", lambda: SimpleNamespace(external_task_poll_seconds=0.01)
     )
 
-    def poll(db):
+    def poll(db, *, dispatch=None):
         calls.append(db)
         if len(calls) == 1:
             raise RuntimeError("simulated transaction failure")
@@ -46,9 +53,15 @@ def test_worker_shutdown_does_not_spawn_overlapping_generation(monkeypatch):
     entered, release = threading.Event(), threading.Event()
     monkeypatch.setattr(worker, "_thread", None)
     monkeypatch.setattr(worker, "_stop_event", threading.Event())
-    monkeypatch.setattr(worker, "Session", lambda _: nullcontext(None))
 
-    def poll(_):
+    def fake_sessions():
+        while True:
+            yield object()
+
+    from staffdeck_harness.runtime import services as _rt_services
+    monkeypatch.setattr(_rt_services, "maintenance_sessions", fake_sessions)
+
+    def poll(_db, *, dispatch=None):
         entered.set()
         assert release.wait(3)
 
@@ -185,7 +198,10 @@ def test_saved_tool_test_retries_use_same_request_id():
 
 
 def test_receipt_lookup_does_not_confuse_old_completion_with_new_submission():
-    from app.core.harness_v2_engine import _external_task_for_result
+    # 2026-11 重构后回执查找按「任务帧的现行任务」取（active_external_task_for_frame），
+    # 语义约束不变：同帧的历史 completed 不能被当成新提交。
+    from app.tools.external_tasks import active_external_task_for_frame
+    from sqlmodel import update as _update
 
     with _session() as db:
         user, tool = _seed(db)
@@ -203,11 +219,17 @@ def test_receipt_lookup_does_not_confuse_old_completion_with_new_submission():
                 )
             )
         db.commit()
-        frame = SimpleNamespace(tenant_id="tenant_demo", session_id="s", task_id="f")
-        result = SimpleNamespace(structured_result={"task_id": "new"})
-        assert _external_task_for_result(db, frame, result).status == "submitting"
-        result.structured_result = {"task_id": "not-in-this-frame"}
-        assert _external_task_for_result(db, frame, result) is None
+        found = active_external_task_for_frame(db, session_id="s", task_frame_id="f")
+        assert found is not None and found.status == "submitting"
+
+        # new 也完成后：同帧再无现行任务 → 不能拿旧完成冒充
+        db.exec(
+            _update(ExternalBusinessTask)
+            .where(ExternalBusinessTask.id == "new")
+            .values(status="completed")
+        )
+        db.commit()
+        assert active_external_task_for_frame(db, session_id="s", task_frame_id="f") is None
 
 
 def test_expired_queued_job_is_not_submitted(monkeypatch):

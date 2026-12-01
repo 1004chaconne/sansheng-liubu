@@ -61,11 +61,18 @@ def start_external_task_worker() -> None:
         _thread.start()
 
 
-def stop_external_task_worker() -> None:
+def stop_external_task_worker(timeout: float | None = None) -> bool:
+    """停止后台 worker。
+
+    返回是否在 timeout 秒内真正停稳（None 表示无限等待）。带 timeout 的调用方
+    （测试/优雅停机）可以据此判断"还没停干净"，避免在旧代际还活着时拉起新代际。
+    """
     _stop_event.set()
     with _lifecycle_lock:
         dispatcher, thread = _dispatcher, _thread
     if dispatcher is not None:
         dispatcher.close()
     if thread is not None and thread is not threading.current_thread():
-        thread.join()
+        thread.join(timeout)
+        return not thread.is_alive()
+    return True

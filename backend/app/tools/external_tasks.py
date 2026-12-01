@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import logging
+
 import hashlib
 import hmac
 import secrets
@@ -313,6 +315,28 @@ def update_external_task_checkpoint(
     db.add(loop)
 
 
+
+def active_external_task_for_frame(
+    db: Session, *, session_id: str, task_frame_id: str
+) -> ExternalBusinessTask | None:
+    """任务帧的「现行」任务：queued/submitting/accepted/working 里最新一条。
+
+    回执查找的语义约束：同帧的历史 completed 任务不算——不能把旧完成
+    当成新提交（否则恢复时会拿到过期回执）。
+    """
+    return db.exec(
+        select(ExternalBusinessTask)
+        .where(
+            ExternalBusinessTask.session_id == session_id,
+            ExternalBusinessTask.task_frame_id == task_frame_id,
+            ExternalBusinessTask.status.in_(
+                ["queued", "submitting", "accepted", "working"]
+            ),
+        )
+        .order_by(ExternalBusinessTask.created_at.desc())
+    ).first()
+
+
 def poll_due_external_tasks(db: Session, *, dispatch=None) -> int:
     now = utc_now()
     stale_tasks = db.exec(
@@ -381,11 +405,18 @@ def poll_due_external_tasks(db: Session, *, dispatch=None) -> int:
     ).all()
     local_count = 0
     for task in queued:
-        if dispatch is None:
-            _execute_local_task(db, task)
-            local_count += 1
-        elif dispatch(db, task.id, 'submit'):
-            local_count += 1
+        try:
+            if dispatch is None:
+                _execute_local_task(db, task)
+                local_count += 1
+            elif dispatch(db, task.id, 'submit'):
+                local_count += 1
+        except Exception:
+            # 单个毒任务只影响自己：回滚它的中间状态，其余任务继续出队
+            logging.getLogger(__name__).exception(
+                "external task local execution failed task=%s", task.id
+            )
+            db.rollback()
     candidates = db.exec(
         select(ExternalBusinessTask).where(
             ExternalBusinessTask.status.in_(["accepted", "working"]),

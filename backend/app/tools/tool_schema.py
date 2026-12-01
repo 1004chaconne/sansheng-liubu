@@ -135,6 +135,8 @@ class ToolResult(BaseModel):
 class ToolTestRequest(BaseModel):
     tenant_id: str
     arguments: dict[str, Any] = Field(default_factory=dict)
+    # 客户端重试幂等键：同一 ID 的重试复用既有任务，不重复提交外部请求
+    client_request_id: str | None = None
 
 
 class ToolProbeRequest(BaseModel):

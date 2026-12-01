@@ -1166,13 +1166,10 @@ class TurnCoordinator:
                 # Resume the same node with its receipt; only SOP supervision
                 # may decide transitions/required slots, not the background worker.
                 resume_step_id = None
-                external_task = self.db.exec(
-                    select(ExternalBusinessTask).where(
-                        ExternalBusinessTask.task_frame_id == row.task_id,
-                        ExternalBusinessTask.session_id == session.id,
-                        ExternalBusinessTask.status.in_(["queued", "accepted", "working"]),
-                    )
-                ).first()
+                from app.tools.external_tasks import active_external_task_for_frame
+                external_task = active_external_task_for_frame(
+                    self.db, session_id=session.id, task_frame_id=row.task_id
+                )
                 if external_task is not None:
                     external_task.resume_step_id = resume_step_id
                     self.db.add(external_task)

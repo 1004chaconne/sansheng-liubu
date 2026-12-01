@@ -280,6 +280,21 @@ class ToolExecutor:
                 if existing.user_id != user_id or existing.request_json != arguments:
                     return self._error(tool.name, "IDEMPOTENCY_CONFLICT", "该调用标识已经用于其他请求，本次未执行。")
                 return self._detached_acceptance_result(tool, existing)
+        if session_id and task_frame_id:
+            # 恢复/重试同一任务帧时复用既有未完成任务——外部 POST 可能非幂等，
+            # 换一个 invocation_id 再提交一次等于重复扣款/重复下单。
+            frame_task = self.db.exec(
+                select(ExternalBusinessTask).where(
+                    ExternalBusinessTask.session_id == session_id,
+                    ExternalBusinessTask.task_frame_id == task_frame_id,
+                    ExternalBusinessTask.tool_id == tool.id,
+                    ExternalBusinessTask.status.in_(
+                        ["queued", "submitting", "accepted", "working"]
+                    ),
+                )
+            ).first()
+            if frame_task is not None:
+                return self._detached_acceptance_result(tool, frame_task)
         if invalid := self._validate_http_arguments(tool, arguments):
             return invalid
         callback_token = new_callback_token()
