@@ -5,83 +5,6 @@
   box-sizing: border-box;
 }
 
-:root {
-  --background: #f7f5ef;
-  --foreground: #20201d;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --surface-muted: #eeece4;
-  --surface-subtle: #fbfaf6;
-  --border: #ded7cc;
-  --border-strong: #cfc5b7;
-  --line: #e7dfd3;
-  --muted: #eeece4;
-  --muted-soft: #9a9b95;
-  --accent: #0f766e;
-  --accent-soft: #e1f1ed;
-  --accent-foreground: #ffffff;
-  --danger: #dc2626;
-  --warning: #b45309;
-  --success: #138a55;
-  --ink-soft: #343633;
-  --copper: #a85d32;
-  --olive: #6f7b42;
-  --shadow-float: 0 20px 54px rgba(37, 32, 24, 0.1);
-  --shadow-soft: 0 10px 30px rgba(37, 32, 24, 0.055);
-  --font-body: "Inter", "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: "Inter", "IBM Plex Sans", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --page-gradient-a: rgba(15, 118, 110, 0.055);
-  --page-gradient-top: #fbfaf6;
-  --page-gradient-bottom: #f3f0e8;
-  --panel-bg: rgba(249, 247, 241, 0.82);
-  --code-bg: #ffffff;
-  --code-fg: #1f1f1f;
-  --code-border: #e5e5e5;
-  --code-sidebar-bg: #f3f3f3;
-  --code-sidebar-active: #e8e8e8;
-  --code-tab-bg: #f3f3f3;
-  --code-selection: rgba(0, 120, 215, 0.24);
-  --code-comment: #008000;
-  --code-string: #a31515;
-  --code-number: #098658;
-  --code-keyword: #0000ff;
-  --code-function: #795e26;
-  --code-builtin: #267f99;
-  --code-operator: #1f1f1f;
-  --code-punctuation: #666666;
-  --code-property: #001080;
-  --code-boolean: #0000ff;
-  --thinking-base: #8a918d;
-  --thinking-focus: #2f3734;
-  --thinking-flow-duration: 4.2s;
-  --card: #ffffff;
-  --card-foreground: #20201d;
-  --popover: #ffffff;
-  --popover-foreground: #20201d;
-  --primary: #0f766e;
-  --primary-foreground: #ffffff;
-  --secondary: #eeece4;
-  --secondary-foreground: #20201d;
-  --muted-foreground: #6d726e;
-  --destructive: #dc2626;
-  --input: #ded7cc;
-  --ring: #0f766e;
-  --chart-1: #0f766e;
-  --chart-2: #6f7b42;
-  --chart-3: #a85d32;
-  --chart-4: #138a55;
-  --chart-5: #b45309;
-  --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #858b9c;
-  --sidebar-primary: #18181a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f6f6f6;
-  --sidebar-accent-foreground: #18181a;
-  --sidebar-border: #f4f4f4;
-  --sidebar-ring: #18181a;
-}html,
 body,
 #root {
   min-height: 100%;
@@ -99,7 +22,8 @@ body {
 }
 
 body.skill-distill-fixed {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: hidden;
 }
 
 @layer base {
@@ -256,7 +180,8 @@ select,
 }
 
 body.skill-distill-fixed .content {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 .persistent-distill.active {
@@ -753,8 +678,6 @@ body.skill-distill-fixed .content {
   color: var(--accent) !important;
   font-size: 12px;
   font-weight: 860;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .tutorial-doc-hero h1.ui-typography {
@@ -864,8 +787,6 @@ body.skill-distill-fixed .content {
   color: var(--accent);
   font-size: 12px;
   font-weight: 840;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .tutorial-doc-map-grid {
@@ -968,7 +889,6 @@ body.skill-distill-fixed .content {
   color: var(--accent);
   font-size: 11px;
   font-weight: 860;
-  letter-spacing: 0.12em;
 }
 
 .tutorial-doc-nav-title strong {
@@ -1387,8 +1307,6 @@ body.skill-distill-fixed .content {
   color: var(--accent);
   font-size: 14px;
   font-weight: 860;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .tutorial-doc-architecture p {
@@ -2729,7 +2647,8 @@ pre {
   max-height: 360px;
 }@media (max-width: 1360px) {
   body.skill-distill-fixed {
-    overflow: hidden;
+    overflow-y: hidden;
+    overflow-x: clip;
   }
 
   body.skill-distill-fixed .content {
@@ -4055,7 +3974,7 @@ pre {
   border-radius: 999px;
   background: #fff4e0;
   padding: 4px 10px;
-  color: #c47d09;
+  color: var(--warning);
   font-size: 11px;
 }
 
@@ -4103,7 +4022,7 @@ pre {
 
 .kgv-expanded-dialog {
   display: flex;
-  width: calc(100vw - 32px);
+  width: calc(100% - 32px);
   height: calc(100dvh - 32px);
   max-width: none;
   max-height: none;
@@ -5165,31 +5084,32 @@ pre {
 }
 
 /* StaffDeck SD1 visual alignment */
+/* Theme-neutral utility tokens (code surfaces, mono face, thinking flow).
+   Kept from the retired :root layers; values are identical across themes. */
 :root {
-  --background: #f7f8fa;
-  --foreground: #111111;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --surface-muted: #f3f4f6;
-  --surface-subtle: #fafafa;
-  --border: #e5e7eb;
-  --border-strong: #d4d4d8;
-  --line: #eceef1;
-  --muted: #6b7280;
-  --muted-soft: #9ca3af;
-  --accent: #111111;
-  --accent-soft: #f2f3f5;
-  --accent-foreground: #ffffff;
-  --shadow-float: 0 18px 48px rgba(17, 17, 17, 0.10);
-  --shadow-soft: 0 8px 24px rgba(17, 17, 17, 0.045);
-  --font-body: "Inter", "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --font-display: var(--font-body);
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --page-gradient-a: transparent;
-  --page-gradient-top: #f7f8fa;
-  --page-gradient-bottom: #f7f8fa;
-  --panel-bg: rgba(255, 255, 255, 0.94);
+  --code-bg: #ffffff;
+  --code-fg: #1f1f1f;
+  --code-border: #e5e5e5;
+  --code-sidebar-bg: #f3f3f3;
+  --code-sidebar-active: #e8e8e8;
+  --code-tab-bg: #f3f3f3;
+  --code-selection: rgba(0, 120, 215, 0.24);
+  --code-comment: #008000;
+  --code-string: #a31515;
+  --code-number: #098658;
+  --code-keyword: #0000ff;
+  --code-function: #795e26;
+  --code-builtin: #267f99;
+  --code-operator: #1f1f1f;
+  --code-punctuation: #666666;
+  --code-property: #001080;
+  --code-boolean: #0000ff;
+  --thinking-base: #8a918d;
+  --thinking-focus: #2f3734;
+  --thinking-flow-duration: 4.2s;
 }
+
 
 body,
 .app-shell {
@@ -5513,7 +5433,7 @@ body,
 
 /* SD1 profile collapsed screen rebuild from Figma node 1:7470 */
 .app-shell {
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   min-height: 0;
   background: #FCFCFC;
@@ -5879,9 +5799,9 @@ body,
   padding: 0 16px;
   display: inline-grid;
   place-items: center;
-  border: 1px solid #eef1f6;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  color: #8a93a8;
+  color: var(--muted-foreground);
   background: #fbfcfd;
   font-size: 12px;
   font-weight: 700;
@@ -5963,11 +5883,11 @@ body,
 }
 
 .app-shell.sidebar-collapsed .sd1-agents-page {
-  width: calc(100vw - 168px);
+  width: calc(100% - 168px);
 }
 
 .app-shell.sidebar-expanded .sd1-agents-page {
-  width: calc(100vw - 316px);
+  width: calc(100% - 316px);
 }
 
 .app-shell.sidebar-expanded .sd1-agents-search {

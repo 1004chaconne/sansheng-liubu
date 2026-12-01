@@ -219,7 +219,7 @@ export default function AppHeader({
           <p className="text-[16px] font-medium leading-[normal] text-[#464c5e]">{title}</p>
         )}
         {description !== undefined && (
-          <p className="text-[14px] leading-[normal] text-[#757f9c]">{description}</p>
+          <p className="text-[14px] leading-[normal] text-muted-foreground">{description}</p>
         )}
       </div>
     ) : null
@@ -297,7 +297,7 @@ export default function AppHeader({
                           {displayName}
                         </span>
                         {user.username && user.username !== displayName && (
-                          <span className="truncate text-[12px] text-[#858b9c]">
+                          <span className="truncate text-[12px] text-muted-foreground/80">
                             @{user.username}
                           </span>
                         )}
@@ -310,7 +310,7 @@ export default function AppHeader({
                             'inline-flex items-center rounded-full px-[12px] py-[4px] text-[10px] leading-none whitespace-nowrap',
                             isAdmin
                               ? 'bg-[#e8f0ff] text-[#1a71ff]'
-                              : 'bg-[#f2f3f7] text-[#858b9c]',
+                              : 'bg-[#f2f3f7] text-muted-foreground/80',
                           )}
                         >
                           {isAdmin ? '管理员' : '成员'}

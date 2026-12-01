@@ -312,7 +312,7 @@ function AgentSwitcher({
             </div>
           )}
           <span className="flex min-w-0 flex-1 flex-col gap-[4px] group-data-[collapsible=icon]:hidden">
-            <span className="text-[10px] leading-none text-[#757f9c]">{caption}</span>
+            <span className="text-[10px] leading-none text-muted-foreground">{caption}</span>
             <span className="block truncate text-[12px] font-medium leading-none text-[var(--muted-foreground)]">
               {nameLabel}
             </span>
@@ -808,7 +808,7 @@ function ChatSessionFilter({
             aria-label="筛选会话"
             className="flex h-[32px] w-full items-center justify-center rounded-[10px] border-[0.5px] border-[var(--border)] bg-[#f6f6f6] transition-colors hover:border-[#c9d2e4]"
           >
-            <IconSort className="size-[14px]! shrink-0 text-[#858b9c]" />
+            <IconSort className="size-[14px]! shrink-0 text-muted-foreground/80" />
           </button>
         ) : (
           <button
@@ -819,12 +819,12 @@ function ChatSessionFilter({
             <span className="flex min-w-0 items-center gap-[6px]">
               <span className="truncate text-[14px] text-[var(--muted-foreground)]">{namePart}</span>
               {countPart && (
-                <span className="inline-flex h-[18px] min-w-[30px] items-center justify-center rounded-full bg-[var(--surface)] px-[4px] text-[12px] text-[#757f9c]">
+                <span className="inline-flex h-[18px] min-w-[30px] items-center justify-center rounded-full bg-[var(--surface)] px-[4px] text-[12px] text-muted-foreground">
                   {countPart}
                 </span>
               )}
             </span>
-            <IconSort className="size-[14px]! shrink-0 text-[#858b9c]" />
+            <IconSort className="size-[14px]! shrink-0 text-muted-foreground/80" />
           </button>
         )}
       </DropdownMenuTrigger>
@@ -854,7 +854,7 @@ function ChatSessionFilter({
                   'truncate text-[12px] leading-none',
                   active
                     ? 'text-[var(--foreground)]!'
-                    : 'text-[#858b9c]!',
+                    : 'text-muted-foreground/80!',
                 )}
               >
                 {optionName}
@@ -862,7 +862,7 @@ function ChatSessionFilter({
               {optionCount && (
                 <span
                   className={cn(
-                    'inline-flex h-[14px] items-center justify-center rounded-full px-[8px] text-[10px] leading-none text-[#757f9c]! capitalize',
+                    'inline-flex h-[14px] items-center justify-center rounded-full px-[8px] text-[10px] leading-none text-muted-foreground! capitalize',
                     active
                       ? 'bg-[var(--surface)]'
                       : 'bg-[#f6f6f6] group-focus/filter:bg-[var(--surface)]',
@@ -920,7 +920,7 @@ function ChatHandoffButton({
     <button
       type="button"
       onClick={onOpen}
-      className="flex items-center justify-between gap-[12px] rounded-[8px] px-[20px] py-[10px] text-left text-[14px] text-[#858b9c] transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+      className="flex items-center justify-between gap-[12px] rounded-[8px] px-[20px] py-[10px] text-left text-[14px] text-muted-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
     >
       <span className="flex min-w-0 items-center gap-[12px]">
         <IconChatBubble className="size-[16px]! shrink-0" />
@@ -986,14 +986,14 @@ function SessionLeafRow({
       }}
       className={cn(
         'group/leaf flex w-full cursor-pointer items-center gap-[6px] rounded-[10px] py-[5px] pl-[46px] pr-[8px] text-left transition-colors',
-        active ? 'bg-[var(--surface)] text-[var(--foreground)]' : 'text-[#757f9c] hover:bg-[#f4f5f7]',
+        active ? 'bg-[var(--surface)] text-[var(--foreground)]' : 'text-muted-foreground hover:bg-[#f4f5f7]',
       )}
     >
       <span className="min-w-0 flex-1 truncate text-[12.5px] leading-none" title={shortHint(label)}>
         {label}
       </span>
       {unread && <span className="size-[6px] shrink-0 rounded-full bg-[#f5483b]" aria-label="未读回复" />}
-      <span className="shrink-0 text-[11px] leading-none text-[#a2a8b8] group-hover/leaf:hidden">{day}</span>
+      <span className="shrink-0 text-[11px] leading-none text-muted-foreground/60 group-hover/leaf:hidden">{day}</span>
       <span className="hidden shrink-0 items-center gap-[2px] group-hover/leaf:flex">
         <button
           type="button"
@@ -1002,7 +1002,7 @@ function SessionLeafRow({
             event.stopPropagation();
             onRenameSession(session);
           }}
-          className="inline-grid size-[20px] place-items-center rounded-[6px] text-[#858b9c] transition-colors hover:bg-[var(--border)] hover:text-[var(--foreground)]"
+          className="inline-grid size-[20px] place-items-center rounded-[6px] text-muted-foreground/80 transition-colors hover:bg-[var(--border)] hover:text-[var(--foreground)]"
         >
           <IconEdit className="size-[12px]!" />
         </button>
@@ -1013,7 +1013,7 @@ function SessionLeafRow({
             event.stopPropagation();
             onDeleteSession(session);
           }}
-          className="inline-grid size-[20px] place-items-center rounded-[6px] text-[#858b9c] transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
+          className="inline-grid size-[20px] place-items-center rounded-[6px] text-muted-foreground/80 transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
         >
           <IconTrash className="size-[12px]!" />
         </button>
@@ -1115,7 +1115,7 @@ function EmployeeSessionGroupRow({
             )}
           </span>
           <span className="flex min-w-0 items-center gap-[4px]">
-            <span className="truncate text-[12px] leading-none text-[#757f9c]" title={shortHint(subtitle, 80)}>
+            <span className="truncate text-[12px] leading-none text-muted-foreground" title={shortHint(subtitle, 80)}>
               {subtitle}
             </span>
           </span>
@@ -1135,8 +1135,8 @@ function EmployeeSessionGroupRow({
             className={cn(
               'inline-grid size-[20px] shrink-0 place-items-center rounded-[6px] transition-colors',
               expanded
-                ? 'text-[#858b9c] hover:bg-[var(--border)] hover:text-[var(--foreground)]'
-                : 'text-[#c8ccd6] hover:bg-[var(--border)] hover:text-[#858b9c]',
+                ? 'text-muted-foreground/80 hover:bg-[var(--border)] hover:text-[var(--foreground)]'
+                : 'text-[#c8ccd6] hover:bg-[var(--border)] hover:text-muted-foreground/80',
             )}
           >
             <IconChevronDown className={cn('size-[12px]! transition-transform', expanded && 'rotate-180')} />
@@ -1149,7 +1149,7 @@ function EmployeeSessionGroupRow({
               event.stopPropagation();
               onNewSessionForAgent(agent.id);
             }}
-            className="hidden size-[20px] shrink-0 place-items-center rounded-[6px] text-[#858b9c] transition-colors hover:bg-[var(--border)] hover:text-[var(--foreground)] group-hover/employee:inline-grid"
+            className="hidden size-[20px] shrink-0 place-items-center rounded-[6px] text-muted-foreground/80 transition-colors hover:bg-[var(--border)] hover:text-[var(--foreground)] group-hover/employee:inline-grid"
           >
             <IconAdd className="size-[12px]!" />
           </button>
@@ -1175,7 +1175,7 @@ function EmployeeSessionGroupRow({
                 event.stopPropagation();
                 onShowAllSessions?.();
               }}
-              className="w-full cursor-pointer rounded-[10px] py-[5px] pl-[46px] pr-[8px] text-left text-[11.5px] leading-none text-[#a2a8b8] transition-colors hover:bg-[#f4f5f7] hover:text-[#757f9c]"
+              className="w-full cursor-pointer rounded-[10px] py-[5px] pl-[46px] pr-[8px] text-left text-[11.5px] leading-none text-muted-foreground/60 transition-colors hover:bg-[#f4f5f7] hover:text-muted-foreground"
             >
               显示全部 {group.count} 档
             </button>
@@ -1187,7 +1187,7 @@ function EmployeeSessionGroupRow({
                 event.stopPropagation();
                 onArchiveHistory(agent.id, title, group.count);
               }}
-              className="w-full cursor-pointer rounded-[10px] py-[5px] pl-[46px] pr-[8px] text-left text-[11.5px] leading-none text-[#a2a8b8] transition-colors hover:bg-[#f4f5f7] hover:text-[#757f9c]"
+              className="w-full cursor-pointer rounded-[10px] py-[5px] pl-[46px] pr-[8px] text-left text-[11.5px] leading-none text-muted-foreground/60 transition-colors hover:bg-[#f4f5f7] hover:text-muted-foreground"
             >
               整理历史（隐藏旧档，可恢复）
             </button>
@@ -1237,7 +1237,7 @@ function ChatFooterActions({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         type="button"
         onClick={onOpenAdmin}
         title="管理端"
-        className="flex h-[40px] w-[130px] items-center justify-center gap-[6px] rounded-[10px] border-[0.5px] border-[var(--border)] bg-[var(--surface-muted)] px-[20px] py-[4px] text-[14px] text-[#858b9c] transition-opacity hover:opacity-70"
+        className="flex h-[40px] w-[130px] items-center justify-center gap-[6px] rounded-[10px] border-[0.5px] border-[var(--border)] bg-[var(--surface-muted)] px-[20px] py-[4px] text-[14px] text-muted-foreground/80 transition-opacity hover:opacity-70"
       >
         <IconViewMasonry className="size-[16px]!" />
         <span>管理端</span>
@@ -1421,7 +1421,7 @@ function CollapsedChatSidebar({
               type="button"
               onClick={onOpenAdmin}
               aria-label="切换到管理端"
-              className="flex size-[32px] shrink-0 items-center justify-center rounded-[10px] border-[0.5px] border-[var(--border)] bg-[var(--surface-muted)] text-[#858b9c] transition-opacity hover:opacity-70"
+              className="flex size-[32px] shrink-0 items-center justify-center rounded-[10px] border-[0.5px] border-[var(--border)] bg-[var(--surface-muted)] text-muted-foreground/80 transition-opacity hover:opacity-70"
             >
               <IconViewMasonry className="size-[16px]!" />
             </button>
@@ -1531,7 +1531,7 @@ function ChatSidebarVariant({
                 'flex items-center gap-[12px] rounded-[8px] px-[20px] py-[10px] text-left text-[14px] transition-colors',
                 galleryActive
                   ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                  : 'text-[#858b9c] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+                  : 'text-muted-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
               )}
             >
               <IconGlobe className="size-[16px]! shrink-0" />
@@ -1554,7 +1554,7 @@ function ChatSidebarVariant({
                 <span>新建对话</span>
               </button>
             )}
-            <span className="text-[12px] leading-none text-[#858b9c]">员工</span>
+            <span className="text-[12px] leading-none text-muted-foreground/80">员工</span>
           </div>
         </SidebarHeader>
 
@@ -1563,7 +1563,7 @@ function ChatSidebarVariant({
             {showSkeleton ? (
               <ChatSessionSkeletonList />
             ) : employeeGroups.length === 0 ? (
-              <div className="flex flex-col items-center gap-[8px] py-[28px] text-center text-[12px] text-[#a2a8b8]">
+              <div className="flex flex-col items-center gap-[8px] py-[28px] text-center text-[12px] text-muted-foreground/60">
                 <StaffdeckIcon name="inbox" size={22} />
                 <span>暂无员工对话</span>
               </div>
