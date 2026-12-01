@@ -590,10 +590,9 @@ def test_publish_team_planner_frames_persists_parallel_and_serial_dag(
         assert tasks[1].activation_condition_json == {"type": "all_succeeded"}
         wakes = db.exec(select(TeamWakeEvent)).all()
         assert len(wakes) == 1
-        assert wakes[0].payload_json == {
-            "task_id": tasks[0].id,
-            "team_run_id": run.id,
-        }
+        # payload 会附加 _runtime_context，只锁业务字段
+        assert wakes[0].payload_json["task_id"] == tasks[0].id
+        assert wakes[0].payload_json["team_run_id"] == run.id
         assert started == [wakes[0].id]
 
         repeated = wakeup.publish_team_planner_frames(
@@ -883,6 +882,10 @@ def test_planner_member_completion_skips_review_and_enqueues_one_synthesis(
 ) -> None:
     with _test_session() as db:
         team = _seed_team(db)
+        # 本用例测的是「跳过验收」这条路径本身：2026-11-26 起默认 require_task_review=true
+        # （wakeup.task_review_required），要在 config 里显式关掉才走 done。
+        team.config_json = {**(team.config_json or {}), "require_task_review": False}
+        db.add(team)
         tl_session = ChatSession(
             id="session-planner-tl",
             tenant_id=team.tenant_id,
@@ -967,7 +970,9 @@ def test_planner_member_completion_skips_review_and_enqueues_one_synthesis(
             select(TeamWakeEvent).where(TeamWakeEvent.trigger_type == "team_synthesis")
         ).all()
         assert len(synthesis_wakes) == 1
-        assert synthesis_wakes[0].payload_json == {"team_run_id": run.id}
+        # payload 里会附加 _runtime_context（执行身份），精确相等会随实现漂移；
+        # 这里只锁业务字段。
+        assert synthesis_wakes[0].payload_json["team_run_id"] == run.id
         assert started == [synthesis_wakes[0].id]
         assert wakeup.maybe_enqueue_team_synthesis(db, team, run.id) is None
         assert len(

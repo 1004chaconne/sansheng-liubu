@@ -325,6 +325,18 @@ def test_tl_chat_session_carries_team_id(monkeypatch: pytest.MonkeyPatch) -> Non
 # ---------- 主聊天端团队 TL 会话 ----------
 
 
+def _seed_identity_users(db: Session) -> None:
+    """chat_turn 会走 harness 身份目录解析（LocalIdentitySource），
+    请求里的 user_id 必须在库里有 User 行，否则报 "request identity unavailable"。"""
+    from app.security.auth import hash_password
+
+    for uid, username, role in (("user_admin", "admin", "admin"), ("user_member", "member", "member")):
+        if db.get(User, uid) is None:
+            db.add(User(id=uid, tenant_id="tenant_demo", username=username, role=role,
+                        password_hash=hash_password("test")))
+    db.commit()
+
+
 def _make_tl_session(db: Session, team, *, team_id: str | None) -> ChatSession:
     session = ChatSession(
         id="session_tl",
@@ -345,6 +357,7 @@ def test_chat_turn_team_tl_session_injects_context_and_creates_tasks(
 ) -> None:
     with _test_session() as db:
         team = _seed_team(db)
+        _seed_identity_users(db)
         session = _make_tl_session(db, team, team_id=team.id)
         started = _stub_start_wakeup(monkeypatch)
         monkeypatch.setattr(
@@ -406,6 +419,7 @@ def test_chat_turn_plain_session_unchanged(monkeypatch: pytest.MonkeyPatch) -> N
     """非团队会话:不注入团队上下文、不做派任务后处理。"""
     with _test_session() as db:
         team = _seed_team(db)
+        _seed_identity_users(db)
         session = ChatSession(
             id="session_plain",
             tenant_id="tenant_demo",

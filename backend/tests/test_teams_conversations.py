@@ -26,7 +26,7 @@ from test_teams_bidding import (
 from app.api import chat as chat_api
 from app.api import teams as teams_api
 from app.core import AgentLoop
-from app.db.models import AgentEvent, ChatSession, Message, TeamTask, TeamWakeEvent
+from app.db.models import AgentEvent, ChatSession, Message, TeamTask, TeamWakeEvent, User
 from app.session.session_schema import ChatTurnRequest, ChatTurnResponse, SessionPublic
 from app.teams import wakeup
 from app.teams.schema import TeamTLChatRequest
@@ -520,10 +520,22 @@ def test_conversation_messages_reuse_chat_metadata_and_hide_only_team_control_js
 # ---------- 发送复用:团队会话对本租户成员放行 ----------
 
 
+def _seed_identity_users(db) -> None:
+    """chat_turn 走 harness 身份目录，请求里的 user_id 必须有 User 行。"""
+    from app.security.auth import hash_password
+
+    for uid, username, role in (("user_admin", "admin", "admin"), ("user_member", "member", "member")):
+        if db.get(User, uid) is None:
+            db.add(User(id=uid, tenant_id="tenant_demo", username=username, role=role,
+                        password_hash=hash_password("test")))
+    db.commit()
+
+
 def test_chat_turn_allows_tenant_member_on_team_session(monkeypatch: pytest.MonkeyPatch) -> None:
     """团队会话(team_id 非空)允许本租户非创建者发言;普通会话仍仅创建者可见。"""
     with _test_session() as db:
         team = _seed_team(db)
+        _seed_identity_users(db)
         session = _make_session(
             db, session_id="sess_shared_tl", team_id=team.id, agent_id="agent_tl",
             title=f"团队 {team.name} · TL 对话", created_at=datetime(2026, 1, 1),
