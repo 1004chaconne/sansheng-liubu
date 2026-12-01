@@ -174,7 +174,7 @@ export default function AccountApiKeyDialog({
             </span>
             <div>
               <DialogTitle className="text-[16px] font-semibold text-[#18181a]">账号 API 密钥 · {displayName}</DialogTitle>
-              <DialogDescription id="account-api-key-description" className="mt-[5px] text-[12px] text-[#757f9c]">
+              <DialogDescription id="account-api-key-description" className="mt-[5px] text-[12px] text-muted-foreground">
                 这是您自己的账号密钥；明文只显示一次，请创建后立即保存。
               </DialogDescription>
             </div>

@@ -2259,7 +2259,7 @@ export default function DistillPage({ active = true, searchParamsOverride, curre
             <UIButton
               variant="ghost"
               size="icon"
-              className="size-7 rounded-[8px] text-[#858b9c] hover:bg-[#f1f3f6] hover:text-[#18181a]"
+              className="size-7 rounded-[8px] text-muted-foreground/80 hover:bg-[#f1f3f6] hover:text-[#18181a]"
               aria-label="收起 AI 修改面板"
               title="收起 AI 修改面板"
               onClick={() => setFlowAssistantPanelOpen(false)}
@@ -2562,7 +2562,7 @@ export default function DistillPage({ active = true, searchParamsOverride, curre
                 }
               />
               <div className={cn(CHAT_ACTIONS_CLASS, flowFullscreen && 'flex-nowrap gap-[6px]')}>
-                <span className={cn('min-w-0 truncate text-[12px] text-[#858b9c]', flowFullscreen && 'sr-only')}>{streamStatus}</span>
+                <span className={cn('min-w-0 truncate text-[12px] text-muted-foreground/80', flowFullscreen && 'sr-only')}>{streamStatus}</span>
                 <div className={cn(CHAT_ACTIONS_GROUP_CLASS, flowFullscreen && 'w-full flex-nowrap justify-start gap-[6px]')}>
                   <label>
                     <input
@@ -2970,7 +2970,7 @@ function SimpleTooltip({ title, children }: { title?: ReactNode; children: React
 
 function EmptyState({ description }: { description: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-[8px] py-[32px] text-center text-[13px] text-[#858b9c]">
+    <div className="flex flex-col items-center justify-center gap-[8px] py-[32px] text-center text-[13px] text-muted-foreground/80">
       {description}
     </div>
   );
@@ -3166,7 +3166,7 @@ function ActionCombobox({
         className="z-[130] max-h-[280px] w-[320px] overflow-y-auto p-[4px]"
       >
         {filtered.length === 0 ? (
-          <div className="px-[10px] py-[12px] text-center text-[13px] text-[#858b9c]">无匹配动作</div>
+          <div className="px-[10px] py-[12px] text-center text-[13px] text-muted-foreground/80">无匹配动作</div>
         ) : (
           filtered.map((option) => (
             <button
@@ -4719,7 +4719,7 @@ function SkillFlow({
                   <button
                     type="button"
                     className={cn(
-                      'pointer-events-none absolute right-[-8px] top-[-9px] z-[2] grid size-[20px] place-items-center rounded-full border border-[#e3e7ec] bg-white p-0 text-[15px] leading-none text-[#858b9c] opacity-0 shadow-[0_4px_10px_rgba(24,31,45,0.12)] transition-[opacity,background,color,border-color] hover:border-[#fecaca] hover:bg-[#fee2e2] hover:text-[#b42318] focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none',
+                      'pointer-events-none absolute right-[-8px] top-[-9px] z-[2] grid size-[20px] place-items-center rounded-full border border-[#e3e7ec] bg-white p-0 text-[15px] leading-none text-muted-foreground/80 opacity-0 shadow-[0_4px_10px_rgba(24,31,45,0.12)] transition-[opacity,background,color,border-color] hover:border-[#fecaca] hover:bg-[#fee2e2] hover:text-[#b42318] focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-none',
                       (hoveredEdgeId === edge.id || selectedEdgeId === edge.id)
                         && 'pointer-events-auto opacity-100',
                     )}
@@ -4891,7 +4891,7 @@ function FlowInspectorSection({
     <section className="grid min-w-0 gap-[12px] rounded-[16px] border border-[#e4e8ee] bg-white p-[14px] shadow-[0_6px_18px_rgba(24,31,45,0.035)]">
       <div className="grid min-w-0 gap-[2px]">
         <strong className="text-[13px] font-semibold text-[#18181a]">{title}</strong>
-        {description && <span className="text-[11px] leading-[1.5] text-[#858b9c]">{description}</span>}
+        {description && <span className="text-[11px] leading-[1.5] text-muted-foreground/80">{description}</span>}
       </div>
       <div className={SOURCE_META_LIST_CLASS}>{children}</div>
     </section>
@@ -4915,7 +4915,7 @@ function SkillFlowBasicInspector({
       <div className={FLOW_INSPECTOR_HEADER_CLASS}>
         <div className="grid min-w-0 gap-[3px]">
           <strong className="truncate text-[14px] font-semibold text-[#18181a]">基础信息 · {skill.name || '未命名 SOP'}</strong>
-          <span className="text-[11px] leading-[1.45] text-[#858b9c]">这里与源码视图的基础信息使用同一份草稿，修改会实时同步。</span>
+          <span className="text-[11px] leading-[1.45] text-muted-foreground/80">这里与源码视图的基础信息使用同一份草稿，修改会实时同步。</span>
         </div>
         <span className="shrink-0 rounded-full bg-[#edf8f5] px-[8px] py-[4px] text-[11px] text-[#04756f]">实时同步</span>
       </div>
@@ -5020,7 +5020,7 @@ function SkillFlowInspector({
       <div className={FLOW_INSPECTOR_HEADER_CLASS}>
         <div className="grid min-w-0 gap-[3px]">
           <strong className="truncate text-[14px] font-semibold text-[#18181a]">Node {nodeIndex + 1} · {String(node.name || nodeId)}</strong>
-          <span className="text-[11px] leading-[1.45] text-[#858b9c]">拖动左侧画布浏览；从节点右侧连接点拖到目标节点，可新增流转。</span>
+          <span className="text-[11px] leading-[1.45] text-muted-foreground/80">拖动左侧画布浏览；从节点右侧连接点拖到目标节点，可新增流转。</span>
         </div>
         <span className="shrink-0 rounded-full bg-[#edf8f5] px-[8px] py-[4px] text-[11px] text-[#04756f]">实时同步</span>
       </div>
@@ -6662,7 +6662,7 @@ export function EditableCapabilityReferencesLine({
               </div>
               <div className="max-h-[300px] overflow-y-auto p-[6px]">
                 {filteredOptions.length === 0 ? (
-                  <div className="px-[10px] py-[24px] text-center text-[12px] text-[#858b9c]">暂无可选能力</div>
+                  <div className="px-[10px] py-[24px] text-center text-[12px] text-muted-foreground/80">暂无可选能力</div>
                 ) : (
                   filteredOptions.map((option) => {
                     const checked = selected.has(option.value);
@@ -6690,7 +6690,7 @@ export function EditableCapabilityReferencesLine({
                               <span className="text-[10px] text-[#d20b0b]">{option.unavailableReason}</span>
                             )}
                           </span>
-                          <span className="mt-[2px] block truncate text-[11px] text-[#858b9c]">
+                          <span className="mt-[2px] block truncate text-[11px] text-muted-foreground/80">
                             {option.description || option.value}
                           </span>
                         </span>
@@ -6727,7 +6727,7 @@ export function EditableCapabilityReferencesLine({
                   })
                 )}
               </div>
-              <div className="border-t border-[#eceef1] px-[12px] py-[8px] text-[11px] leading-[1.45] text-[#858b9c]">
+              <div className="border-t border-[#eceef1] px-[12px] py-[8px] text-[11px] leading-[1.45] text-muted-foreground/80">
                 通用能力始终可由模型自主选择；仅限 SOP 的能力需在当前节点选择。标记为强制执行后，成功调用才允许推进节点。
               </div>
             </PopoverContent>

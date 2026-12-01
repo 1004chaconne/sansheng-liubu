@@ -50,11 +50,11 @@ export default function TeamCard({ team, agents, busy = false, onOpen }: TeamCar
           {`${members.length} 名成员`}
         </Badge>
       </div>
-      <p className="line-clamp-2 min-h-[34px] text-[12px] leading-[17px] text-[#757f9c]">
+      <p className="line-clamp-2 min-h-[34px] text-[12px] leading-[17px] text-muted-foreground">
         {team.description || '暂无描述'}
       </p>
       <div className="flex items-center justify-between gap-[8px]">
-        <span className="flex min-w-0 items-center gap-[6px] text-[12px] text-[#757f9c]">
+        <span className="flex min-w-0 items-center gap-[6px] text-[12px] text-muted-foreground">
           {leader && (
             <EmployeeAvatar agent={agentById(leader.agent_id)} size={20} className="shrink-0" />
           )}

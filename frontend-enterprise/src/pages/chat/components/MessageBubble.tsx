@@ -161,7 +161,7 @@ export default function MessageBubble({ chat, item, render }: MessageBubbleProps
             </button>
           )}
           {statusOnly ? (
-            <div className="text-[13px] text-[#858b9c]">{visibleContent}</div>
+            <div className="text-[13px] text-muted-foreground/80">{visibleContent}</div>
           ) : showInlineTrace && summary ? (
             <ExecutionRecord
               traceTurnId={traceTurnId}

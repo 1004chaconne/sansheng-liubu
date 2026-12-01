@@ -92,12 +92,12 @@ export default function ToolSetDetailPage({ onLogout }: { onLogout?: () => void 
             <button
               type="button"
               onClick={() => navigate('/enterprise/tools')}
-              className="text-[12px] text-[#757f9c] hover:text-[#18181a]"
+              className="text-[12px] text-muted-foreground hover:text-[#18181a]"
             >
               ← 返回工具页
             </button>
             <span className="text-[15px] font-medium text-[#18181a]">{title}</span>
-            {server && <span className="text-[12px] text-[#858b9c]">{server.name}</span>}
+            {server && <span className="text-[12px] text-muted-foreground/80">{server.name}</span>}
           </div>
         }
       />
@@ -113,7 +113,7 @@ export default function ToolSetDetailPage({ onLogout }: { onLogout?: () => void 
           <span className="text-[13px] text-[#464c5e]">
             已启用 {stats.enabled}/{stats.total}
           </span>
-          <span className="text-[12px] text-[#858b9c]">
+          <span className="text-[12px] text-muted-foreground/80">
             {stats.allEnabled ? '整个工具集可用' : '部分或全部工具已停用'}
           </span>
         </div>
@@ -125,7 +125,7 @@ export default function ToolSetDetailPage({ onLogout }: { onLogout?: () => void 
       <div className="mt-[16px] overflow-hidden rounded-[14px] border-[0.5px] border-[#e3e7f1] bg-white">
         <table className="w-full table-fixed border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#eef1f6] text-[12px] text-[#858b9c]">
+            <tr className="border-b border-[#eef1f6] text-[12px] text-muted-foreground/80">
               <th className="px-[16px] py-[10px] font-normal">工具</th>
               <th className="w-[160px] px-[16px] py-[10px] font-normal">桶</th>
               <th className="w-[120px] px-[16px] py-[10px] font-normal">状态</th>
@@ -137,11 +137,11 @@ export default function ToolSetDetailPage({ onLogout }: { onLogout?: () => void 
               <tr key={row.id} className="border-b border-[#f4f6fa] last:border-0">
                 <td className="px-[16px] py-[12px]">
                   <div className="truncate text-[13px] text-[#18181a]">{row.display_name || row.name}</div>
-                  <div className="truncate text-[11px] text-[#858b9c]">{row.name}</div>
+                  <div className="truncate text-[11px] text-muted-foreground/80">{row.name}</div>
                 </td>
                 <td className="px-[16px] py-[12px] text-[12px] text-[#464c5e]">{row.bucket || '未分桶'}</td>
                 <td className="px-[16px] py-[12px] text-[12px]">
-                  <span className={row.enabled ? 'text-[#0f9d58]' : 'text-[#858b9c]'}>
+                  <span className={row.enabled ? 'text-[#0f9d58]' : 'text-muted-foreground/80'}>
                     {row.enabled ? '已启用' : '已停用'}
                   </span>
                 </td>
@@ -158,7 +158,7 @@ export default function ToolSetDetailPage({ onLogout }: { onLogout?: () => void 
             ))}
             {!tools.length && (
               <tr>
-                <td colSpan={4} className="px-[16px] py-[28px] text-center text-[12px] text-[#858b9c]">
+                <td colSpan={4} className="px-[16px] py-[28px] text-center text-[12px] text-muted-foreground/80">
                   {loading ? '加载中…' : '该工具集下还没有工具（可在工具页点「发现/同步」）'}
                 </td>
               </tr>

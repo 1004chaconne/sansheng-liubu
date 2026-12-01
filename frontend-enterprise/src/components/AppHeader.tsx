@@ -244,7 +244,7 @@ export default function AppHeader({
                   (initial ?? '--')
                 )}
               </span>
-              <IconChevronDown className="size-[14px] shrink-0 text-[#757F9C]" />
+              <IconChevronDown className="size-[14px] shrink-0 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"

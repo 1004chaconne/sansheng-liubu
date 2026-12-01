@@ -246,7 +246,7 @@ export default function QuickStartGuide({ isAdmin }: { isAdmin: boolean }) {
         </div>
 
         <div className="flex items-center justify-between gap-[16px]">
-          <span className="shrink-0 py-[3px] text-[14px] leading-normal text-[#858b9c]">
+          <span className="shrink-0 py-[3px] text-[14px] leading-normal text-muted-foreground/80">
             {step + 1} / {steps.length}
           </span>
           <div className="flex min-w-0 items-center gap-[16px] max-[420px]:gap-[8px]">

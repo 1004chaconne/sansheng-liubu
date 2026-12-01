@@ -83,21 +83,21 @@ export default function BindingManagers({ bindingId, users, creatorUserId }: Pro
     <div className="flex flex-col gap-[12px] border-t border-[#eef0f4] pt-[16px]">
       <div className="flex min-w-0 flex-col gap-[4px]">
         <span className="text-[13px] font-semibold text-[#18181a]">渠道协作管理</span>
-        <span className="text-[12px] leading-[1.6] text-[#858b9c]">
+        <span className="text-[12px] leading-[1.6] text-muted-foreground/80">
           协作者可配置/轮换凭证、管理挂载员工、启停渠道，但不能删除渠道或管理其他协作者。
         </span>
       </div>
       {loading ? (
-        <span className="text-[12px] text-[#858b9c]">加载中…</span>
+        <span className="text-[12px] text-muted-foreground/80">加载中…</span>
       ) : managers.length === 0 ? (
-        <span className="text-[12px] text-[#858b9c]">暂无协作者</span>
+        <span className="text-[12px] text-muted-foreground/80">暂无协作者</span>
       ) : (
         <ul className="flex flex-col gap-[8px]">
           {managers.map((m) => (
             <li key={m.user_id} className="flex items-center justify-between gap-[12px]">
               <div className="flex min-w-0 flex-col">
                 <span className="truncate text-[12px] text-[#18181a]">{m.name || m.user_id}</span>
-                <span className="text-[11px] text-[#858b9c]">
+                <span className="text-[11px] text-muted-foreground/80">
                   授权人：{m.granted_by_name || m.granted_by_user_id || '-'}
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default function BindingManagers({ bindingId, users, creatorUserId }: Pro
           </UIButton>
         </div>
       ) : (
-        <span className="text-[11px] text-[#858b9c]">无可添加的成员（协作者须为当前租户内部成员，且排除创建者与管理员）</span>
+        <span className="text-[11px] text-muted-foreground/80">无可添加的成员（协作者须为当前租户内部成员，且排除创建者与管理员）</span>
       )}
     </div>
   );

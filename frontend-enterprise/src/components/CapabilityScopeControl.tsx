@@ -94,13 +94,13 @@ export function CapabilityScopeControl({
           </Tooltip>
         </div>
         {!compact && (
-          <p className="mt-[2px] text-[12px] leading-[1.55] text-[#858b9c]">
+          <p className="mt-[2px] text-[12px] leading-[1.55] text-muted-foreground/80">
             {isSopSpecific ? SOP_SPECIFIC_INLINE_DESCRIPTIONS[resourceType] : '闲聊与 SOP 执行中均可自主调用。'}
           </p>
         )}
       </div>
       <div className="flex shrink-0 items-center gap-[8px]">
-        <span className={cn('text-[12px]', !isSopSpecific ? 'font-medium text-[#18181a]' : 'text-[#858b9c]')}>
+        <span className={cn('text-[12px]', !isSopSpecific ? 'font-medium text-[#18181a]' : 'text-muted-foreground/80')}>
           通用
         </span>
         <Switch
@@ -109,7 +109,7 @@ export function CapabilityScopeControl({
           aria-label="切换能力范围"
           onCheckedChange={(checked) => onChange(checked ? 'sop_specific' : 'general')}
         />
-        <span className={cn('text-[12px]', isSopSpecific ? 'font-medium text-[#18181a]' : 'text-[#858b9c]')}>
+        <span className={cn('text-[12px]', isSopSpecific ? 'font-medium text-[#18181a]' : 'text-muted-foreground/80')}>
           仅限 SOP
         </span>
       </div>

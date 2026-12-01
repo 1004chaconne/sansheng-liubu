@@ -62,7 +62,7 @@ function NavChevron({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-[14px] place-items-center text-[#757f9c] transition-colors enabled:hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-35"
+      className="grid size-[14px] place-items-center text-muted-foreground transition-colors enabled:hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-35"
     >
       <IconChevronDown
         className={cn('size-[14px]', direction === 'prev' ? 'rotate-90' : '-rotate-90')}
@@ -116,7 +116,7 @@ export default function PlatformResourceDrawer({
               type="button"
               aria-label="关闭"
               onClick={onClose}
-              className="grid size-[14px] place-items-center text-[#757f9c] transition-colors hover:text-[#18181a]"
+              className="grid size-[14px] place-items-center text-muted-foreground transition-colors hover:text-[#18181a]"
             >
               <XIcon className="size-[14px]" strokeWidth={1.75} />
             </button>
@@ -132,7 +132,7 @@ export default function PlatformResourceDrawer({
               <p className="text-[16px] font-medium capitalize text-[#464c5e]">
                 {title}
               </p>
-              <p className="text-[12px] leading-[18px] text-[#757f9c]">
+              <p className="text-[12px] leading-[18px] text-muted-foreground">
                 {description}
               </p>
             </div>
@@ -163,7 +163,7 @@ export default function PlatformResourceDrawer({
 
           <div className="flex min-h-0 flex-1 flex-col gap-[8px]">
             <span className="text-[12px] capitalize text-[#464c5e]">说明</span>
-            <p className="text-[12px] leading-[20px] text-[#757f9c]">
+            <p className="text-[12px] leading-[20px] text-muted-foreground">
               {detailText}
             </p>
           </div>

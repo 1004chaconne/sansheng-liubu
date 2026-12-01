@@ -251,7 +251,7 @@ export default function Composer({ chat }: { chat: UseChatSession }) {
                         <p className="font-medium text-[#464c5e]">
                           {displayedAgent ? employeeDisplayName(displayedAgent) : displayedProfile.roleName}
                         </p>
-                        <p className="text-[#757f9c]">{displayedProfile.roleName}</p>
+                        <p className="text-muted-foreground">{displayedProfile.roleName}</p>
                       </div>
                     </div>
                   </div>
@@ -259,7 +259,7 @@ export default function Composer({ chat }: { chat: UseChatSession }) {
               </div>
 
               <div className="flex w-full flex-col gap-[8px] px-[8px]">
-                <p className="w-full text-[10px] capitalize leading-[14px] text-[#757f9c]">
+                <p className="w-full text-[10px] capitalize leading-[14px] text-muted-foreground">
                   {emptyRoleSummary}
                 </p>
                 {emptyProfileTags.length > 0 && (
@@ -269,7 +269,7 @@ export default function Composer({ chat }: { chat: UseChatSession }) {
                         key={`${tag}-${index}`}
                         className="flex h-[16px] items-center justify-center rounded-[10px] border-[0.5px] border-[#e3e7f1] px-[8px] py-[2px]"
                       >
-                        <span className="whitespace-nowrap text-[8px] capitalize leading-normal text-[#757f9c]">
+                        <span className="whitespace-nowrap text-[8px] capitalize leading-normal text-muted-foreground">
                           {tag}
                         </span>
                       </div>
@@ -386,11 +386,11 @@ export default function Composer({ chat }: { chat: UseChatSession }) {
                         {slashCommandKindLabel(command.kind)}
                       </span>
                     </span>
-                    <span className="truncate text-[11px] text-[#858b9c]">
+                    <span className="truncate text-[11px] text-muted-foreground/80">
                       {command.description || command.command}
                     </span>
                   </span>
-                  <code className="shrink-0 text-[11px] text-[#858b9c]">{command.command}</code>
+                  <code className="shrink-0 text-[11px] text-muted-foreground/80">{command.command}</code>
                 </button>
               ))}
             </div>
@@ -507,7 +507,7 @@ export default function Composer({ chat }: { chat: UseChatSession }) {
                 >
                   <span className={cn(
                     'relative inline-grid size-[16px] shrink-0 place-items-center rounded-full transition-colors',
-                    scheduleIntentHovered ? 'text-[#18181a]' : 'text-[#858b9c]',
+                    scheduleIntentHovered ? 'text-[#18181a]' : 'text-muted-foreground/80',
                   )}
                   >
                     <StaffdeckIcon

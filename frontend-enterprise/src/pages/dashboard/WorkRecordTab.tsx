@@ -72,12 +72,12 @@ export type WorkRecordTabProps = {
 const capabilityCardClass = 'group relative flex h-[230px] w-full min-w-0 appearance-none flex-col items-stretch gap-[6px] overflow-hidden rounded-[20px] border px-[24px] py-[20px] text-left transition-[transform,box-shadow] duration-[180ms] ease-[ease] hover:-translate-y-[2px]';
 const capabilityLightCardClass = 'border-[#f6f6f6] bg-white shadow-[0_4px_10px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_26px_rgba(0,0,0,0.08)]';
 const capabilityDarkCardClass = 'border-[#29282d] bg-[#29282d] text-white shadow-none hover:shadow-[0_12px_26px_rgba(0,0,0,0.28)]';
-const capabilityArrowClass = 'pointer-events-none absolute top-[13px] right-[8px] size-[20px] text-[#858b9c] group-data-[tone=dark]:text-[#c7ccd6]';
-const capabilityGlyphClass = 'size-[14px] shrink-0 text-[#858b9c] group-data-[tone=dark]:text-white';
-const capabilityNameClass = 'min-w-0 truncate text-[14px] font-normal text-[#858b9c] group-data-[tone=dark]:text-white';
+const capabilityArrowClass = 'pointer-events-none absolute top-[13px] right-[8px] size-[20px] text-muted-foreground/80 group-data-[tone=dark]:text-[#c7ccd6]';
+const capabilityGlyphClass = 'size-[14px] shrink-0 text-muted-foreground/80 group-data-[tone=dark]:text-white';
+const capabilityNameClass = 'min-w-0 truncate text-[14px] font-normal text-muted-foreground/80 group-data-[tone=dark]:text-white';
 const capabilityBarClass = 'block h-[4px] w-full overflow-hidden rounded-[90px] bg-[#e9e9e9] group-data-[tone=dark]:bg-[#6a6a6a]';
 const capabilityBarFillClass = 'block h-full w-[20px] rounded-[90px] bg-[#282931] group-data-[tone=dark]:bg-[#e9e9e9]';
-const capabilityDescClass = 'line-clamp-5 min-w-0 overflow-hidden text-[10px] leading-[16px] font-normal text-[#757f9c] [overflow-wrap:anywhere] group-data-[tone=dark]:line-clamp-2 group-data-[tone=dark]:text-[#f6f6f6]';
+const capabilityDescClass = 'line-clamp-5 min-w-0 overflow-hidden text-[10px] leading-[16px] font-normal text-muted-foreground [overflow-wrap:anywhere] group-data-[tone=dark]:line-clamp-2 group-data-[tone=dark]:text-[#f6f6f6]';
 
 export default function WorkRecordTab({
   panelStates = {},
@@ -175,7 +175,7 @@ export default function WorkRecordTab({
       </div>
       <ActivityTimeline events={activityEvents} />
       <div className="flex w-full min-w-0 max-w-full flex-col gap-[10px] mt-[20px]">
-        <div className="inline-flex items-center gap-[6px] self-start text-[14px] capitalize leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+        <div className="inline-flex items-center gap-[6px] self-start text-[14px] capitalize leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
           <IconGrowthArrow className="size-[14px] shrink-0" />
           成长记录
         </div>
@@ -191,7 +191,7 @@ export default function WorkRecordTab({
                   <span className="relative z-10 size-[8px] shrink-0 rounded-full bg-[#18181a] in-data-[theme=dark]:bg-[#f0f2f6]" />
                   <div className="relative flex w-[136px] flex-col gap-[4px] rounded-[14px] bg-[#f6f6f6] px-[16px] py-[10px] in-data-[theme=dark]:bg-[#2b2d33]">
                     <span className="absolute top-[-8px] left-1/2 size-0 -translate-x-1/2 border-x-6 border-b-8 border-x-transparent border-b-[#f6f6f6] in-data-[theme=dark]:border-b-[#2b2d33]" />
-                    <span className="truncate text-[10px] leading-none text-[#757f9c]">{item.kind}</span>
+                    <span className="truncate text-[10px] leading-none text-muted-foreground">{item.kind}</span>
                     <span className="truncate text-[12px] leading-none text-[#464c5e] in-data-[theme=dark]:text-[#c9cede]">
                       {staffdeckDisplayText(item.title)}
                     </span>
@@ -278,7 +278,7 @@ function ClickableMetric({
       className={`flex min-w-px flex-[1_0_0] cursor-pointer flex-col justify-center gap-[4px] rounded-[20px] px-[32px] py-[16px] text-left transition-colors ${metricToneClass[tone]}`}
     >
       <strong className={`text-[18px] font-medium leading-none ${metricValueToneClass[tone]}`}>{value}{suffix}</strong>
-      <span className="text-[12px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">{label}</span>
+      <span className="text-[12px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">{label}</span>
     </button>
   );
 }
@@ -398,7 +398,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
   return (
     <div className="flex w-full min-w-0 flex-col gap-[16px]">
       <div className="flex h-[36px] flex-wrap items-center justify-between gap-[12px]">
-        <div className="flex items-center gap-[6px] text-[14px] text-[#858b9c] in-data-[theme=dark]:text-[#8b93a6]">
+        <div className="flex items-center gap-[6px] text-[14px] text-muted-foreground/80 in-data-[theme=dark]:text-[#8b93a6]">
           <IconProfileCalendar className="size-[14px] shrink-0" />
           {formatAnchorLabel(mode, range)}
         </div>
@@ -435,7 +435,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
               className={`flex w-[50px] items-center justify-center px-[8px] text-[12px] transition-colors ${
                 mode === item.key
                   ? 'font-medium text-[#464c5e] in-data-[theme=dark]:text-[#f0f2f6]'
-                  : 'text-[#757f9c] hover:text-[#464c5e] in-data-[theme=dark]:text-[#8b93a6]'
+                  : 'text-muted-foreground hover:text-[#464c5e] in-data-[theme=dark]:text-[#8b93a6]'
               }`}
             >
               {item.label}
@@ -482,7 +482,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
                             <span className="text-[12px] font-medium text-[#18181a] in-data-[theme=dark]:text-[#f0f2f6]">
                               {track.label}
                             </span>
-                            <span className="text-[11px] text-[#858b9c]">
+                            <span className="text-[11px] text-muted-foreground/80">
                               共{segment.count}
                               {track.unit}
                             </span>
@@ -493,7 +493,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
                                 key={`${track.key}-${event.time}-${eventIndex}`}
                                 className="flex items-start gap-[8px] text-[11px] leading-[15px]"
                               >
-                                <span className="shrink-0 tabular-nums text-[#858b9c]">
+                                <span className="shrink-0 tabular-nums text-muted-foreground/80">
                                   {formatHm(new Date(event.time))}
                                 </span>
                                 <span className="flex-1 break-words text-[#464c5e] in-data-[theme=dark]:text-[#c9cede]">
@@ -502,7 +502,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
                               </div>
                             ))}
                             {segment.events.length > 12 && (
-                              <div className="text-[11px] text-[#858b9c]">…等{segment.events.length}项</div>
+                              <div className="text-[11px] text-muted-foreground/80">…等{segment.events.length}项</div>
                             )}
                           </div>
                         </HoverCardContent>
@@ -514,7 +514,7 @@ function ActivityTimeline({ events }: ActivityTimelineProps) {
             </div>
           </div>
 
-          <div className="flex h-[16px] w-full items-center justify-between px-[12px] text-[12px] leading-none text-[#858b9c] in-data-[theme=dark]:text-[#8b93a6]">
+          <div className="flex h-[16px] w-full items-center justify-between px-[12px] text-[12px] leading-none text-muted-foreground/80 in-data-[theme=dark]:text-[#8b93a6]">
             {ticks.map((tick, index) => (
               <span key={`tick-${index}`} className="relative w-0">
                 <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap">
@@ -533,7 +533,7 @@ function TimelineEmptyState({ text }: { text: string }) {
   return (
     <div className="flex min-h-[178px] w-full flex-col items-center justify-center gap-[10px] rounded-[20px] border border-dashed border-[#e3e7f1] in-data-[theme=dark]:border-[#343741]">
       <IconProfileCalendar className="size-[24px] text-[#c0c5d2] in-data-[theme=dark]:text-[#5b606d]" />
-      <span className="text-[13px] leading-none text-[#858b9c] in-data-[theme=dark]:text-[#8b93a6]">
+      <span className="text-[13px] leading-none text-muted-foreground/80 in-data-[theme=dark]:text-[#8b93a6]">
         {text}
       </span>
     </div>
@@ -582,7 +582,7 @@ function WeekCalendar({
                 isToday ? 'bg-[#e8f0ff] in-data-[theme=dark]:bg-[#1d2c47]' : ''
               }`}
             >
-              <span className="text-[14px] leading-none text-[#858b9c] in-data-[theme=dark]:text-[#8b93a6]">
+              <span className="text-[14px] leading-none text-muted-foreground/80 in-data-[theme=dark]:text-[#8b93a6]">
                 {date.getDate()}
               </span>
               <div className="flex w-full flex-col gap-[2px]">
@@ -591,7 +591,7 @@ function WeekCalendar({
                     <HoverCardTrigger asChild>
                       <div className="flex cursor-default items-center gap-[6px] rounded-[8px] p-[4px] transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]">
                         <span className={`size-[6px] shrink-0 rounded-full ${item.dot}`} />
-                        <span className="truncate text-[10px] leading-none capitalize text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                        <span className="truncate text-[10px] leading-none capitalize text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                           {item.label}
                         </span>
                       </div>
@@ -601,7 +601,7 @@ function WeekCalendar({
                         <span className={`mt-[4px] size-[6px] shrink-0 rounded-full ${item.dot}`} />
                         <span className="flex-1 break-words text-[12px] leading-[17px] text-[#464c5e] in-data-[theme=dark]:text-[#c9cede]">
                           {item.time ? (
-                            <span className="mr-[6px] tabular-nums text-[#858b9c]">{item.time}</span>
+                            <span className="mr-[6px] tabular-nums text-muted-foreground/80">{item.time}</span>
                           ) : null}
                           {item.label}
                         </span>
@@ -615,7 +615,7 @@ function WeekCalendar({
                     onClick={() => toggle(key)}
                     className="flex items-center gap-[6px] rounded-[8px] p-[4px] text-left transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]"
                   >
-                    <span className="truncate text-[10px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                    <span className="truncate text-[10px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                       还有{overflow}项
                     </span>
                   </button>
@@ -626,7 +626,7 @@ function WeekCalendar({
                     onClick={() => toggle(key)}
                     className="flex items-center gap-[6px] rounded-[8px] p-[4px] text-left transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]"
                   >
-                    <span className="truncate text-[10px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                    <span className="truncate text-[10px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                       收起
                     </span>
                   </button>
@@ -657,7 +657,7 @@ function MonthCalendar({
         {['周日', '周一', '周二', '周三', '周四', '周五', '周六'].map((day) => (
           <div
             key={day}
-            className="px-[12px] py-[8px] text-[12px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]"
+            className="px-[12px] py-[8px] text-[12px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]"
           >
             {day}
           </div>
@@ -681,7 +681,7 @@ function MonthCalendar({
                 key={key}
                 className={`flex min-h-[136px] flex-col gap-[8px] px-[12px] py-[10px] ${inMonth ? '' : 'opacity-45'}`}
               >
-                <span className="text-[14px] leading-none text-[#858b9c] in-data-[theme=dark]:text-[#8b93a6]">
+                <span className="text-[14px] leading-none text-muted-foreground/80 in-data-[theme=dark]:text-[#8b93a6]">
                   {dayLabel}
                 </span>
                 <div className="flex flex-col gap-[2px]">
@@ -690,7 +690,7 @@ function MonthCalendar({
                       <HoverCardTrigger asChild>
                         <div className="flex cursor-default items-center gap-[6px] rounded-[8px] p-[4px] transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]">
                           <span className={`size-[6px] shrink-0 rounded-full ${item.dot}`} />
-                          <span className="truncate text-[10px] leading-none capitalize text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                          <span className="truncate text-[10px] leading-none capitalize text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                             {item.label}
                           </span>
                         </div>
@@ -700,7 +700,7 @@ function MonthCalendar({
                           <span className={`mt-[4px] size-[6px] shrink-0 rounded-full ${item.dot}`} />
                           <span className="flex-1 break-words text-[12px] leading-[17px] text-[#464c5e] in-data-[theme=dark]:text-[#c9cede]">
                             {item.time ? (
-                              <span className="mr-[6px] tabular-nums text-[#858b9c]">{item.time}</span>
+                              <span className="mr-[6px] tabular-nums text-muted-foreground/80">{item.time}</span>
                             ) : null}
                             {item.label}
                           </span>
@@ -714,7 +714,7 @@ function MonthCalendar({
                       onClick={() => toggle(key)}
                       className="flex items-center gap-[6px] rounded-[8px] p-[4px] text-left transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]"
                     >
-                      <span className="truncate text-[10px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                      <span className="truncate text-[10px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                         还有{overflow}项
                       </span>
                     </button>
@@ -725,7 +725,7 @@ function MonthCalendar({
                       onClick={() => toggle(key)}
                       className="flex items-center gap-[6px] rounded-[8px] p-[4px] text-left transition-colors hover:bg-[#f6f6f6] in-data-[theme=dark]:hover:bg-[#2b2d33]"
                     >
-                      <span className="truncate text-[10px] leading-none text-[#757f9c] in-data-[theme=dark]:text-[#8b93a6]">
+                      <span className="truncate text-[10px] leading-none text-muted-foreground in-data-[theme=dark]:text-[#8b93a6]">
                         收起
                       </span>
                     </button>

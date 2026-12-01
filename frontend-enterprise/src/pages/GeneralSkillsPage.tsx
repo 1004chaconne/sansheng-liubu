@@ -111,7 +111,7 @@ const SECTION_CARD_CLASS =
 const SECTION_CARD_TITLE_CLASS = 'text-[14px] font-medium text-[#18181a]';
 const FIELD_LABEL_CLASS = 'text-[13px] font-medium text-[#18181a]';
 const RETURN_BUTTON_CLASS =
-  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]!';
+  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]!';
 const PRIMARY_BUTTON_CLASS =
   'h-8 gap-1 rounded-[10px] bg-[#18181a] px-5 text-[12px] font-normal text-white hover:bg-[#303030]';
 const DELETE_BUTTON_CLASS =
@@ -129,7 +129,7 @@ const SKILL_FILE_EDITOR_CLASS =
 const SKILL_FILE_TREE_CLASS =
   'grid min-w-0 grid-rows-[auto_minmax(0,1fr)_auto] border-r border-[#e3e7f1] bg-white';
 const SKILL_FILE_TREE_HEADER_CLASS =
-  'flex min-h-[44px] items-center gap-2 border-b border-[#e3e7f1] bg-[#f6f6f6] px-[14px] text-[12px] font-medium text-[#757f9c]';
+  'flex min-h-[44px] items-center gap-2 border-b border-[#e3e7f1] bg-[#f6f6f6] px-[14px] text-[12px] font-medium text-muted-foreground';
 const SKILL_FILE_TREE_LIST_CLASS =
   'min-h-0 overflow-auto bg-white p-2';
 const SKILL_FILE_TREE_ACTIONS_CLASS =
@@ -137,15 +137,15 @@ const SKILL_FILE_TREE_ACTIONS_CLASS =
 const SKILL_FILE_PANE_CLASS =
   'grid min-w-0 grid-rows-[auto_minmax(0,1fr)]';
 const SKILL_FILE_TAB_CLASS =
-  'flex min-h-[44px] items-center gap-2 border-b border-[#e3e7f1] bg-[#f6f6f6] px-[14px] text-[12px] font-medium text-[#757f9c]';
+  'flex min-h-[44px] items-center gap-2 border-b border-[#e3e7f1] bg-[#f6f6f6] px-[14px] text-[12px] font-medium text-muted-foreground';
 const SKILL_FILE_TAB_ACTION_BUTTON_CLASS =
-  'inline-flex h-[28px] shrink-0 items-center gap-[4px] rounded-[6px] px-[8px] text-[12px] font-medium text-[#757f9c] transition-colors hover:bg-[#edf1f7] hover:text-[#18181a] disabled:pointer-events-none disabled:opacity-40';
+  'inline-flex h-[28px] shrink-0 items-center gap-[4px] rounded-[6px] px-[8px] text-[12px] font-medium text-muted-foreground transition-colors hover:bg-[#edf1f7] hover:text-[#18181a] disabled:pointer-events-none disabled:opacity-40';
 const SKILL_CODE_EDITOR_CLASS =
   'relative min-h-0 overflow-hidden bg-[#fafafa] font-mono text-[13px] leading-[1.7] tab-[2] shadow-[inset_0_1px_0_#e3e7f1]';
 const SKILL_MARKDOWN_PREVIEW_CLASS =
   'min-h-0 overflow-auto bg-white p-[18px_20px] text-[14px] leading-[1.8] text-[#18181a]';
 const SKILL_MARKDOWN_PREVIEW_BODY_CLASS =
-  '[&>h1]:mb-4 [&>h1]:text-[22px] [&>h1]:font-semibold [&>h1]:leading-[1.35] [&>h2]:mb-3 [&>h2]:mt-6 [&>h2]:text-[18px] [&>h2]:font-semibold [&>h2]:leading-[1.4] [&>h3]:mb-2 [&>h3]:mt-5 [&>h3]:text-[16px] [&>h3]:font-semibold [&>p]:mb-3 [&>p]:whitespace-pre-wrap [&>ul]:mb-3 [&>ol]:mb-3 [&>ul]:pl-6 [&>ol]:pl-6 [&>li]:mb-1 [&>blockquote]:mb-3 [&>blockquote]:border-l-2 [&>blockquote]:border-[#e3e7f1] [&>blockquote]:pl-4 [&>blockquote]:text-[#757f9c] [&>code]:rounded-[4px] [&>code]:bg-[#f6f7fb] [&>code]:px-1 [&>code]:py-[1px] [&>code]:font-mono [&>pre]:mb-3 [&>pre]:overflow-auto [&>pre]:rounded-[10px] [&>pre]:bg-[#f6f7fb] [&>pre]:p-4 [&_table]:mb-3 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-[#e3e7f1] [&_th]:bg-[#f6f7fb] [&_th]:px-3 [&_th]:py-2 [&_td]:border [&_td]:border-[#e3e7f1] [&_td]:px-3 [&_td]:py-2';
+  '[&>h1]:mb-4 [&>h1]:text-[22px] [&>h1]:font-semibold [&>h1]:leading-[1.35] [&>h2]:mb-3 [&>h2]:mt-6 [&>h2]:text-[18px] [&>h2]:font-semibold [&>h2]:leading-[1.4] [&>h3]:mb-2 [&>h3]:mt-5 [&>h3]:text-[16px] [&>h3]:font-semibold [&>p]:mb-3 [&>p]:whitespace-pre-wrap [&>ul]:mb-3 [&>ol]:mb-3 [&>ul]:pl-6 [&>ol]:pl-6 [&>li]:mb-1 [&>blockquote]:mb-3 [&>blockquote]:border-l-2 [&>blockquote]:border-[#e3e7f1] [&>blockquote]:pl-4 [&>blockquote]:text-muted-foreground [&>code]:rounded-[4px] [&>code]:bg-[#f6f7fb] [&>code]:px-1 [&>code]:py-[1px] [&>code]:font-mono [&>pre]:mb-3 [&>pre]:overflow-auto [&>pre]:rounded-[10px] [&>pre]:bg-[#f6f7fb] [&>pre]:p-4 [&_table]:mb-3 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-[#e3e7f1] [&_th]:bg-[#f6f7fb] [&_th]:px-3 [&_th]:py-2 [&_td]:border [&_td]:border-[#e3e7f1] [&_td]:px-3 [&_td]:py-2';
 const SKILL_CODE_HIGHLIGHT_CLASS =
   'pointer-events-none absolute inset-0 z-[1] m-0 overflow-hidden whitespace-pre p-[18px_20px] text-[#18181a] tab-[2]';
 const SKILL_CODE_HIGHLIGHT_CODE_CLASS =
@@ -154,7 +154,7 @@ const SKILL_CODE_INPUT_CLASS =
   'absolute inset-0 z-[2] m-0 size-full min-h-0 resize-none overflow-auto rounded-none border-0 bg-transparent! p-[18px_20px] font-[inherit] leading-[inherit] tracking-normal whitespace-pre text-transparent caret-[#18181a] outline-none tab-[2] [scrollbar-gutter:stable] selection:bg-[rgba(0,120,215,0.24)] [-webkit-text-fill-color:transparent]';
 const SKILL_RESULT_LAYOUT_CLASS = 'grid gap-5';
 const SKILL_SECTION_LABEL_CLASS =
-  'mb-2 text-[12px] font-semibold text-[#757f9c]';
+  'mb-2 text-[12px] font-semibold text-muted-foreground';
 const SKILL_REPLY_PANEL_CLASS =
   'rounded-xl border border-[#eceef1] bg-white p-[16px_18px]';
 const SKILL_REPLY_TEXT_CLASS =
@@ -169,7 +169,7 @@ const SKILL_TRACE_DOT_CLASS =
 const SKILL_TRACE_TITLE_CLASS =
   'text-[13px] font-semibold text-[#18181a]';
 const SKILL_TRACE_MESSAGE_CLASS =
-  'mt-[2px] break-words text-[12px] leading-[1.55] text-[#757f9c]';
+  'mt-[2px] break-words text-[12px] leading-[1.55] text-muted-foreground';
 const SKILL_TRACE_CODE_DETAILS_CLASS =
   'group/gs-trace box-border w-full min-w-0 max-w-full overflow-hidden rounded-xl border border-[#eceef1] bg-white';
 const SKILL_TRACE_CODE_SUMMARY_CLASS =
@@ -180,7 +180,7 @@ const SKILL_OUTPUT_STACK_CLASS = 'grid gap-[10px]';
 
 function skillFileNodeClass(active: boolean) {
   return cn(
-    'flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-[10px] py-2 text-left text-[12px] text-[#757f9c] transition-[background,color,box-shadow] duration-150',
+    'flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-[10px] py-2 text-left text-[12px] text-muted-foreground transition-[background,color,box-shadow] duration-150',
     'hover:bg-[#f6f6f6] hover:text-[#18181a]',
     active && 'bg-[#f6f6f6] text-[#18181a]',
   );
@@ -188,7 +188,7 @@ function skillFileNodeClass(active: boolean) {
 
 function TraceDisclosureLabel() {
   return (
-    <span className="ml-auto text-[12px] font-medium text-[#757f9c]">
+    <span className="ml-auto text-[12px] font-medium text-muted-foreground">
       <span className="group-open/gs-trace:hidden">展开</span>
       <span className="hidden group-open/gs-trace:inline">收起</span>
     </span>
@@ -678,7 +678,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
           <span className="truncate font-medium leading-[18px] text-[#18181a]" title={row.name}>
             {row.name}
           </span>
-          <span className="truncate text-[#858b9c]" title={row.slug}>
+          <span className="truncate text-muted-foreground/80" title={row.slug}>
             {row.slug}
           </span>
         </div>
@@ -707,7 +707,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
       title: '创建者',
       width: 120,
       render: (row) => (
-        <span className="block truncate text-[#858b9c]" title={resourceCreatorName(row)}>
+        <span className="block truncate text-muted-foreground/80" title={resourceCreatorName(row)}>
           {resourceCreatorName(row) || '-'}
         </span>
       ),
@@ -743,15 +743,15 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
         <div className="flex min-w-0 items-start justify-between gap-[10px]">
           <div className="min-w-0">
             <strong className="block truncate text-[14px] font-semibold text-[#18181a]">{row.name}</strong>
-            <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{row.slug}</span>
-            <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">创建者：{resourceCreatorName(row) || '-'}</span>
+            <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{row.slug}</span>
+            <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">创建者：{resourceCreatorName(row) || '-'}</span>
           </div>
           {renderActions(row)}
         </div>
         {row.description && (
-          <p className="mt-[8px] line-clamp-2 text-[12px] leading-[1.55] text-[#858b9c]">{row.description}</p>
+          <p className="mt-[8px] line-clamp-2 text-[12px] leading-[1.55] text-muted-foreground/80">{row.description}</p>
         )}
-        <div className="mt-[10px] flex items-center justify-between gap-[10px] text-[12px] text-[#858b9c]">
+        <div className="mt-[10px] flex items-center justify-between gap-[10px] text-[12px] text-muted-foreground/80">
           <div className="flex items-center gap-[6px]">
             <StatusBadge tone={preset.tone}>{preset.text}</StatusBadge>
             <CapabilityScopeBadge value={row.capability_scope} />
@@ -778,7 +778,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
               variant="outline"
               onClick={() => void load()}
               disabled={loading}
-              className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
+              className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
             >
               <IconRefresh className={cn('size-[14px]', loading && 'animate-spin')} />
               刷新
@@ -827,14 +827,14 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
         </div>
 
         <div className="flex flex-col gap-[18px]">
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconMagicWand className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">{listLabel}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-[16px]">
             <label className="flex h-[34px] w-[300px] items-center gap-[8px] overflow-hidden rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] transition-colors focus-within:border-[#18181a] max-[900px]:w-full">
-              <IconSearch className="size-[14px] shrink-0 text-[#858b9c]" />
+              <IconSearch className="size-[14px] shrink-0 text-muted-foreground/80" />
               <input
                 autoComplete="off"
                 data-1p-ignore="true"
@@ -850,7 +850,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
                   type="button"
                   aria-label="清除搜索"
                   onClick={() => setSearchText('')}
-                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-[#858b9c]"
+                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-muted-foreground/80"
                 >
                   <IconClear className="size-[14px]" />
                 </button>
@@ -873,7 +873,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
             {filteredRows.length ? (
               pagination.pagedItems.map(renderMobileCard)
             ) : (
-              <div className="py-[40px] text-center text-[13px] text-[#858b9c]">{listEmptyText}</div>
+              <div className="py-[40px] text-center text-[13px] text-muted-foreground/80">{listEmptyText}</div>
             )}
           </div>
 
@@ -926,7 +926,7 @@ export default function GeneralSkillsPage({ embedded = false, currentUser, onLog
           label: (
             <>
               {item.name}
-              <span className="text-[#858b9c]"> · {item.slug}</span>
+              <span className="text-muted-foreground/80"> · {item.slug}</span>
             </>
           ),
         }))}
@@ -984,15 +984,15 @@ function ClawHubDialog({
         aria-describedby={undefined}
         className="flex w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[560px]"
       >
-        <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconSkill className="size-[14px] shrink-0" />
-          <DialogTitle className="text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-[14px] font-normal leading-none text-muted-foreground">
             从开源平台导入技能
           </DialogTitle>
         </div>
 
         <div className="flex flex-col gap-[12px] px-[12px]">
-          <p className="text-[12px] leading-[1.6] text-[#858b9c]">
+          <p className="text-[12px] leading-[1.6] text-muted-foreground/80">
             支持开源平台地址、GitHub repo/tree/raw SKILL.md 或 owner/repo 形式。本地 zip 或 Markdown 文件请在编辑页使用「导入 &gt; 选择文件」。
           </p>
           <input
@@ -1397,7 +1397,7 @@ function SectionCard({
       )}
       <div className={cn('min-h-0 flex-1', bodyClassName)}>
         {loading ? (
-          <div className="py-[24px] text-center text-[13px] text-[#858b9c]">加载中…</div>
+          <div className="py-[24px] text-center text-[13px] text-muted-foreground/80">加载中…</div>
         ) : (
           children
         )}
@@ -2635,7 +2635,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
             onDrop={handleDrop}
             title={(
               <span className="flex items-center gap-[8px]">
-                <IconProfileFile className="size-[14px] shrink-0 text-[#757f9c]" />
+                <IconProfileFile className="size-[14px] shrink-0 text-muted-foreground" />
                 <span>技能文件</span>
               </span>
             )}
@@ -2670,7 +2670,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
             <div className={SKILL_FILE_EDITOR_CLASS}>
               <aside className={SKILL_FILE_TREE_CLASS}>
                 <div className={SKILL_FILE_TREE_HEADER_CLASS}>
-                  <IconFolder className="size-[14px] shrink-0 text-[#757f9c]" />
+                  <IconFolder className="size-[14px] shrink-0 text-muted-foreground" />
                   <span>文件系统</span>
                 </div>
                 <div className={SKILL_FILE_TREE_LIST_CLASS} role="tree" aria-label="技能文件系统">
@@ -2735,7 +2735,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
               </aside>
               <section className={SKILL_FILE_PANE_CLASS}>
                 <div className={SKILL_FILE_TAB_CLASS}>
-                  <IconProfileFile className="size-[14px] shrink-0 text-[#757f9c]" />
+                  <IconProfileFile className="size-[14px] shrink-0 text-muted-foreground" />
                   <span className="min-w-0 truncate text-[#18181a]">{selectedFile?.path || '未选择文件'}</span>
                   <div className="ml-auto flex items-center gap-1">
                     {selectedFileCanPreview && (
@@ -2792,7 +2792,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
             bodyClassName={cn('min-h-0 overflow-auto p-[18px]', !resultExpanded && 'hidden')}
             title={(
               <span className="flex items-center gap-[8px]">
-                <IconPlay className="size-[14px] shrink-0 text-[#757f9c]" />
+                <IconPlay className="size-[14px] shrink-0 text-muted-foreground" />
                 <span>运行结果</span>
                 {activeResult && (
                   isLiveRunning
@@ -2806,7 +2806,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
             extra={(
               <button
                 type="button"
-                className="inline-flex size-[32px] items-center justify-center rounded-[6px] text-[#757f9c] transition-colors hover:bg-[#f2f3f7] hover:text-[#18181a]"
+                className="inline-flex size-[32px] items-center justify-center rounded-[6px] text-muted-foreground transition-colors hover:bg-[#f2f3f7] hover:text-[#18181a]"
                 aria-label={resultExpanded ? '收起运行结果' : '展开运行结果'}
                 aria-expanded={resultExpanded}
                 onClick={() => setResultExpanded((current) => !current)}
@@ -2932,7 +2932,7 @@ function GeneralSkillEditorPage({ mode, currentUser, onLogout }: { mode: 'new' |
           label: (
             <>
               {item.name}
-              <span className="text-[#858b9c]"> · {item.slug}</span>
+              <span className="text-muted-foreground/80"> · {item.slug}</span>
             </>
           ),
         }))}

@@ -53,7 +53,7 @@ function NavChevron({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-[14px] place-items-center text-[#757f9c] transition-colors enabled:hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-35"
+      className="grid size-[14px] place-items-center text-muted-foreground transition-colors enabled:hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-35"
     >
       <IconChevronDown
         className={cn('size-[14px]', direction === 'prev' ? 'rotate-90' : '-rotate-90')}
@@ -110,7 +110,7 @@ export default function PlatformEmployeeDrawer({
               type="button"
               aria-label="关闭"
               onClick={onClose}
-              className="grid size-[14px] place-items-center text-[#757f9c] transition-colors hover:text-[#18181a]"
+              className="grid size-[14px] place-items-center text-muted-foreground transition-colors hover:text-[#18181a]"
             >
               <XIcon className="size-[14px]" strokeWidth={1.75} />
             </button>
@@ -135,7 +135,7 @@ export default function PlatformEmployeeDrawer({
                 <p className="truncate text-[16px] font-medium capitalize text-[#464c5e]">
                   {name}
                 </p>
-                <p className="line-clamp-2 text-[12px] leading-[18px] text-[#757f9c]">
+                <p className="line-clamp-2 text-[12px] leading-[18px] text-muted-foreground">
                   {description}
                 </p>
               </div>
@@ -144,7 +144,7 @@ export default function PlatformEmployeeDrawer({
                   'inline-flex w-fit items-center gap-[4px] rounded-[90px] border-[0.5px] px-[10px] py-[4px]',
                   online
                     ? 'border-[#96d9b0] bg-[#e9f7ef] text-[#2cb360]'
-                    : 'border-[#d1d5db] bg-[#f3f4f6] text-[#757f9c]',
+                    : 'border-[#d1d5db] bg-[#f3f4f6] text-muted-foreground',
                 )}
               >
                 <i
@@ -192,14 +192,14 @@ export default function PlatformEmployeeDrawer({
                   {workStyles.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[10px] bg-[#f6f6f6] px-[12px] py-[4px] text-[12px] text-[#757f9c]"
+                      className="rounded-[10px] bg-[#f6f6f6] px-[12px] py-[4px] text-[12px] text-muted-foreground"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
               )}
-              <p className="text-[12px] leading-[20px] text-[#757f9c]">
+              <p className="text-[12px] leading-[20px] text-muted-foreground">
                 {detailText}
               </p>
             </div>

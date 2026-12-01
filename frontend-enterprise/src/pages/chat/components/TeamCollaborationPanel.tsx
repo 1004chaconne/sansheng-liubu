@@ -336,7 +336,7 @@ export default function TeamCollaborationPanel({
           <EmployeeAvatar agent={leaderAgent} size={36} radius={10} />
           <div className="flex min-w-0 max-w-[680px] flex-1 flex-col gap-[5px]">
             <div className="flex items-center gap-[6px] px-[2px]">
-              <span className="text-[11px] font-medium text-[#757f9c]">
+              <span className="text-[11px] font-medium text-muted-foreground">
                 {leaderMember?.agent_name || '项目领导'}
               </span>
               <span className="rounded-full bg-[#edf3ff] px-[6px] py-px text-[9px] font-medium text-[#1a71ff]">
@@ -357,7 +357,7 @@ export default function TeamCollaborationPanel({
         <div className="flex min-w-0 items-start gap-[10px]">
           <EmployeeAvatar agent={memberAgent} size={36} radius={10} />
           <div className="flex min-w-0 max-w-[680px] flex-1 flex-col gap-[5px]">
-            <span className="px-[2px] text-[11px] font-medium text-[#757f9c]">{memberName}</span>
+            <span className="px-[2px] text-[11px] font-medium text-muted-foreground">{memberName}</span>
             {waitingForInput ? (
               <div className="w-full rounded-[16px] border border-[#f0d8a8] bg-[#fffdf7] px-[14px] py-[12px] shadow-[0_8px_24px_rgba(90,61,8,0.06)]">
                 <div className="flex items-center gap-[7px] text-[11px] font-medium text-[#9a6811]">
@@ -426,10 +426,10 @@ export default function TeamCollaborationPanel({
                     {`${memberName}回复：${preview}`}
                   </span>
                   {loading ? (
-                    <LoaderCircle className="size-[13px] shrink-0 animate-spin text-[#858b9c]" />
+                    <LoaderCircle className="size-[13px] shrink-0 animate-spin text-muted-foreground/80" />
                   ) : (
                     <ChevronDown className={cn(
-                      'size-[14px] shrink-0 text-[#858b9c] transition-transform',
+                      'size-[14px] shrink-0 text-muted-foreground/80 transition-transform',
                       expanded && 'rotate-180',
                     )} />
                   )}

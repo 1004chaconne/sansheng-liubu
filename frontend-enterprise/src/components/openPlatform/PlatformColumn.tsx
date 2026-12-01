@@ -70,7 +70,7 @@ export default function PlatformColumn({
             <div className="flex shrink-0 items-center gap-[2px] text-[12px] text-[#464c5e]">
               <span>{error || loading ? '—' : count}</span>
               {/* <span>{countLabel}</span> */}
-              {/* <IconChevronDown className="size-[14px] text-[#757f9c]" /> */}
+              {/* <IconChevronDown className="size-[14px] text-muted-foreground" /> */}
             </div>
           </div>
 
@@ -79,7 +79,7 @@ export default function PlatformColumn({
               {filters.map((filter) => (
                 <span
                   key={filter}
-                  className="rounded-[20px] border-[0.5px] border-[#e3e7f1] px-[8px] py-[2px] text-[10px] leading-[normal] text-[#757f9c]"
+                  className="rounded-[20px] border-[0.5px] border-[#e3e7f1] px-[8px] py-[2px] text-[10px] leading-[normal] text-muted-foreground"
                 >
                   {filter}
                 </span>
@@ -120,7 +120,7 @@ export default function PlatformColumn({
           <button
             type="button"
             onClick={onViewAll}
-            className="flex w-[120px] shrink-0 items-center justify-center gap-[2px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] py-[8px] text-[12px] text-[#757f9c] transition-colors hover:text-[#18181a]"
+            className="flex w-[120px] shrink-0 items-center justify-center gap-[2px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] py-[8px] text-[12px] text-muted-foreground transition-colors hover:text-[#18181a]"
           >
             查看全部
             <IconChevronDown className="size-[14px] shrink-0 -rotate-90" />

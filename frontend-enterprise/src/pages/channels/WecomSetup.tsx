@@ -74,9 +74,9 @@ export default function WecomSetup({
     return (
       <div className="flex flex-wrap items-center gap-[10px] rounded-[10px] bg-[#fafbfc] p-[16px]">
         <span className="text-[12px] text-[#464c5e]">凭证已配置</span>
-        <span className="text-[12px] text-[#858b9c]">bot_id：{configuredBotId}</span>
+        <span className="text-[12px] text-muted-foreground/80">bot_id：{configuredBotId}</span>
         {configuredCorpId && (
-          <span className="text-[12px] text-[#858b9c]">{`企业 ID：${configuredCorpId}`}</span>
+          <span className="text-[12px] text-muted-foreground/80">{`企业 ID：${configuredCorpId}`}</span>
         )}
         <StatusBadge tone={binding.connected ? 'green' : 'gray'}>
           {binding.connected ? '已连接' : '未连接'}
@@ -100,7 +100,7 @@ export default function WecomSetup({
 
   return (
     <div className="flex flex-col gap-[12px] rounded-[10px] bg-[#fafbfc] p-[16px]">
-      <span className="text-[12px] leading-[1.6] text-[#858b9c]">
+      <span className="text-[12px] leading-[1.6] text-muted-foreground/80">
         凭证获取路径：企业微信管理后台 → 智能机器人。
       </span>
       {fields.map((field) => (

@@ -184,7 +184,7 @@ export default function EmployeeApiKeyDialog({
             </span>
             <div>
               <DialogTitle className="text-[16px] font-semibold text-[#18181a]">API 密钥 · {displayName}</DialogTitle>
-              <DialogDescription id="employee-api-key-description" className="mt-[5px] text-[12px] text-[#757f9c]">
+              <DialogDescription id="employee-api-key-description" className="mt-[5px] text-[12px] text-muted-foreground">
                 密钥始终绑定当前员工。明文只展示一次，平台不会保存可再次查看的副本。
               </DialogDescription>
             </div>

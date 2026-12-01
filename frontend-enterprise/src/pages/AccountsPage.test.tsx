@@ -19,7 +19,7 @@ describe('AccountRoleBadge', () => {
 
     expect(rendered).toContain('普通成员');
     expect(rendered).toContain('bg-[#f2f3f7]');
-    expect(rendered).toContain('text-[#858b9c]');
+    expect(rendered).toContain('text-muted-foreground/80');
     expect(rendered).not.toContain('bg-[#e8f0ff]');
   });
 });

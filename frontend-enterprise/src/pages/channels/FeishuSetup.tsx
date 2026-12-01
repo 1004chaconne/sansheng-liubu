@@ -135,12 +135,12 @@ export default function FeishuSetup({
       <div className="flex flex-col gap-[10px] rounded-[10px] bg-[#fafbfc] p-[16px]">
         <div className="flex flex-wrap items-center gap-[10px]">
           <span className="text-[12px] text-[#464c5e]">凭证已配置</span>
-          <span className="text-[12px] text-[#858b9c]">App ID：{configuredAppId}</span>
+          <span className="text-[12px] text-muted-foreground/80">App ID：{configuredAppId}</span>
           {binding.bot_name && (
-            <span className="text-[12px] text-[#858b9c]">机器人：{binding.bot_name}</span>
+            <span className="text-[12px] text-muted-foreground/80">机器人：{binding.bot_name}</span>
           )}
           {binding.provider_tenant_key && (
-            <span className="text-[12px] text-[#858b9c]">
+            <span className="text-[12px] text-muted-foreground/80">
               Tenant：{binding.provider_tenant_key}
             </span>
           )}

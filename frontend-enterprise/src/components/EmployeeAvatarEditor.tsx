@@ -118,7 +118,7 @@ export default function EmployeeAvatarEditor({
         className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-4 overflow-hidden rounded-[14px] px-5 py-4 sm:max-w-[680px]"
       >
         <DialogHeader className="px-3">
-          <DialogTitle className="text-sm font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-sm font-normal leading-none text-muted-foreground">
             {agent ? `设置头像：${employeeDisplayName(agent)}` : '设置头像'}
           </DialogTitle>
         </DialogHeader>

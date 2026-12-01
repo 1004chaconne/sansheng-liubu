@@ -69,7 +69,7 @@ export default function PlatformResourceCard({
           </div>
         </div>
 
-        <p className="line-clamp-2 h-[26px] w-full text-[10px] leading-[13px] text-[#757f9c]">
+        <p className="line-clamp-2 h-[26px] w-full text-[10px] leading-[13px] text-muted-foreground">
           {description}
         </p>
 

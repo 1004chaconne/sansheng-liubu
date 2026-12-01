@@ -58,7 +58,7 @@ const ALIGN_CLASS = {
 
 const HEAD_CELL_CLASS =
   'h-[36px] bg-[#f2f3f7] px-[16px] py-[12px] align-middle text-[12px] font-normal text-[#464c5e]';
-const BODY_CELL_CLASS = 'px-[16px] py-[12px] align-middle text-[12px] text-[#858b9c]';
+const BODY_CELL_CLASS = 'px-[16px] py-[12px] align-middle text-[12px] text-muted-foreground/80';
 const BODY_HEIGHT = {
   default: 'min-h-[64px]',
   compact: 'min-h-[46px]',
@@ -174,7 +174,7 @@ export function DataTable<T>({
             ))
           ) : (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={columns.length} className="h-[160px] text-center align-middle text-[13px] text-[#858b9c]">
+              <TableCell colSpan={columns.length} className="h-[160px] text-center align-middle text-[13px] text-muted-foreground/80">
                 {loading ? loadingText : emptyText}
               </TableCell>
             </TableRow>

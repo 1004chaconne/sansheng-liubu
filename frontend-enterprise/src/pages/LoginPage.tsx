@@ -114,7 +114,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                     if (usernameError) setUsernameError('');
                   }}
                   onKeyDown={onFieldKeyDown}
-                  className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181a] outline-none placeholder:text-[#757f9c]"
+                  className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181a] outline-none placeholder:text-muted-foreground"
                 />
                 {username && (
                   <button
@@ -145,7 +145,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                     if (passwordError) setPasswordError('');
                   }}
                   onKeyDown={onFieldKeyDown}
-                  className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181a] outline-none placeholder:text-[#757f9c]"
+                  className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181a] outline-none placeholder:text-muted-foreground"
                 />
                 <button
                   type="button"

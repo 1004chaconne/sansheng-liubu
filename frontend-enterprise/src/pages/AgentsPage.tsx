@@ -236,7 +236,7 @@ export default function AgentsPage({
         onLogout={onLogout}
         userName={currentUser?.username}
         left={(
-          <div className="flex h-[50px] w-full items-center gap-[6px] rounded-[20px] bg-white px-[20px] text-[#757F9C] shadow-[0_0_6px_rgba(0,0,0,0.05)]">
+          <div className="flex h-[50px] w-full items-center gap-[6px] rounded-[20px] bg-white px-[20px] text-muted-foreground shadow-[0_0_6px_rgba(0,0,0,0.05)]">
             <IconSearch className="size-[20px] shrink-0" />
             <input
               autoComplete="off"
@@ -247,7 +247,7 @@ export default function AgentsPage({
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="搜索"
               aria-label="搜索员工"
-              className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181A] outline-none placeholder:text-[#757F9C]"
+              className="min-w-0 flex-1 border-0 bg-transparent text-[14px] text-[#18181A] outline-none placeholder:text-muted-foreground"
             />
           </div>
         )}
@@ -268,7 +268,7 @@ export default function AgentsPage({
             <span className="shrink-0 text-[34px] font-semibold leading-none text-[#18181A]">{stat.value}</span>
             <span className="flex min-w-0 flex-col gap-[4px]">
               <span className="whitespace-nowrap text-[14px] text-[#464C5E]">{stat.label}</span>
-              <span className="whitespace-nowrap text-[12px] text-[#757F9C]">{stat.sub}</span>
+              <span className="whitespace-nowrap text-[12px] text-muted-foreground">{stat.sub}</span>
             </span>
           </button>
         ))}
@@ -278,7 +278,7 @@ export default function AgentsPage({
           </span>
           <span className="flex min-w-0 flex-col gap-[4px]">
             <span className="whitespace-nowrap text-[14px] text-[#464C5E]">创建新员工</span>
-            <span className="whitespace-nowrap text-[12px] text-[#757F9C]">几步搭好你的数字员工</span>
+            <span className="whitespace-nowrap text-[12px] text-muted-foreground">几步搭好你的数字员工</span>
           </span>
         </button>
       </div>

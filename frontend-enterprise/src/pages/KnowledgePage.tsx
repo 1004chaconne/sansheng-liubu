@@ -977,7 +977,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label="知识库操作"
-          className="grid size-7 place-items-center rounded-[8px] text-[#858b9c] transition-colors outline-none hover:bg-black/5 hover:text-[#18181a]"
+          className="grid size-7 place-items-center rounded-[8px] text-muted-foreground/80 transition-colors outline-none hover:bg-black/5 hover:text-[#18181a]"
           onClick={(event) => event.stopPropagation()}
         >
           <MoreOutlined />
@@ -1044,7 +1044,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
         <div className="min-w-0">
           <strong className="block truncate text-[13px] font-medium text-[#18181a]">{row.name}</strong>
           {row.description ? (
-            <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{row.description}</span>
+            <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{row.description}</span>
           ) : null}
         </div>
       ),
@@ -1066,7 +1066,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
       title: '创建者',
       width: 120,
       render: (row) => (
-        <span className="block truncate text-[#858b9c]" title={resourceCreatorName(row)}>
+        <span className="block truncate text-muted-foreground/80" title={resourceCreatorName(row)}>
           {resourceCreatorName(row) || '-'}
         </span>
       ),
@@ -1107,8 +1107,8 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
       <div className="flex min-w-0 items-start justify-between gap-[10px]">
         <div className="min-w-0">
           <strong className="block truncate text-[14px] font-semibold text-[#18181a]">{item.name}</strong>
-          <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{item.description || '未填写描述'}</span>
-          <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">创建者：{resourceCreatorName(item) || '-'}</span>
+          <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{item.description || '未填写描述'}</span>
+          <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">创建者：{resourceCreatorName(item) || '-'}</span>
         </div>
         <span onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
           {renderKnowledgeBaseActions(item)}
@@ -1196,13 +1196,13 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
         </div>
 
         <div className="flex flex-col gap-[18px]">
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconFolder className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">{listLabel}</span>
           </div>
 
           <label className="flex h-[34px] w-[300px] max-w-full items-center gap-[8px] overflow-hidden rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] transition-colors focus-within:border-[#18181a]">
-            <IconSearch className="size-[14px] shrink-0 text-[#858b9c]" />
+            <IconSearch className="size-[14px] shrink-0 text-muted-foreground/80" />
             <input
               autoComplete="off"
               data-1p-ignore="true"
@@ -1218,7 +1218,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
                 type="button"
                 aria-label="清除搜索"
                 onClick={() => setDocumentSearch('')}
-                className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-[#858b9c]"
+                className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-muted-foreground/80"
               >
                 <IconClear className="size-[14px]" />
               </button>
@@ -1229,7 +1229,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
             {filteredKnowledgeBases.length ? (
               pagination.pagedItems.map(renderMobileKnowledgeBaseCard)
             ) : (
-              <div className="py-[40px] text-center text-[13px] text-[#858b9c]">{listEmptyText}</div>
+              <div className="py-[40px] text-center text-[13px] text-muted-foreground/80">{listEmptyText}</div>
             )}
           </div>
 
@@ -1335,7 +1335,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
           label: (
             <>
               {item.name}
-              <span className="text-[#858b9c]"> · {item.version || '1.0.0'}</span>
+              <span className="text-muted-foreground/80"> · {item.version || '1.0.0'}</span>
             </>
           ),
         }))}
@@ -1361,7 +1361,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
         >
           <FileMarkdownOutlined className="mb-[8px] text-[28px] text-[#1a71ff]" />
           <p className="m-0 text-[14px] font-medium text-foreground">选择或拖入知识库备份包（.zip）</p>
-          <p className="mt-[4px] mb-0 text-[12px] text-[#858b9c]">导入后会生成知识图谱、知识索引和引用来源。</p>
+          <p className="mt-[4px] mb-0 text-[12px] text-muted-foreground/80">导入后会生成知识图谱、知识索引和引用来源。</p>
         </FileDropzone>
       </KDialog>
       <KDialog
@@ -1372,7 +1372,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
         footer={<KDialogCancelButton onClick={() => setOkfLintReportOpen(false)}>关闭</KDialogCancelButton>}
       >
         <div className="flex flex-col gap-[14px]">
-          <p className="text-[13px] leading-[1.6] text-[#858b9c]">
+          <p className="text-[13px] leading-[1.6] text-muted-foreground/80">
             用于检查当前知识库的知识图谱结构，发现断链、孤立页、重复主题等问题。检查结果仅作参考，不会自动修改数据。
           </p>
           {okfLintIssues.length === 0 ? (
@@ -1388,11 +1388,11 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
                   <strong className="text-[13px] font-semibold wrap-break-word text-[#18181a]">
                     {issue.title || issue.concept_id || '知识图谱检查'}
                   </strong>
-                  <span className="text-[12px] wrap-break-word text-[#858b9c]">
+                  <span className="text-[12px] wrap-break-word text-muted-foreground/80">
                     {issue.message || '待处理'}
                   </span>
                   {issue.concept_id ? (
-                    <small className="font-mono text-[12px] wrap-break-word text-[#858b9c]">
+                    <small className="font-mono text-[12px] wrap-break-word text-muted-foreground/80">
                       {issue.concept_id}
                     </small>
                   ) : null}
@@ -1424,7 +1424,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
         title={
           editingConcept ? (
             <div className="flex min-w-0 flex-col gap-[4px]">
-              <span className="text-[13px] font-semibold text-[#858b9c]">编辑知识图谱</span>
+              <span className="text-[13px] font-semibold text-muted-foreground/80">编辑知识图谱</span>
               <strong className="line-clamp-2 text-[20px] font-semibold leading-[1.35] text-[#18181a]">
                 {conceptEditorTitle || editingConcept.concept_id}
               </strong>
@@ -1450,16 +1450,16 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
                 <span>{conceptTypeLabel(conceptEditorType)}</span>
               </div>
               <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-x-[12px] gap-y-[10px]">
-                <span className="text-[12px] font-semibold text-[#858b9c]">页面路径</span>
+                <span className="text-[12px] font-semibold text-muted-foreground/80">页面路径</span>
                 <strong className="text-[13px] wrap-break-word text-[#18181a]">{editingConcept.concept_id}</strong>
-                <span className="text-[12px] font-semibold text-[#858b9c]">链接</span>
+                <span className="text-[12px] font-semibold text-muted-foreground/80">链接</span>
                 <strong className="text-[13px] text-[#18181a]">{editingConcept.links.length} 个</strong>
-                <span className="text-[12px] font-semibold text-[#858b9c]">引用</span>
+                <span className="text-[12px] font-semibold text-muted-foreground/80">引用</span>
                 <strong className="text-[13px] text-[#18181a]">{editingConcept.citations.length} 个</strong>
-                <span className="text-[12px] font-semibold text-[#858b9c]">更新时间</span>
+                <span className="text-[12px] font-semibold text-muted-foreground/80">更新时间</span>
                 <strong className="text-[13px] text-[#18181a]">{formatDateTime(editingConcept.updated_at)}</strong>
               </div>
-              <div className="rounded-[12px] border border-[#eceef1] bg-white p-[12px] text-[13px] leading-[1.65] text-[#858b9c]">
+              <div className="rounded-[12px] border border-[#eceef1] bg-white p-[12px] text-[13px] leading-[1.65] text-muted-foreground/80">
                 知识图谱以结构化文本保存，标题和摘要会同步写入内容。
               </div>
             </aside>
@@ -1644,7 +1644,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
                 预览
               </button>
             </div>
-            <span className="text-[12px] tabular-nums text-[#858b9c]">{documentDraft.content_md.length.toLocaleString()} 字符</span>
+            <span className="text-[12px] tabular-nums text-muted-foreground/80">{documentDraft.content_md.length.toLocaleString()} 字符</span>
           </div>
           {documentEditorMode === 'edit' ? (
             <Textarea
@@ -1659,7 +1659,7 @@ export default function KnowledgeManagePage({ currentUser, onLogout }: Knowledge
               <MarkdownPreview markdown={documentDraft.content_md || '暂无正文'} />
             </div>
           )}
-          <p className="m-0 text-[12px] leading-5 text-[#858b9c]">
+          <p className="m-0 text-[12px] leading-5 text-muted-foreground/80">
             保存后会自动重建目录索引、引用来源和知识图谱；员工范围的修改会写入员工私有版本，不影响广场原版本。
           </p>
         </div>
@@ -1957,7 +1957,7 @@ export function KnowledgeAddPage({ currentUser }: KnowledgePageProps = {}) {
           <div>
             <span className="section-kicker">知识库 / 新建</span>
             <h3 className="my-[4px] text-[20px] font-semibold text-foreground">新建知识库</h3>
-            <span className="text-[13px] text-[#858b9c]">上传业务文档后，系统会先生成知识图谱，再刷新目录索引、引用来源与自发现建议。</span>
+            <span className="text-[13px] text-muted-foreground/80">上传业务文档后，系统会先生成知识图谱，再刷新目录索引、引用来源与自发现建议。</span>
           </div>
             <UIButton variant="outline" onClick={() => navigate('/enterprise/knowledge')}>
               <RightOutlined />
@@ -1969,7 +1969,7 @@ export function KnowledgeAddPage({ currentUser }: KnowledgePageProps = {}) {
           <div className="knowledge-upload-controls">
             <div>
               <strong className="block text-[14px] font-semibold text-foreground">上传文档即创建知识库</strong>
-              <span className="text-[13px] text-[#858b9c]">一个文件对应一份独立知识库；回到知识库后可查看文档卡片、知识索引和知识图谱。</span>
+              <span className="text-[13px] text-muted-foreground/80">一个文件对应一份独立知识库；回到知识库后可查看文档卡片、知识索引和知识图谱。</span>
             </div>
             <UIButton variant="outline" onClick={() => navigate('/enterprise/knowledge')}>管理已有知识库</UIButton>
           </div>
@@ -2065,7 +2065,7 @@ function KnowledgeJobCard({
       <div className="knowledge-job-head">
         <div>
           <strong className="text-[14px] font-semibold text-foreground">{job.filename}</strong>
-          <span className="text-[13px] text-[#858b9c]"> · {stageLabel}</span>
+          <span className="text-[13px] text-muted-foreground/80"> · {stageLabel}</span>
         </div>
         <div className="flex shrink-0 items-center gap-[8px]">
           {statusTag(job.status)}
@@ -2093,7 +2093,7 @@ function KnowledgeJobCard({
           </div>
         ))}
       </div>
-      {stageDetail && <span className="knowledge-job-detail text-[13px] text-[#858b9c]">{stageDetail}</span>}
+      {stageDetail && <span className="knowledge-job-detail text-[13px] text-muted-foreground/80">{stageDetail}</span>}
       {job.error && <span className="text-[13px] text-[#d20b0b]">{job.error}</span>}
     </div>
   );
@@ -2132,7 +2132,7 @@ function SmoothProgress({ job }: { job: KnowledgeIngestJobRead }) {
       : cancelling
         ? 'bg-[#d29a0b]'
         : 'bg-gradient-to-r from-[#0f7f74] to-[#16a34a]';
-  const valueClassName = failed ? 'text-[#d20b0b]' : 'text-[#858b9c]';
+  const valueClassName = failed ? 'text-[#d20b0b]' : 'text-muted-foreground/80';
   return (
     <div className="flex items-center gap-[10px]">
       <Progress
@@ -2351,7 +2351,7 @@ function 目录索引Overview({
     <div className="knowledge-pageindex">
       <div className="knowledge-pageindex-card">
         <div className="knowledge-document-card-body">
-          <span className="text-[13px] text-[#858b9c]">文档卡片</span>
+          <span className="text-[13px] text-muted-foreground/80">文档卡片</span>
           <h5 className="my-[4px] text-[15px] font-semibold text-foreground">{documentTitle}</h5>
           <div className="knowledge-document-card-markdown is-preview">
             <MarkdownPreview markdown={documentSummary} />
@@ -2512,7 +2512,7 @@ function 目录索引Overview({
           <div className="knowledge-detail-stack">
             <div className="knowledge-detail-header">
               <div>
-                <span className="text-[13px] text-[#858b9c]">文档卡片</span>
+                <span className="text-[13px] text-muted-foreground/80">文档卡片</span>
                 <h4 className="my-[4px] text-[16px] font-semibold text-foreground">{documentTitle}</h4>
               </div>
               {canEdit && (
@@ -2628,7 +2628,7 @@ function 目录索引Overview({
                       </UIButton>
                     </div>
                     {bucket.summary ? (
-                      <p className="my-[6px] text-[13px] leading-[1.65] text-[#858b9c]">{bucket.summary}</p>
+                      <p className="my-[6px] text-[13px] leading-[1.65] text-muted-foreground/80">{bucket.summary}</p>
                     ) : null}
                     <KnowledgeBucketLinks bucket={bucket} evidenceOnly />
                     <section className="mt-[12px] rounded-[14px] border border-[#eceef1] bg-white p-[14px]">
@@ -2701,7 +2701,7 @@ function 目录索引Overview({
                           编辑
                         </UIButton>
                       </div>
-                      <p className="my-[6px] text-[13px] text-[#858b9c]">{concept.description || conceptSummary(concept)}</p>
+                      <p className="my-[6px] text-[13px] text-muted-foreground/80">{concept.description || conceptSummary(concept)}</p>
                       <div className="flex flex-wrap items-center gap-[6px]">
                         <KTag>{concept.concept_id}</KTag>
                         <KTag>{concept.links.length} 个链接</KTag>
@@ -2728,7 +2728,7 @@ function WikiViewerTitle({ concept }: { concept: KnowledgeConceptRead }) {
       <strong className="line-clamp-2 text-[20px] font-semibold leading-[1.35] text-[#18181a]">
         {concept.title || concept.concept_id}
       </strong>
-      <small className="font-mono text-[12px] wrap-break-word text-[#858b9c]">{concept.concept_id}</small>
+      <small className="font-mono text-[12px] wrap-break-word text-muted-foreground/80">{concept.concept_id}</small>
     </div>
   );
 }
@@ -2764,7 +2764,7 @@ function WikiConceptViewer({ concept }: { concept: KnowledgeConceptRead }) {
             key={item.label}
             className="flex min-w-0 flex-col gap-[6px] overflow-hidden rounded-[14px] border border-[#eceef1] bg-white px-[14px] py-[13px]"
           >
-            <span className="text-[12px] font-semibold text-[#858b9c]">{item.label}</span>
+            <span className="text-[12px] font-semibold text-muted-foreground/80">{item.label}</span>
             <strong className="wrap-break-word text-[14px] text-[#18181a]">{item.value}</strong>
           </div>
         ))}
@@ -2849,7 +2849,7 @@ function KnowledgeBucketLinks({ bucket, evidenceOnly = false }: { bucket: Knowle
     <div className="knowledge-bucket-link-grid">
       {!evidenceOnly && (
         <>
-          <span className="text-[13px] text-[#858b9c]">覆盖来源</span>
+          <span className="text-[13px] text-muted-foreground/80">覆盖来源</span>
           <div>
             {sourceSections.length === 0 ? (
               <KTag>暂无来源路径</KTag>
@@ -2859,7 +2859,7 @@ function KnowledgeBucketLinks({ bucket, evidenceOnly = false }: { bucket: Knowle
           </div>
         </>
       )}
-      <span className="text-[13px] text-[#858b9c]">{evidenceOnly ? '引用来源' : '代表引用'}</span>
+      <span className="text-[13px] text-muted-foreground/80">{evidenceOnly ? '引用来源' : '代表引用'}</span>
       <div className="knowledge-evidence-token-list">
         {representativeChunks.length === 0 ? (
           bucket.chunk_count > 0 ? <KTag>{bucket.chunk_count} 个引用来源</KTag> : <KTag>暂无可读代表来源</KTag>
@@ -2966,7 +2966,7 @@ function KnowledgeSearchDebug({
   compact?: boolean;
 }) {
   if (loading) {
-    return <span className="text-[13px] text-[#858b9c]">正在按目录索引和知识图谱检索，并整理引用来源...</span>;
+    return <span className="text-[13px] text-muted-foreground/80">正在按目录索引和知识图谱检索，并整理引用来源...</span>;
   }
   if (!result) {
     return <EmptyState description="尚未运行检索" />;
@@ -3019,7 +3019,7 @@ function KnowledgeSearchDebug({
                 <div className="knowledge-evidence-item" key={item.chunk_id}>
                   <strong className="text-[13px] font-semibold text-foreground">{item.section_path || item.source_path || item.chunk_id}</strong>
                   <p className="m-0 text-[13px] text-foreground">{item.excerpt}</p>
-                  <span className="text-[13px] text-[#858b9c]">{item.confidence_reason}</span>
+                  <span className="text-[13px] text-muted-foreground/80">{item.confidence_reason}</span>
                 </div>
               ))}
             </div>
@@ -3077,7 +3077,7 @@ function DiscoveryColumn({
                   </div>
                 )}
               </div>
-              {item.reason && <p className="my-[6px] text-[13px] text-[#858b9c]">{item.reason}</p>}
+              {item.reason && <p className="my-[6px] text-[13px] text-muted-foreground/80">{item.reason}</p>}
               <Accordion type="single" collapsible>
                 <AccordionItem value="payload" className="border-b-0">
                   <AccordionTrigger className="py-[6px]">查看详情</AccordionTrigger>
@@ -3204,7 +3204,7 @@ function KCard({
       {(title || extra) && (
         <div className="flex min-h-[54px] items-center justify-between gap-[12px] border-b border-[#eceef1] px-[20px] py-[10px]">
           <div className="min-w-0 text-[14px] font-medium text-[#18181a]">{title}</div>
-          {extra ? <div className="shrink-0 text-[#858b9c]">{extra}</div> : null}
+          {extra ? <div className="shrink-0 text-muted-foreground/80">{extra}</div> : null}
         </div>
       )}
       <div className={cn('p-[20px]', bodyClassName)}>{children}</div>
@@ -3275,7 +3275,7 @@ function KDialog({
 
 function EmptyState({ description }: { description: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-[6px] py-[36px] text-center text-[13px] text-[#858b9c]">
+    <div className="flex flex-col items-center justify-center gap-[6px] py-[36px] text-center text-[13px] text-muted-foreground/80">
       {description}
     </div>
   );

@@ -908,7 +908,7 @@ export default function TeamDetailPage({
                     {!isLeader && (
                       <Badge
                         variant="secondary"
-                        className="shrink-0 rounded-full bg-[#f2f3f7] text-[12px] font-normal text-[#858b9c]"
+                        className="shrink-0 rounded-full bg-[#f2f3f7] text-[12px] font-normal text-muted-foreground/80"
                       >
                         成员
                       </Badge>
@@ -927,7 +927,7 @@ export default function TeamDetailPage({
                         type="button"
                         aria-label={`移除成员 ${member.agent_name || member.agent_id}`}
                         onClick={() => void removeMember(member.agent_id)}
-                        className="shrink-0 whitespace-nowrap rounded-[8px] px-[6px] py-[4px] text-[12px] text-[#858b9c] transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
+                        className="shrink-0 whitespace-nowrap rounded-[8px] px-[6px] py-[4px] text-[12px] text-muted-foreground/80 transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
                       >
                         移除
                       </button>
@@ -994,7 +994,7 @@ export default function TeamDetailPage({
                       {memberScrollEdges.overflow && (
                         <p
                           id="team-member-scroll-hint"
-                          className="mt-[5px] flex items-center justify-center gap-[5px] text-[11px] text-[#858b9c]"
+                          className="mt-[5px] flex items-center justify-center gap-[5px] text-[11px] text-muted-foreground/80"
                         >
                           <ChevronLeft className="size-[12px]" aria-hidden="true" />
                           横向滑动查看更多成员
@@ -1153,7 +1153,7 @@ export default function TeamDetailPage({
                     <button
                       type="button"
                       onClick={() => void archiveBoardEntry(entry)}
-                      className="rounded-[8px] px-[8px] py-[4px] text-[12px] text-[#858b9c] transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
+                      className="rounded-[8px] px-[8px] py-[4px] text-[12px] text-muted-foreground/80 transition-colors hover:bg-[#fce7e7] hover:text-[#f5483b]"
                     >
                       归档
                     </button>
@@ -1222,7 +1222,7 @@ export default function TeamDetailPage({
                     className="flex flex-col gap-[6px] rounded-[10px] bg-white p-[10px] text-left shadow-[0_0_4px_rgba(0,0,0,0.04)] transition-shadow hover:shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
                   >
                     <span className="text-[13px] font-medium leading-[18px] text-[#18181a]">{task.title}</span>
-                    <span className="flex items-center justify-between text-[11px] text-[#858b9c]">
+                    <span className="flex items-center justify-between text-[11px] text-muted-foreground/80">
                       <span className="truncate">{assigneeName(task)}</span>
                       <Badge variant="secondary" className="shrink-0 rounded-full bg-[#f2f3f7] text-[10px] font-normal text-[#464c5e]">
                         {taskPriorityLabel(task.priority)}
@@ -1295,7 +1295,7 @@ export default function TeamDetailPage({
           </DialogTitle>
           {activeTask && (
             <div className="flex min-h-0 flex-1 flex-col gap-[16px] overflow-y-auto px-[24px] pb-[16px]">
-              <div className="flex flex-wrap items-center gap-[8px] text-[12px] text-[#757f9c]">
+              <div className="flex flex-wrap items-center gap-[8px] text-[12px] text-muted-foreground">
                 <Badge variant="secondary" className="rounded-full bg-[#f2f3f7] font-normal text-[#464c5e]">
                   {TASK_STATUS_COLUMNS.find((column) => column.status === activeTask.status)?.label || activeTask.status}
                 </Badge>
@@ -1666,7 +1666,7 @@ function TeamLogDialog({
               <DialogTitle className="truncate text-[15px] font-semibold text-[#18181a]">
                 团队完整日志
               </DialogTitle>
-              <p className="mt-[2px] truncate text-[11px] text-[#858b9c]">
+              <p className="mt-[2px] truncate text-[11px] text-muted-foreground/80">
                 {teamName || '团队'} · 在线查看任务调度、成员会话、模型事件和工具调用
               </p>
             </div>
@@ -1684,7 +1684,7 @@ function TeamLogDialog({
         </div>
 
         {loading ? (
-          <div className="flex min-h-[360px] flex-1 items-center justify-center gap-[8px] text-[13px] text-[#858b9c]">
+          <div className="flex min-h-[360px] flex-1 items-center justify-center gap-[8px] text-[13px] text-muted-foreground/80">
             <LoaderCircle className="size-[18px] animate-spin text-[#1a71ff]" />
             正在加载完整日志…
           </div>
@@ -1698,7 +1698,7 @@ function TeamLogDialog({
                 ['成员会话', summary.session_count ?? sessions.length],
               ].map(([label, value]) => (
                 <div key={String(label)} className="rounded-[12px] border border-[#e7eaf0] bg-white px-[14px] py-[12px]">
-                  <p className="text-[11px] text-[#858b9c]">{label}</p>
+                  <p className="text-[11px] text-muted-foreground/80">{label}</p>
                   <p className="mt-[3px] text-[20px] font-semibold tracking-[-0.02em] text-[#18181a]">{value}</p>
                 </div>
               ))}
@@ -1708,7 +1708,7 @@ function TeamLogDialog({
               <div className="mb-[10px] flex items-center justify-between gap-[8px]">
                 <div>
                   <h3 className="text-[13px] font-semibold text-[#18181a]">成员会话</h3>
-                  <p className="mt-[2px] text-[11px] text-[#858b9c]">逐个查看成员消息、模型事件和工具调用</p>
+                  <p className="mt-[2px] text-[11px] text-muted-foreground/80">逐个查看成员消息、模型事件和工具调用</p>
                 </div>
                 <span className="rounded-full bg-[#eef4ff] px-[9px] py-[3px] text-[11px] text-[#1a71ff]">
                   {sessions.length}
@@ -1743,7 +1743,7 @@ function TeamLogDialog({
                               <p className="truncate text-[12px] font-medium text-[#303442]">
                                 {String(session.title || sessionId)}
                               </p>
-                              <p className="mt-[2px] truncate text-[11px] text-[#858b9c]">
+                              <p className="mt-[2px] truncate text-[11px] text-muted-foreground/80">
                                 {String(session.agent_name || session.agent_id || '未指定员工')}
                                 {session.status ? ` · ${String(session.status)}` : ''}
                               </p>
@@ -1775,7 +1775,7 @@ function TeamLogDialog({
                                         : 'border border-[#e7eaf0] bg-white text-[#303442]',
                                     )}
                                   >
-                                    <div className="mb-[4px] text-[10px] font-medium text-[#858b9c]">
+                                    <div className="mb-[4px] text-[10px] font-medium text-muted-foreground/80">
                                       {role === 'user' ? '用户' : role === 'assistant' ? '数字员工' : role}
                                     </div>
                                     {role === 'assistant'

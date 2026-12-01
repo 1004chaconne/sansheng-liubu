@@ -98,7 +98,7 @@ export default function SearchableSelect({
             className,
           )}
         >
-          <span className={cn('min-w-0 flex-1 truncate text-left', !selected && 'text-[#858b9c]')}>
+          <span className={cn('min-w-0 flex-1 truncate text-left', !selected && 'text-muted-foreground/80')}>
             {selected ? selected.label : placeholder}
           </span>
           <svg
@@ -109,7 +109,7 @@ export default function SearchableSelect({
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn('size-[14px] shrink-0 text-[#858b9c] transition-transform', open && 'rotate-180')}
+            className={cn('size-[14px] shrink-0 text-muted-foreground/80 transition-transform', open && 'rotate-180')}
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -137,7 +137,7 @@ export default function SearchableSelect({
         />
         <div className="flex max-h-[240px] min-h-[60px] flex-col gap-[2px] overflow-y-auto pt-[2px]">
           {filtered.length === 0 ? (
-            <span className="py-[12px] text-center text-[12px] text-[#858b9c]">{emptyText}</span>
+            <span className="py-[12px] text-center text-[12px] text-muted-foreground/80">{emptyText}</span>
           ) : (
             filtered.map((option, index) => (
               <button

@@ -171,7 +171,7 @@ function ChannelAttachmentView({
   if (attachment.kind === 'image') {
     return url ? (
       <img src={url} alt={attachment.filename} className="max-h-[220px] max-w-[320px] rounded-[8px] object-contain" />
-    ) : <span className="text-[12px] text-[#858b9c]">{loading ? '图片加载中…' : '图片暂不可用'}</span>;
+    ) : <span className="text-[12px] text-muted-foreground/80">{loading ? '图片加载中…' : '图片暂不可用'}</span>;
   }
   return (
     <button
@@ -902,7 +902,7 @@ export default function ChannelsPage({
         </UIButton>
       </div>
       {bindings.length === 0 && !loading ? (
-        <div className="flex min-h-[200px] flex-col items-center justify-center gap-[12px] rounded-[14px] bg-[#f6f6f6] text-[13px] text-[#858b9c]">
+        <div className="flex min-h-[200px] flex-col items-center justify-center gap-[12px] rounded-[14px] bg-[#f6f6f6] text-[13px] text-muted-foreground/80">
           <span>暂无渠道接入，接入后用户可通过斜杠指令在多个数字员工之间切换。</span>
           <UIButton onClick={openCreate} className={PRIMARY_BUTTON_CLASS}>
             接入渠道
@@ -932,7 +932,7 @@ export default function ChannelsPage({
                     {bindingDisplayName(item)}
                   </span>
                   {channelTypeTag(item) && (
-                    <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-[#858b9c]">
+                    <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-muted-foreground/80">
                       {channelTypeTag(item)}
                     </span>
                   )}
@@ -940,7 +940,7 @@ export default function ChannelsPage({
                     {status?.text || item.status}
                   </StatusBadge>
                   {item.status === 'active' && (
-                    <span className="text-[12px] text-[#858b9c]">
+                    <span className="text-[12px] text-muted-foreground/80">
                       {item.connected ? '已连接' : isSessionRecovering(item) ? '恢复中' : '未连接'}
                     </span>
                   )}
@@ -958,18 +958,18 @@ export default function ChannelsPage({
                     </UIButton>
                   )}
                 </div>
-                <div className="flex flex-wrap items-center gap-[10px] text-[12px] text-[#858b9c]">
+                <div className="flex flex-wrap items-center gap-[10px] text-[12px] text-muted-foreground/80">
                   <span>创建者：{item.created_by_name || '-'}</span>
                   <span>{formatTime(item.created_at)}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-[6px]">
-                  <span className="text-[12px] text-[#858b9c]">
+                  <span className="text-[12px] text-muted-foreground/80">
                     {item.team_id ? '绑定团队' : '可调度员工'}
                   </span>
                   {item.team_id ? (
                     <StatusBadge tone="blue">{`团队 · ${teamNameFor(item)}`}</StatusBadge>
                   ) : (item.agents || []).length === 0 ? (
-                    <span className="text-[12px] text-[#858b9c]">暂无可调度员工</span>
+                    <span className="text-[12px] text-muted-foreground/80">暂无可调度员工</span>
                   ) : (
                     (item.agents || []).map((agent) => (
                       <span
@@ -1010,7 +1010,7 @@ export default function ChannelsPage({
               {bindingDisplayName(binding)}
             </span>
             {channelTypeTag(binding) && (
-              <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-[#858b9c]">
+              <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-muted-foreground/80">
                 {channelTypeTag(binding)}
               </span>
             )}
@@ -1018,20 +1018,20 @@ export default function ChannelsPage({
               {bindingStatus?.text || binding.status}
             </StatusBadge>
             {binding.status === 'active' && (
-              <span className="text-[12px] text-[#858b9c]">
+              <span className="text-[12px] text-muted-foreground/80">
                 {binding.connected ? '已连接' : isSessionRecovering(binding) ? '恢复中' : '未连接'}
               </span>
             )}
             {botId && (
-              <span className="truncate text-[12px] text-[#858b9c]">
+              <span className="truncate text-[12px] text-muted-foreground/80">
                 {activeChannel?.identifierLabel}：{botId}
               </span>
             )}
-            <span className="truncate text-[12px] text-[#858b9c]">
+            <span className="truncate text-[12px] text-muted-foreground/80">
               创建者：{binding.created_by_name || '-'}
             </span>
             {binding.my_role && (
-              <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-[#858b9c]">
+              <span className="rounded-[6px] bg-[#f0f1f5] px-[6px] py-[2px] text-[11px] text-muted-foreground/80">
                 {ROLE_LABEL[binding.my_role] || binding.my_role}
               </span>
             )}
@@ -1116,7 +1116,7 @@ export default function ChannelsPage({
         <div className="flex items-center justify-between gap-[12px] border-t border-[#eef0f4] pt-[16px]">
           <div className="flex min-w-0 flex-col gap-[4px]">
             <span className="text-[13px] font-semibold text-[#18181a]">智能分发</span>
-            <span className="text-[12px] leading-[1.6] text-[#858b9c]">
+            <span className="text-[12px] leading-[1.6] text-muted-foreground/80">
               开启后，用户消息将按意图自动分发给合适的员工；/切换 仍可手动指定，手动指定后 10 分钟内不自动切换。
             </span>
           </div>
@@ -1129,13 +1129,13 @@ export default function ChannelsPage({
         <div className="flex items-center justify-between gap-[12px] border-t border-[#eef0f4] pt-[16px]">
           <div className="flex min-w-0 flex-col gap-[4px]">
             <span className="text-[13px] font-semibold text-[#18181a]">默认人工处理人</span>
-            <span className="text-[12px] leading-[1.6] text-[#858b9c]">
+            <span className="text-[12px] leading-[1.6] text-muted-foreground/80">
               SOP 人工节点未指定处理人时，转交给此用户；选择带渠道标注的选项会通过对应渠道转接（当前支持飞书/企业微信）。未配置时回退到数字员工负责人或管理员。
             </span>
           </div>
           <div className="flex items-center gap-[8px]">
             {binding.default_handoff_assignee_name && (
-              <span className="text-[12px] text-[#858b9c]">
+              <span className="text-[12px] text-muted-foreground/80">
                 当前：{binding.default_handoff_assignee_name}
                 {`（${_CHANNEL_LABELS[binding.default_handoff_assignee_channel || 'web'] || _CHANNEL_LABELS.web}）`}
               </span>
@@ -1199,7 +1199,7 @@ export default function ChannelsPage({
       </div>
 
       <section aria-label={activeChannel ? `${activeChannel.name}身份绑定` : '身份绑定'}>
-        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconAccount className="size-[14px] shrink-0" />
           <span className="text-[14px] font-normal leading-none">
             {activeChannel ? `${activeChannel.name}身份绑定` : '身份绑定'}
@@ -1215,7 +1215,7 @@ export default function ChannelsPage({
                 <StatusBadge tone="green">
                   {`已绑定：${identity.display_name || identity.external_user_id}`}
                 </StatusBadge>
-                <span className="rounded-full bg-[#f2f3f7] px-[8px] py-[2px] text-[10px] text-[#858b9c]">
+                <span className="rounded-full bg-[#f2f3f7] px-[8px] py-[2px] text-[10px] text-muted-foreground/80">
                   {scopeLabel(identity)}
                 </span>
                 <UIButton
@@ -1243,7 +1243,7 @@ export default function ChannelsPage({
             <div className="mt-[4px] flex flex-col gap-[10px] border-t border-[#eef0f4] pt-[12px]">
               <div className="flex flex-col gap-[3px]">
                 <span className="text-[12px] font-medium text-[#18181a]">邀请成员绑定飞书身份</span>
-                <span className="text-[11px] leading-[1.6] text-[#858b9c]">
+                <span className="text-[11px] leading-[1.6] text-muted-foreground/80">
                   每位成员需用自己的飞书账号向当前机器人发送一次性绑定指令。
                 </span>
               </div>
@@ -1280,7 +1280,7 @@ export default function ChannelsPage({
                   </UIButton>
                 </div>
               ) : (
-                <span className="text-[11px] text-[#858b9c]">所有内部成员均已绑定当前飞书应用</span>
+                <span className="text-[11px] text-muted-foreground/80">所有内部成员均已绑定当前飞书应用</span>
               )}
             </div>
           )}
@@ -1288,7 +1288,7 @@ export default function ChannelsPage({
       </section>
 
       <section aria-label="可调度员工">
-        <div className="mb-[16px] flex items-center justify-between gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="mb-[16px] flex items-center justify-between gap-[6px] px-[12px] text-muted-foreground">
           <div className="flex items-center gap-[6px]">
             <IconAccount className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">可调度员工</span>
@@ -1299,7 +1299,7 @@ export default function ChannelsPage({
             </UIButton>
           )}
         </div>
-        <p className="mb-[16px] px-[12px] text-[12px] text-[#858b9c]">
+        <p className="mb-[16px] px-[12px] text-[12px] text-muted-foreground/80">
           挂载后，该渠道的所有用户均可与这些员工对话。
         </p>
         {binding.team_id ? (
@@ -1311,9 +1311,9 @@ export default function ChannelsPage({
         ) : agentEditing ? (
           <div className="flex flex-col gap-[12px] rounded-[14px] border border-[#eef0f4] p-[16px]">
             {candidatesLoading ? (
-              <span className="py-[12px] text-center text-[12px] text-[#858b9c]">加载中…</span>
+              <span className="py-[12px] text-center text-[12px] text-muted-foreground/80">加载中…</span>
             ) : agentCandidates.length === 0 ? (
-              <span className="py-[12px] text-center text-[12px] text-[#858b9c]">暂无可用员工</span>
+              <span className="py-[12px] text-center text-[12px] text-muted-foreground/80">暂无可用员工</span>
             ) : (
               <RadioGroup
                 value={defaultAgentId}
@@ -1332,7 +1332,7 @@ export default function ChannelsPage({
                         onCheckedChange={(value) => toggleAgentSelect(agent.id, value === true)}
                       />
                       <span className="min-w-0 flex-1 truncate">{employeeDisplayName(agent)}</span>
-                      <span className="flex shrink-0 items-center gap-[6px] text-[12px] text-[#858b9c]">
+                      <span className="flex shrink-0 items-center gap-[6px] text-[12px] text-muted-foreground/80">
                         <RadioGroupItem value={agent.id} disabled={!checked} />
                         默认
                       </span>
@@ -1361,7 +1361,7 @@ export default function ChannelsPage({
         ) : (
           <div className="flex flex-wrap gap-[8px] rounded-[14px] border border-[#eef0f4] p-[16px]">
             {mountedAgents.length === 0 ? (
-              <span className="text-[12px] text-[#858b9c]">暂无可调度员工</span>
+              <span className="text-[12px] text-muted-foreground/80">暂无可调度员工</span>
             ) : (
               mountedAgents.map((item) => (
                 <span
@@ -1378,7 +1378,7 @@ export default function ChannelsPage({
       </section>
 
       <section aria-label={activeChannel ? `${activeChannel.name}指令说明` : '指令说明'}>
-        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconChat className="size-[14px] shrink-0" />
           <span className="text-[14px] font-normal leading-none">
             {activeChannel ? `${activeChannel.name}指令说明` : '指令说明'}
@@ -1390,14 +1390,14 @@ export default function ChannelsPage({
               <code className="rounded-[6px] bg-[#f2f3f7] px-[8px] py-[3px] text-[#18181a]">
                 {item.command}
               </code>
-              <span className="text-[#858b9c]">{item.description}</span>
+              <span className="text-muted-foreground/80">{item.description}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section aria-label={activeChannel ? `${activeChannel.name}对话记录` : '对话记录'}>
-        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconChat className="size-[14px] shrink-0" />
           <span className="text-[14px] font-normal leading-none">
             {activeChannel ? `${activeChannel.name}对话记录` : '对话记录'}
@@ -1419,9 +1419,9 @@ export default function ChannelsPage({
               {activeConversation.is_group && <StatusBadge tone="blue">群</StatusBadge>}
             </div>
             {messagesLoading ? (
-              <div className="py-[24px] text-center text-[12px] text-[#858b9c]">加载中…</div>
+              <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">加载中…</div>
             ) : messages.length === 0 ? (
-              <div className="py-[24px] text-center text-[12px] text-[#858b9c]">暂无消息</div>
+              <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">暂无消息</div>
             ) : (
               <div className="flex max-h-[480px] flex-col gap-[10px] overflow-y-auto pr-[4px]">
                 {messages.map((msg) => {
@@ -1458,11 +1458,11 @@ export default function ChannelsPage({
             )}
           </div>
         ) : conversationsLoading && conversations.length === 0 ? (
-          <div className="rounded-[14px] border border-[#eef0f4] py-[24px] text-center text-[12px] text-[#858b9c]">
+          <div className="rounded-[14px] border border-[#eef0f4] py-[24px] text-center text-[12px] text-muted-foreground/80">
             加载中…
           </div>
         ) : conversations.length === 0 ? (
-          <div className="flex min-h-[120px] items-center justify-center rounded-[14px] bg-[#f6f6f6] text-[13px] text-[#858b9c]">
+          <div className="flex min-h-[120px] items-center justify-center rounded-[14px] bg-[#f6f6f6] text-[13px] text-muted-foreground/80">
             暂无对话记录
           </div>
         ) : (
@@ -1491,12 +1491,12 @@ export default function ChannelsPage({
                         {item.display_name || item.external_conv_id}
                       </span>
                       {item.is_group && <StatusBadge tone="blue">群</StatusBadge>}
-                      <span className="shrink-0 text-[12px] text-[#858b9c]">{item.agent_name}</span>
-                      <span className="ml-auto shrink-0 text-[12px] text-[#858b9c]">
+                      <span className="shrink-0 text-[12px] text-muted-foreground/80">{item.agent_name}</span>
+                      <span className="ml-auto shrink-0 text-[12px] text-muted-foreground/80">
                         {formatTime(item.updated_at)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-[8px] text-[12px] text-[#858b9c]">
+                    <div className="flex items-center gap-[8px] text-[12px] text-muted-foreground/80">
                       <span className="min-w-0 truncate">
                         {item.last_message_preview || '暂无消息'}
                       </span>
@@ -1525,7 +1525,7 @@ export default function ChannelsPage({
       </section>
 
       <section aria-label={activeChannel ? `${activeChannel.name}投递日志` : '投递日志'}>
-        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="mb-[16px] flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconAlignJustify className="size-[14px] shrink-0" />
           <span className="text-[14px] font-normal leading-none">
             {activeChannel ? `${activeChannel.name}投递日志` : '投递日志'}
@@ -1559,14 +1559,14 @@ export default function ChannelsPage({
                   >
                     <IconChevronDown
                       className={cn(
-                        'size-[14px] shrink-0 text-[#858b9c] transition-transform',
+                        'size-[14px] shrink-0 text-muted-foreground/80 transition-transform',
                         !expanded && '-rotate-90',
                       )}
                     />
                     <span className="text-[13px] font-medium text-[#18181a]">
                       {formatDay(`${day.date}T12:00:00`)}
                     </span>
-                    <span className="text-[12px] text-[#858b9c]">{`${day.count} 条`}</span>
+                    <span className="text-[12px] text-muted-foreground/80">{`${day.count} 条`}</span>
                   </button>
                   {expanded && (
                     <div className="border-t border-[#eef0f4]">
@@ -1612,7 +1612,7 @@ export default function ChannelsPage({
           aria-describedby={undefined}
           className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[480px]"
         >
-          <DialogTitle className="text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-[14px] font-normal leading-none text-muted-foreground">
             {createStep === 'channel'
               ? '选择渠道'
               : createStep === 'name'
@@ -1622,7 +1622,7 @@ export default function ChannelsPage({
           <div className="min-h-0 flex-1 overflow-y-auto">
             {createStep === 'channel' ? (
               channelMetas.length === 0 ? (
-                <div className="py-[24px] text-center text-[12px] text-[#858b9c]">
+                <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">
                   {metasLoaded ? '暂无可用渠道' : '加载中…'}
                 </div>
               ) : (
@@ -1660,7 +1660,7 @@ export default function ChannelsPage({
                           {meta.name}
                         </span>
                       </div>
-                      <span className="text-[12px] text-[#858b9c]">
+                      <span className="text-[12px] text-muted-foreground/80">
                         {getChannelPresentation(meta.channel, meta.name).blurb}
                       </span>
                     </article>
@@ -1683,7 +1683,7 @@ export default function ChannelsPage({
                     className="h-8 rounded-[10px] text-[12px]"
                   />
                 </label>
-                <span className="text-[11px] leading-[1.6] text-[#858b9c]">
+                <span className="text-[11px] leading-[1.6] text-muted-foreground/80">
                   默认按渠道名与时间生成，可自行修改。
                 </span>
               </div>
@@ -1704,7 +1704,7 @@ export default function ChannelsPage({
                         'flex-1 rounded-[8px] py-[6px] text-[12px] transition-colors',
                         createTarget === option.key
                           ? 'bg-white font-medium text-[#18181a]'
-                          : 'text-[#858b9c] hover:text-[#18181a]',
+                          : 'text-muted-foreground/80 hover:text-[#18181a]',
                       )}
                     >
                       {option.label}
@@ -1713,9 +1713,9 @@ export default function ChannelsPage({
                 </div>
                 {createTarget === 'agent' ? (
                   candidatesLoading ? (
-                    <div className="py-[24px] text-center text-[12px] text-[#858b9c]">加载中…</div>
+                    <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">加载中…</div>
                   ) : agentCandidates.length === 0 ? (
-                    <div className="py-[24px] text-center text-[12px] text-[#858b9c]">
+                    <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">
                       暂无可用员工
                     </div>
                   ) : (
@@ -1738,9 +1738,9 @@ export default function ChannelsPage({
                     </RadioGroup>
                   )
                 ) : teamsLoading ? (
-                  <div className="py-[24px] text-center text-[12px] text-[#858b9c]">加载中…</div>
+                  <div className="py-[24px] text-center text-[12px] text-muted-foreground/80">加载中…</div>
                 ) : teams.length === 0 ? (
-                  <div className="flex flex-col items-center gap-[12px] py-[24px] text-[12px] text-[#858b9c]">
+                  <div className="flex flex-col items-center gap-[12px] py-[24px] text-[12px] text-muted-foreground/80">
                     <span>暂无可用团队</span>
                     <UIButton
                       variant="outline"
@@ -1766,10 +1766,10 @@ export default function ChannelsPage({
                       >
                         <RadioGroupItem value={team.id} />
                         <span className="min-w-0 flex-1 truncate">{team.name}</span>
-                        <span className="shrink-0 text-[12px] text-[#858b9c]">
+                        <span className="shrink-0 text-[12px] text-muted-foreground/80">
                           {`项目领导：${team.members.find((member) => member.role === 'leader')?.agent_name || '未设置'}`}
                         </span>
-                        <span className="shrink-0 text-[12px] text-[#858b9c]">
+                        <span className="shrink-0 text-[12px] text-muted-foreground/80">
                           {`${team.members.length} 名成员`}
                         </span>
                       </div>
@@ -1825,7 +1825,7 @@ export default function ChannelsPage({
           aria-describedby={undefined}
           className="flex w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[420px]"
         >
-          <DialogTitle className="text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-[14px] font-normal leading-none text-muted-foreground">
             重命名接入
           </DialogTitle>
           <label className="flex flex-col gap-[6px] text-[12px] text-[#464c5e]">
@@ -1876,7 +1876,7 @@ export default function ChannelsPage({
           aria-describedby={undefined}
           className="flex w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[420px]"
         >
-          <DialogTitle className="text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-[14px] font-normal leading-none text-muted-foreground">
             {`绑定${bindCodeTargetName ? ` ${bindCodeTargetName} 的` : ''}${bindCodeChannelName}身份`}
           </DialogTitle>
           {bindCode && (
@@ -1884,7 +1884,7 @@ export default function ChannelsPage({
               <span className="text-[36px] font-semibold tracking-[8px] text-[#18181a]">
                 {bindCode.code}
               </span>
-              <span className="text-[12px] text-[#858b9c]">
+              <span className="text-[12px] text-muted-foreground/80">
                 {bindCodeRemain > 0
                   ? `绑定码 ${Math.floor(bindCodeRemain / 60)} 分 ${bindCodeRemain % 60} 秒后过期`
                   : '绑定码已过期，请重新生成'}
@@ -1899,7 +1899,7 @@ export default function ChannelsPage({
                   复制
                 </UIButton>
               </div>
-              <span className="text-center text-[12px] leading-[1.6] text-[#858b9c]">
+              <span className="text-center text-[12px] leading-[1.6] text-muted-foreground/80">
                 {`请让${bindCodeTargetName || '该成员'}使用自己的${bindCodeChannelName}账号向当前机器人发送以上指令。`}
               </span>
               {bindCodeRemain === 0 && (

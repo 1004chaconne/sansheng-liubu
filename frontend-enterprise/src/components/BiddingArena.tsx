@@ -108,12 +108,12 @@ export default function BiddingArena({
               {eliminated && (
                 <Badge
                   variant="secondary"
-                  className="shrink-0 rounded-full bg-[#f2f3f7] text-[11px] font-normal text-[#858b9c]"
+                  className="shrink-0 rounded-full bg-[#f2f3f7] text-[11px] font-normal text-muted-foreground/80"
                 >
                   淘汰
                 </Badge>
               )}
-              <span className="ml-auto shrink-0 text-[12px] text-[#858b9c]">{`HP ${hp}`}</span>
+              <span className="ml-auto shrink-0 text-[12px] text-muted-foreground/80">{`HP ${hp}`}</span>
             </div>
             <div className="mt-[8px] h-[8px] overflow-hidden rounded-full bg-[#f2f3f7]">
               <div

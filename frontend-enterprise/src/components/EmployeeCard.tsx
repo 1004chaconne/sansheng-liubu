@@ -25,7 +25,7 @@ import EmployeeAvatar from './EmployeeAvatar';
 // DropdownMenuContent (see below), so items only need layout + default color here.
 // Kept in sync with the ScheduledTasksTab action menu.
 const MENU_ITEM_CLASS =
-  'cursor-pointer gap-[4px] rounded-[10px] px-[12px] py-[6px] text-[12px] text-[#858b9c] focus:text-[#18181a]';
+  'cursor-pointer gap-[4px] rounded-[10px] px-[12px] py-[6px] text-[12px] text-muted-foreground/80 focus:text-[#18181a]';
 const MENU_ITEM_DANGER_CLASS =
   'cursor-pointer gap-[4px] rounded-[10px] px-[12px] py-[6px] text-[12px] text-[#d20b0b] focus:bg-[#fce7e7] focus:text-[#d20b0b] focus:[&_svg]:text-[#d20b0b]!';
 
@@ -124,11 +124,11 @@ export default function EmployeeCard({
           <strong className="truncate text-[12px] font-bold text-[#18181A]">
             {employee.is_overall ? displayName : <span data-i18n-ignore>{displayName}</span>}
           </strong>
-          <span className="truncate text-[10px] text-[#757F9C]">
+          <span className="truncate text-[10px] text-muted-foreground">
             {rawRoleName === '待补充岗位' ? rawRoleName : <span data-i18n-ignore>{rawRoleName}</span>}
           </span>
           <div className="leading-none">
-            <span className="inline-flex items-center gap-[2px] py-[2px] px-[4px] text-[8px] font-semibold text-[#757F9C] rounded-[90px] bg-white">
+            <span className="inline-flex items-center gap-[2px] py-[2px] px-[4px] text-[8px] font-semibold text-muted-foreground rounded-[90px] bg-white">
               <i className={cn('size-[6px] shrink-0 rounded-full', online ? 'bg-[#22c55e]' : 'bg-[#9ca3af]')} aria-hidden="true" />
               {online ? '在线' : '下线'}
             </span>
@@ -144,7 +144,7 @@ export default function EmployeeCard({
             event.stopPropagation();
             onChat();
           }}
-          className="grid size-[28px] shrink-0 self-center place-items-center rounded-[10px] bg-white text-[#757F9C] transition-colors hover:text-[#18181A] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-[#757F9C]"
+          className="grid size-[28px] shrink-0 self-center place-items-center rounded-[10px] bg-white text-muted-foreground transition-colors hover:text-[#18181A] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-muted-foreground"
         >
           <IconChat className="size-[16px]!" />
         </button>
@@ -159,7 +159,7 @@ export default function EmployeeCard({
             aria-label="员工操作"
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => event.stopPropagation()}
-            className="grid size-7 place-items-center rounded-[10px] text-[#757F9C] transition-colors outline-none hover:bg-black/5 focus-visible:bg-black/5"
+            className="grid size-7 place-items-center rounded-[10px] text-muted-foreground transition-colors outline-none hover:bg-black/5 focus-visible:bg-black/5"
           >
             <IconMore className="size-[16px]!" />
           </DropdownMenuTrigger>
@@ -253,7 +253,7 @@ export default function EmployeeCard({
       )}
 
       {/* Description */}
-      <p className="line-clamp-2 mt-[8px] h-[36px] shrink-0 text-[12px] leading-[18px] text-[#757F9C]">
+      <p className="line-clamp-2 mt-[8px] h-[36px] shrink-0 text-[12px] leading-[18px] text-muted-foreground">
         {employee.description ? <span data-i18n-ignore>{displayDescription}</span> : displayDescription}
       </p>
 
@@ -262,7 +262,7 @@ export default function EmployeeCard({
         {profile.workStyles.slice(0, 3).map((item) => (
           <span
             key={item}
-            className="rounded-[20px] px-[8px] py-px text-[10px] leading-[13px] text-[#757f9c] border border-[#E3E7F1]"
+            className="rounded-[20px] px-[8px] py-px text-[10px] leading-[13px] text-muted-foreground border border-[#E3E7F1]"
           >
             <span data-i18n-ignore>{item}</span>
           </span>

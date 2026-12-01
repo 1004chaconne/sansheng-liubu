@@ -70,7 +70,7 @@ export default function ChatHeader({ chat }: { chat: UseChatSession }) {
               type="button"
               aria-label="重命名会话"
               onClick={() => openRename(currentSession)}
-              className="inline-grid size-[14px] shrink-0 place-items-center text-[#858b9c] transition-colors hover:text-[#18181a]"
+              className="inline-grid size-[14px] shrink-0 place-items-center text-muted-foreground/80 transition-colors hover:text-[#18181a]"
             >
               <IconEdit className="size-[14px]!" />
             </button>
@@ -88,7 +88,7 @@ export default function ChatHeader({ chat }: { chat: UseChatSession }) {
             <span className="grid size-[32px] shrink-0 place-items-center overflow-hidden rounded-full bg-[#eef1fb] text-[14px] font-medium text-[#7e96dc]">
               {initial}
             </span>
-            <IconChevronDown className="size-[14px] shrink-0 text-[#757F9C]" />
+            <IconChevronDown className="size-[14px] shrink-0 text-muted-foreground" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"

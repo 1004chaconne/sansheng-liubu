@@ -51,7 +51,7 @@ export default function DingTalkSetup({
     return (
       <div className="flex flex-wrap items-center gap-[10px] rounded-[10px] bg-[#fafbfc] p-[16px]">
         <span className="text-[12px] text-[#464c5e]">凭证已配置</span>
-        <span className="text-[12px] text-[#858b9c]">Client ID：{configuredClientId}</span>
+        <span className="text-[12px] text-muted-foreground/80">Client ID：{configuredClientId}</span>
         <StatusBadge tone={binding.connected ? 'green' : 'gray'}>
           {binding.connected ? '已连接' : '未连接'}
         </StatusBadge>
@@ -68,7 +68,7 @@ export default function DingTalkSetup({
 
   return (
     <div className="flex flex-col gap-[12px] rounded-[10px] bg-[#fafbfc] p-[16px]">
-      <span className="text-[12px] leading-[1.6] text-[#858b9c]">
+      <span className="text-[12px] leading-[1.6] text-muted-foreground/80">
         凭证获取路径：钉钉开放平台 → 企业内部应用 → 机器人 → Stream 模式。
       </span>
       <label className="flex flex-col gap-[6px] text-[12px] text-[#464c5e]">

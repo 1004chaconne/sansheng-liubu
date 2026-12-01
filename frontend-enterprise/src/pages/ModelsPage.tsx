@@ -402,7 +402,7 @@ export default function ModelsPage({
             <span className="truncate font-medium leading-[18px] text-[#18181a]">{row.name}</span>
             {row.is_default && <StatusBadge tone="green">默认</StatusBadge>}
           </span>
-          <span className="truncate text-[#858b9c]">
+          <span className="truncate text-muted-foreground/80">
             {row.enabled ? '已启用' : '已停用'} · {row.api_protocol}
           </span>
         </div>
@@ -413,13 +413,13 @@ export default function ModelsPage({
       key: 'base_url',
       title: 'Base URL',
       className: 'whitespace-normal',
-      render: (row) => <span className="line-clamp-1 wrap-break-word text-[#858b9c]">{row.base_url || '-'}</span>,
+      render: (row) => <span className="line-clamp-1 wrap-break-word text-muted-foreground/80">{row.base_url || '-'}</span>,
     },
     {
       key: 'api_key',
       title: 'API Key',
       width: 180,
-      render: (row) => <span className="block truncate font-mono text-[#858b9c]">{row.api_key_masked || '-'}</span>,
+      render: (row) => <span className="block truncate font-mono text-muted-foreground/80">{row.api_key_masked || '-'}</span>,
     },
     {
       key: 'actions',
@@ -441,14 +441,14 @@ export default function ModelsPage({
             <strong className="truncate text-[14px] font-semibold text-[#18181a]">{row.name}</strong>
             {row.is_default && <StatusBadge tone="green">默认</StatusBadge>}
           </span>
-          <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">
+          <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">
             {row.enabled ? '已启用' : '已停用'} · {row.api_protocol}
           </span>
         </div>
         {renderActions(row)}
       </div>
-      <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-[#858b9c]">{row.model}</p>
-      <p className="mt-[4px] line-clamp-1 wrap-break-word font-mono text-[12px] text-[#858b9c]">
+      <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-muted-foreground/80">{row.model}</p>
+      <p className="mt-[4px] line-clamp-1 wrap-break-word font-mono text-[12px] text-muted-foreground/80">
         {row.api_key_masked || '-'}
       </p>
     </article>
@@ -463,7 +463,7 @@ export default function ModelsPage({
           variant="outline"
           onClick={() => void load()}
           disabled={loading}
-          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
+          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
         >
           <IconRefresh className={cn('size-[14px]', loading && 'animate-spin')} />
           刷新
@@ -487,13 +487,13 @@ export default function ModelsPage({
         </div>
 
         <div className="flex flex-col gap-[18px]">
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconModels className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">模型列表</span>
           </div>
 
           <label className="flex h-[34px] w-[300px] items-center gap-[8px] overflow-hidden rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] transition-colors focus-within:border-[#18181a] max-[900px]:w-full">
-            <IconSearch className="size-[14px] shrink-0 text-[#858b9c]" />
+            <IconSearch className="size-[14px] shrink-0 text-muted-foreground/80" />
             <input
               autoComplete="off"
               data-1p-ignore="true"
@@ -509,7 +509,7 @@ export default function ModelsPage({
                 type="button"
                 aria-label="清除搜索"
                 onClick={() => setSearchText('')}
-                className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-[#858b9c]"
+                className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-muted-foreground/80"
               >
                 <IconClear className="size-[14px]" />
               </button>
@@ -520,7 +520,7 @@ export default function ModelsPage({
             {filteredRows.length ? (
               pagination.pagedItems.map(renderMobileCard)
             ) : (
-              <div className="py-[40px] text-center text-[13px] text-[#858b9c]">暂无模型</div>
+              <div className="py-[40px] text-center text-[13px] text-muted-foreground/80">暂无模型</div>
             )}
           </div>
 
@@ -552,9 +552,9 @@ export default function ModelsPage({
           aria-describedby={undefined}
           className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[640px]"
         >
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconModels className="size-[14px] shrink-0" />
-            <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-[#757f9c]">
+            <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-muted-foreground">
               {selected ? `编辑模型：${selected.name}` : '新建模型'}
             </DialogTitle>
           </div>

@@ -327,7 +327,7 @@ export default function WechatKfSetup({
             复制
           </UIButton>
         </div>
-        <span className="text-[11px] leading-[1.6] text-[#858b9c]">
+        <span className="text-[11px] leading-[1.6] text-muted-foreground/80">
            先生成回调配置，将 URL、Token、EncodingAESKey 填入微信客服后台；后台创建 API 后再回来填写 Secret 和客服账号 ID。
         </span>
       </div>
@@ -350,7 +350,7 @@ export default function WechatKfSetup({
         <div className="flex flex-col gap-[10px] rounded-[8px] bg-white p-[12px]">
           <div className="flex flex-wrap items-center gap-[10px]">
             <span className="text-[12px] text-[#464c5e]">Secret 已保存</span>
-            <span className="text-[12px] text-[#858b9c]">
+            <span className="text-[12px] text-muted-foreground/80">
               必须先选择已有客服账号或创建新账号，绑定完成后才会接收业务回调。
             </span>
             <UIButton
@@ -391,12 +391,12 @@ export default function WechatKfSetup({
           </div>
           {(binding.wechat_kf_accounts || []).length > 0 && (
             <div className="flex flex-col gap-[6px] rounded-[8px] bg-white p-[10px]">
-              <span className="text-[11px] text-[#858b9c]">已绑定客服账号</span>
+              <span className="text-[11px] text-muted-foreground/80">已绑定客服账号</span>
               {binding.wechat_kf_accounts?.map((account) => (
                 <div key={account.open_kfid} className="flex flex-col gap-2 rounded-[8px] border border-[#eef0f4] p-2 text-[12px] text-[#464c5e]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span>{account.name || account.open_kfid}</span>
-                    <span className="text-[#858b9c]">{account.agent_id || account.team_id || '已绑定'}</span>
+                    <span className="text-muted-foreground/80">{account.agent_id || account.team_id || '已绑定'}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <UIButton
@@ -422,7 +422,7 @@ export default function WechatKfSetup({
                     )}
                     {accountLinks[account.open_kfid]?.url && (
                       <div className="flex min-w-0 flex-1 items-center gap-2">
-                        <code className="min-w-0 flex-1 break-all text-[11px] text-[#858b9c]">
+                        <code className="min-w-0 flex-1 break-all text-[11px] text-muted-foreground/80">
                           {accountLinks[account.open_kfid].url}
                         </code>
                         <UIButton
@@ -525,7 +525,7 @@ export default function WechatKfSetup({
         <div className="flex flex-col gap-[10px]">
           <div className="flex flex-wrap items-center gap-[10px]">
               <span className="text-[12px] text-[#464c5e]">已绑定客服账号：{binding.wechat_kf_accounts?.length || 0} 个</span>
-            <span className="text-[12px] text-[#858b9c]">企业 ID：{binding.corp_id}</span>
+            <span className="text-[12px] text-muted-foreground/80">企业 ID：{binding.corp_id}</span>
             <UIButton
               variant="outline"
               onClick={() => {
@@ -557,7 +557,7 @@ export default function WechatKfSetup({
             </div>
           )}
           {callbackReady && !configured && (
-            <span className="text-[11px] text-[#858b9c]">回调已准备，请填写微信客服后台返回的 Secret；保存后选择已有客服账号或创建新账号。</span>
+            <span className="text-[11px] text-muted-foreground/80">回调已准备，请填写微信客服后台返回的 Secret；保存后选择已有客服账号或创建新账号。</span>
           )}
           {fields.map((field) => (
             <label key={field.key} className="flex flex-col gap-[6px] text-[12px] text-[#464c5e]">

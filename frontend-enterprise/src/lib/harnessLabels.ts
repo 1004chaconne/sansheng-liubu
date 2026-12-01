@@ -213,8 +213,8 @@ export const LEDGER_STATUS_LABEL: Record<string, { text: string; className: stri
   completed: { text: '成功', className: 'bg-[#e9f7ef] text-[#2cb360]' },
   failed: { text: '失败', className: 'bg-[#fce7e7] text-[#d20b0b]' },
   outcome_unknown: { text: '待确认', className: 'bg-[#fff4e5] text-[#c2740c]', hint: '已发出调用但没有收到结果确认' },
-  denied: { text: '无权限', className: 'bg-[#f3f4f6] text-[#757f9c]' },
-  cancelled: { text: '已取消', className: 'bg-[#f3f4f6] text-[#757f9c]' },
+  denied: { text: '无权限', className: 'bg-[#f3f4f6] text-muted-foreground' },
+  cancelled: { text: '已取消', className: 'bg-[#f3f4f6] text-muted-foreground' },
   started: { text: '进行中', className: 'bg-[#e8f1ff] text-[#2f6fdb]' },
 };
 

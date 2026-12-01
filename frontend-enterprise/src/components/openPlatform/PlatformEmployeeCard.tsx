@@ -58,25 +58,25 @@ export default function PlatformEmployeeCard({
               </div>
               <div className="flex min-w-0 flex-col items-start justify-center gap-[2px]">
                 <p className="truncate text-[10px] leading-[1.35] font-medium text-[#18181a]">{name}</p>
-                <p className="truncate text-[8px] leading-[1.6] text-[#757f9c]">{role}</p>
+                <p className="truncate text-[8px] leading-[1.6] text-muted-foreground">{role}</p>
                 <span className="inline-flex w-[34px] items-center justify-center rounded-[90px] bg-white px-[4px] py-[2px]">
                   <span className="flex items-center gap-[2px]">
                     <i
                       className={cn('size-[4px] shrink-0 rounded-full', online ? 'bg-[#22c55e]' : 'bg-[#9ca3af]')}
                       aria-hidden="true"
                     />
-                    <span className="text-[8px] text-[#757f9c]">{online ? '在线' : '下线'}</span>
+                    <span className="text-[8px] text-muted-foreground">{online ? '在线' : '下线'}</span>
                   </span>
                 </span>
               </div>
             </div>
-            <span className="grid size-[24px] shrink-0 self-center place-items-center rounded-[10px] bg-white text-[#757f9c] transition-colors group-hover:text-[#18181a]">
+            <span className="grid size-[24px] shrink-0 self-center place-items-center rounded-[10px] bg-white text-muted-foreground transition-colors group-hover:text-[#18181a]">
               <IconArrowRight className="size-[14px]" />
             </span>
           </div>
         </div>
 
-        <p className="line-clamp-2 h-[26px] w-full px-[8px] text-[10px] leading-[13px] text-[#757f9c]">
+        <p className="line-clamp-2 h-[26px] w-full px-[8px] text-[10px] leading-[13px] text-muted-foreground">
           {description}
         </p>
 

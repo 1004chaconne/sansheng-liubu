@@ -507,7 +507,7 @@ export default function OpenPlatformPage({
         platformTitle={config.title}
         icon={PLATFORM_RESOURCE_ICON[detailItem.kind]
           ? <img src={PLATFORM_RESOURCE_ICON[detailItem.kind]} alt="" className="size-[36px] object-contain" />
-          : <span className="grid size-[36px] place-items-center text-[#757f9c]">{config.icon}</span>}
+          : <span className="grid size-[36px] place-items-center text-muted-foreground">{config.icon}</span>}
         accent={PLATFORM_ACCENT[detailItem.kind]}
         title={item.title}
         description={item.description}

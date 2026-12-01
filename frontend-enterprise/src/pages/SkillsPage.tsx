@@ -258,7 +258,7 @@ export default function SkillsPage({
       title: '创建者',
       width: 120,
       render: (row) => (
-        <span className="block truncate text-[#858b9c]" title={resourceCreatorName(row)}>
+        <span className="block truncate text-muted-foreground/80" title={resourceCreatorName(row)}>
           {resourceCreatorName(row) || '-'}
         </span>
       ),
@@ -371,8 +371,8 @@ export default function SkillsPage({
         <div className="flex min-w-0 items-start justify-between gap-[10px]">
           <div className="min-w-0">
             <strong className="block truncate text-[14px] font-semibold text-[#18181a]">{row.name}</strong>
-            <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{row.skill_id}</span>
-            <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">创建者：{resourceCreatorName(row) || '-'}</span>
+            <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{row.skill_id}</span>
+            <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">创建者：{resourceCreatorName(row) || '-'}</span>
           </div>
           {renderActions(row)}
         </div>
@@ -381,7 +381,7 @@ export default function SkillsPage({
           {renderBranchBadge(row, isOverallAgent)}
           {row.business_domain && <StatusBadge tone="gray">{row.business_domain}</StatusBadge>}
         </div>
-        <div className="mt-[10px] flex items-center justify-between gap-[10px] text-[12px] text-[#858b9c]">
+        <div className="mt-[10px] flex items-center justify-between gap-[10px] text-[12px] text-muted-foreground/80">
           <span>调用 {row.call_count || 0} 次</span>
           <span>
             好评 {percent(row.positive_rate)} · 差评 {percent(row.negative_rate)}
@@ -634,7 +634,7 @@ export default function SkillsPage({
           variant="outline"
           onClick={() => void load()}
           disabled={loading}
-          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
+          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
         >
           <IconRefresh className={cn('size-[14px]', loading && 'animate-spin')} />
           刷新
@@ -670,14 +670,14 @@ export default function SkillsPage({
 
       <div className="flex flex-col gap-[24px] rounded-[20px_20px_0_0] bg-white p-[18px_18px_24px_18px] shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]">
         <div className="flex flex-col gap-[18px]">
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconClipboard className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">{isOverallAgent ? 'SOP 广场列表' : '本地 SOP'}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-[16px]">
             <label className="flex h-[34px] w-[260px] items-center gap-[8px] overflow-hidden rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] transition-colors focus-within:border-[#18181a] max-[900px]:w-full">
-              <IconSearch className="size-[14px] shrink-0 text-[#858b9c]" />
+              <IconSearch className="size-[14px] shrink-0 text-muted-foreground/80" />
               <input
                 autoComplete="off"
                 data-1p-ignore="true"
@@ -693,7 +693,7 @@ export default function SkillsPage({
                   type="button"
                   aria-label="清除搜索"
                   onClick={() => setSearchText('')}
-                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-[#858b9c]"
+                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-muted-foreground/80"
                 >
                   <IconClear className="size-[14px]" />
                 </button>
@@ -729,7 +729,7 @@ export default function SkillsPage({
             {filteredRows.length ? (
               pagination.pagedItems.map(renderMobileCard)
             ) : (
-              <div className="py-[40px] text-center text-[13px] text-[#858b9c]">{listEmptyText}</div>
+              <div className="py-[40px] text-center text-[13px] text-muted-foreground/80">{listEmptyText}</div>
             )}
           </div>
 
@@ -800,7 +800,7 @@ export default function SkillsPage({
           label: (
             <>
               {item.name}
-              <span className="text-[#858b9c]"> · {item.skill_id}</span>
+              <span className="text-muted-foreground/80"> · {item.skill_id}</span>
             </>
           ),
         }))}
@@ -922,7 +922,7 @@ function ScopeToggle({ value, onChange }: { value: RankingScope; onChange: (scop
             'rounded-[6px] px-[10px] py-[3px] text-[11px] leading-none transition-colors',
             value === scope
               ? 'bg-white text-[#18181a] shadow-sm'
-              : 'text-[#858b9c] hover:text-[#18181a]',
+              : 'text-muted-foreground/80 hover:text-[#18181a]',
           )}
         >
           {scope === 'current' ? '当前' : '总榜'}
@@ -965,7 +965,7 @@ function RankingCard({
         </div>
       </header>
       {rows.length === 0 ? (
-        <div className="py-[28px] text-center text-[12px] text-[#858b9c]">暂无数据</div>
+        <div className="py-[28px] text-center text-[12px] text-muted-foreground/80">暂无数据</div>
       ) : (
         <div className="flex flex-col">
           {rows.map((row) => (
@@ -980,7 +980,7 @@ function RankingCard({
                 <div className="truncate text-[12px] text-[#18181a]" title={row.name}>
                   {row.name}
                 </div>
-                {version && <div className="text-[11px] text-[#858b9c]">{version(row)}</div>}
+                {version && <div className="text-[11px] text-muted-foreground/80">{version(row)}</div>}
               </div>
               <strong className="shrink-0 text-[12px] font-medium text-[#18181a]">{value(row)}</strong>
             </div>
@@ -1052,9 +1052,9 @@ function RankingDialog({
         aria-describedby={undefined}
         className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[1000px]"
       >
-        <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconSkill className="size-[14px] shrink-0" />
-          <DialogTitle className="text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="text-[14px] font-normal leading-none text-muted-foreground">
             {rankingTitle(mode, scope)}
           </DialogTitle>
         </div>
@@ -1157,9 +1157,9 @@ function VersionsDialog({
         aria-describedby={undefined}
         className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[960px]"
       >
-        <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconHistory className="size-[14px] shrink-0" />
-          <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-muted-foreground">
             版本管理{skill ? `：${skill.name}` : ''}
           </DialogTitle>
         </div>
@@ -1195,9 +1195,9 @@ function VersionDetailDialog({
         aria-describedby={undefined}
         className="flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[900px]"
       >
-        <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+        <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
           <IconSkill className="size-[14px] shrink-0" />
-          <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-[#757f9c]">
+          <DialogTitle className="min-w-0 truncate text-[14px] font-normal leading-none text-muted-foreground">
             {detail ? `版本详情：${detail.name} / ${detail.version}` : '版本详情'}
           </DialogTitle>
         </div>

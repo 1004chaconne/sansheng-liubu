@@ -8,7 +8,7 @@ import { formatClientDateTime } from './timezone';
 
 /** Dropdown menu item (icon + label, 12px muted text). */
 export const MENU_ITEM_CLASS =
-  'cursor-pointer gap-[6px] rounded-[10px] px-[12px] py-[6px] text-[12px] text-[#858b9c] focus:text-[#18181a] [&_svg]:size-[14px]';
+  'cursor-pointer gap-[6px] rounded-[10px] px-[12px] py-[6px] text-[12px] text-muted-foreground/80 focus:text-[#18181a] [&_svg]:size-[14px]';
 
 /** Destructive (red) dropdown menu item. */
 export const MENU_ITEM_DANGER_CLASS =
@@ -20,7 +20,7 @@ export const MENU_CONTENT_CLASS =
 
 /** shadcn `Select` trigger styled to match the 34px filter controls. */
 export const SELECT_TRIGGER_CLASS =
-  'h-[34px] data-[size=default]:h-[34px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] text-[#464c5e] shadow-none data-placeholder:text-[#858b9c] hover:border-[#cbd3e6] focus-visible:border-[#18181a] focus-visible:ring-0';
+  'h-[34px] data-[size=default]:h-[34px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] text-[#464c5e] shadow-none data-placeholder:text-muted-foreground/80 hover:border-[#cbd3e6] focus-visible:border-[#18181a] focus-visible:ring-0';
 
 /** Mobile (<768px) list card wrapper. */
 export const MOBILE_CARD_CLASS =
@@ -40,7 +40,7 @@ export const DIALOG_PRIMARY_BUTTON_CLASS =
 
 /** Standard outline action button (toolbar refresh, card actions, etc.). */
 export const OUTLINE_ACTION_BUTTON_CLASS =
-  'h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]';
+  'h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]';
 
 /** Compact outline action button for inline card headers. */
 export const OUTLINE_ACTION_BUTTON_SM_CLASS =

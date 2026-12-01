@@ -306,7 +306,7 @@ export default function DashboardPage({
     132,
   );
 
-  const heroActionButtonClass = 'inline-flex items-center justify-center gap-[4px] py-[8px] px-[12px] rounded-[14px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal text-[#858b9c] shadow-[0px_6px_6px_rgba(0,0,0,0.05)] hover:bg-[#f6f6f6] hover:text-[#858b9c]';
+  const heroActionButtonClass = 'inline-flex items-center justify-center gap-[4px] py-[8px] px-[12px] rounded-[14px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal text-muted-foreground/80 shadow-[0px_6px_6px_rgba(0,0,0,0.05)] hover:bg-[#f6f6f6] hover:text-muted-foreground/80';
   const heroAvatar = (
     <EmployeeAvatar
       agent={selectedAgent}
@@ -370,7 +370,7 @@ export default function DashboardPage({
                 <h2 className="m-0 text-[22px] leading-none font-semibold text-[#18181a]">
                   {employeeDisplayName(selectedAgent)}
                 </h2>
-                <span className="text-[13px] leading-none text-[#757f9c]">{employee.roleName || employeeDisplayName(selectedAgent)}</span>
+                <span className="text-[13px] leading-none text-muted-foreground">{employee.roleName || employeeDisplayName(selectedAgent)}</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -379,18 +379,18 @@ export default function DashboardPage({
                     className="size-1.5 rounded-full ring-[1.5px] ring-white"
                     style={{ background: selectedAgent.status === 'active' ? '#22c55e' : '#c4c9d4' }}
                   />
-                  <span className="text-[12px] text-[#757f9c]">
+                  <span className="text-[12px] text-muted-foreground">
                     {selectedAgent.status === 'active' ? '在线' : '下线'}
                   </span>
                 </span>
-                <span className="text-[12px] text-[#757f9c]">创建者：{employeeCreator}</span>
-                <span className="text-[12px] text-[#757f9c]">入职时间：{employee.onboardedAt}</span>
+                <span className="text-[12px] text-muted-foreground">创建者：{employeeCreator}</span>
+                <span className="text-[12px] text-muted-foreground">入职时间：{employee.onboardedAt}</span>
                 <div className="flex flex-wrap items-center gap-3">
                   {employee.workStyles.slice(0, 3).map((item) => (
                     <Badge
                       key={item}
                       variant="outline"
-                      className="h-auto rounded-[10px] border-[0.5px] border-[#e3e7f1] px-4 py-1 text-[12px] font-normal text-[#757f9c]"
+                      className="h-auto rounded-[10px] border-[0.5px] border-[#e3e7f1] px-4 py-1 text-[12px] font-normal text-muted-foreground"
                     >
                       {item}
                     </Badge>
@@ -398,7 +398,7 @@ export default function DashboardPage({
                 </div>
               </div>
 
-              <p className="m-0 line-clamp-2 max-w-[720px] text-[14px] leading-[22px] text-[#757f9c]">
+              <p className="m-0 line-clamp-2 max-w-[720px] text-[14px] leading-[22px] text-muted-foreground">
                 {systemSummary}
               </p>
 

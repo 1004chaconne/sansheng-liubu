@@ -174,7 +174,7 @@ export default function WechatSetup({
       {recovering && (
         <span className="flex items-center gap-[6px]">
           <StatusBadge tone="orange">恢复中</StatusBadge>
-          <span className="text-[12px] text-[#858b9c]">会话恢复中，系统将自动重试</span>
+          <span className="text-[12px] text-muted-foreground/80">会话恢复中，系统将自动重试</span>
         </span>
       )}
       {trulyExpired && (
@@ -210,7 +210,7 @@ export default function WechatSetup({
             alt="微信接入二维码"
             className="size-[180px] rounded-[8px] border border-[#eef0f4]"
           />
-          <span className="text-[12px] text-[#858b9c]">{qrHint}</span>
+          <span className="text-[12px] text-muted-foreground/80">{qrHint}</span>
           {qrStatus === 'need_verifycode' && (
             <div className="flex items-center gap-[8px]">
               <Input
@@ -250,7 +250,7 @@ export default function WechatSetup({
           )}
           <div className="flex max-w-full flex-col items-center gap-[4px]">
             <span className="text-[11px] text-[#a0a6b8]">扫码失败时，可复制以下内容手动打开</span>
-            <code className="max-w-[420px] text-center text-[11px] leading-[1.5] break-all select-all text-[#858b9c]">
+            <code className="max-w-[420px] text-center text-[11px] leading-[1.5] break-all select-all text-muted-foreground/80">
               {qr.content}
             </code>
           </div>

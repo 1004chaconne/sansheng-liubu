@@ -628,7 +628,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
           <span className="truncate font-medium leading-[18px] text-[#18181a]" title={row.display_name || row.name}>
             {row.display_name || row.name}
           </span>
-          <span className="truncate text-[#858b9c]" title={row.name}>
+          <span className="truncate text-muted-foreground/80" title={row.name}>
             {row.name}
           </span>
         </div>
@@ -659,7 +659,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
       title: '创建者',
       width: 120,
       render: (row) => (
-        <span className="block truncate text-[#858b9c]" title={resourceCreatorName(row)}>
+        <span className="block truncate text-muted-foreground/80" title={resourceCreatorName(row)}>
           {resourceCreatorName(row) || '-'}
         </span>
       ),
@@ -669,7 +669,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
       key: 'url',
       title: 'URL',
       className: 'whitespace-normal',
-      render: (row) => <span className="line-clamp-1 wrap-break-word text-[#858b9c]">{row.url}</span>,
+      render: (row) => <span className="line-clamp-1 wrap-break-word text-muted-foreground/80">{row.url}</span>,
     },
     {
       key: 'enabled',
@@ -684,7 +684,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
             onCheckedChange={(next) => void toggleOneTool(row, next)}
             aria-label={`${row.display_name || row.name} 启用开关`}
           />
-          <span className={cn('text-[12px]', row.enabled ? 'text-[#0f9d58]' : 'text-[#858b9c]')}>
+          <span className={cn('text-[12px]', row.enabled ? 'text-[#0f9d58]' : 'text-muted-foreground/80')}>
             {row.enabled ? '已启用' : '已停用'}
           </span>
         </div>
@@ -714,7 +714,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
               <StatusBadge tone="blue">工具集</StatusBadge>
             </span>
           </span>
-          <span className="truncate text-[#858b9c]" title={row.name}>
+          <span className="truncate text-muted-foreground/80" title={row.name}>
             {row.name}
           </span>
         </div>
@@ -749,14 +749,14 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
       title: '端点',
       className: 'whitespace-normal',
       render: (row) => (
-        <span className="line-clamp-1 wrap-break-word text-[#858b9c]">{serverEndpoint(row.connection)}</span>
+        <span className="line-clamp-1 wrap-break-word text-muted-foreground/80">{serverEndpoint(row.connection)}</span>
       ),
     },
     {
       key: 'tool_count',
       title: '工具数',
       width: 110,
-      render: (row) => <span className="text-[#858b9c]">{serverToolCount(row)} 个工具</span>,
+      render: (row) => <span className="text-muted-foreground/80">{serverToolCount(row)} 个工具</span>,
     },
     {
       key: 'enabled',
@@ -774,7 +774,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
               onCheckedChange={(next) => void toggleServer(row, next)}
               aria-label={`工具集 ${row.display_name || row.name} 启用开关`}
             />
-            <span className="text-[12px] text-[#858b9c]">
+            <span className="text-[12px] text-muted-foreground/80">
               已启用 {on}/{group.length}
             </span>
           </div>
@@ -828,8 +828,8 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
           <strong className="block truncate text-[14px] font-semibold text-[#18181a]">
             {row.display_name || row.name}
           </strong>
-          <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{row.name}</span>
-          <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">创建者：{resourceCreatorName(row) || '-'}</span>
+          <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{row.name}</span>
+          <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">创建者：{resourceCreatorName(row) || '-'}</span>
         </div>
         {renderActions(row)}
       </div>
@@ -842,7 +842,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
           <StatusBadge tone="orange">未绑定当前员工</StatusBadge>
         )}
       </div>
-      <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-[#858b9c]">
+      <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-muted-foreground/80">
         {row.method} · {row.url}
       </p>
     </article>
@@ -863,7 +863,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
           variant="outline"
           onClick={() => void load()}
           disabled={loading}
-          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
+          className="h-[34px] gap-[4px] rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[20px] text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]"
         >
           <IconRefresh className={cn('size-[14px]', loading && 'animate-spin')} />
           刷新
@@ -908,7 +908,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
 
         {visibleServers.length > 0 && (
           <div className="flex flex-col gap-[18px]">
-            <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+            <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
               <ApiOutlined className="size-[14px] shrink-0" />
               <span className="text-[14px] font-normal leading-none">MCP 服务器（工具集）</span>
             </div>
@@ -930,7 +930,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
                       <strong className="block truncate text-[14px] font-semibold text-[#18181a]">
                         {row.display_name || row.name}
                       </strong>
-                      <span className="mt-[2px] block truncate text-[12px] text-[#858b9c]">{row.name}</span>
+                      <span className="mt-[2px] block truncate text-[12px] text-muted-foreground/80">{row.name}</span>
                     </div>
                     <span className="shrink-0">
                       <StatusBadge tone="blue">工具集</StatusBadge>
@@ -942,7 +942,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
                     <StatusBadge tone={row.enabled ? 'green' : 'gray'}>{row.enabled ? '已启用' : '已停用'}</StatusBadge>
                     <StatusBadge tone="gray">{serverToolCount(row)} 个工具</StatusBadge>
                   </div>
-                  <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-[#858b9c]">
+                  <p className="mt-[8px] line-clamp-1 wrap-break-word text-[12px] text-muted-foreground/80">
                     {serverEndpoint(row.connection)}
                   </p>
                   <div className="mt-[10px] flex items-center gap-[8px]">
@@ -973,14 +973,14 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
         )}
 
         <div className="flex flex-col gap-[18px]">
-          <div className="flex items-center gap-[6px] px-[12px] text-[#757f9c]">
+          <div className="flex items-center gap-[6px] px-[12px] text-muted-foreground">
             <IconBriefcase className="size-[14px] shrink-0" />
             <span className="text-[14px] font-normal leading-none">{listLabel}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-[16px]">
             <label className="flex h-[34px] w-[300px] items-center gap-[8px] overflow-hidden rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] transition-colors focus-within:border-[#18181a] max-[900px]:w-full">
-              <IconSearch className="size-[14px] shrink-0 text-[#858b9c]" />
+              <IconSearch className="size-[14px] shrink-0 text-muted-foreground/80" />
               <input
                 autoComplete="off"
                 data-1p-ignore="true"
@@ -996,7 +996,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
                   type="button"
                   aria-label="清除搜索"
                   onClick={() => setSearchText('')}
-                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-[#858b9c]"
+                  className="grid size-[16px] shrink-0 place-items-center text-[#c0c6d4] hover:text-muted-foreground/80"
                 >
                   <IconClear className="size-[14px]" />
                 </button>
@@ -1020,7 +1020,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
             {filteredRows.length ? (
               pagination.pagedItems.map(renderMobileCard)
             ) : (
-              <div className="py-[40px] text-center text-[13px] text-[#858b9c]">{listEmptyText}</div>
+              <div className="py-[40px] text-center text-[13px] text-muted-foreground/80">{listEmptyText}</div>
             )}
           </div>
 
@@ -1068,7 +1068,7 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
           label: (
             <>
               {item.display_name || item.name}
-              <span className="text-[#858b9c]"> · {item.name}</span>
+              <span className="text-muted-foreground/80"> · {item.name}</span>
             </>
           ),
         }))}
@@ -1200,7 +1200,7 @@ function ToolTypeSwitcher({ active, onProtocolChange }: { active: 'http' | 'a2a'
               <span
                 className={cn(
                   'flex size-[28px] shrink-0 items-center justify-center rounded-[8px]',
-                  isActive ? 'bg-white/15 text-white' : 'bg-[#f2f3f7] text-[#757f9c]',
+                  isActive ? 'bg-white/15 text-white' : 'bg-[#f2f3f7] text-muted-foreground',
                 )}
               >
                 {option.value === 'mcp' ? <ApiOutlined className="size-[15px] shrink-0" /> : <IconTool className="size-[15px] shrink-0" />}
@@ -1209,7 +1209,7 @@ function ToolTypeSwitcher({ active, onProtocolChange }: { active: 'http' | 'a2a'
                 <span className={cn('text-[13px] font-semibold', isActive ? 'text-white' : 'text-[#18181a]')}>
                   {option.label}
                 </span>
-                <span className={cn('text-[12px] leading-[1.5]', isActive ? 'text-white/70' : 'text-[#858b9c]')}>
+                <span className={cn('text-[12px] leading-[1.5]', isActive ? 'text-white/70' : 'text-muted-foreground/80')}>
                   {option.hint}
                 </span>
               </span>
@@ -1347,10 +1347,10 @@ const CARD_CLASS =
 const CARD_TITLE_CLASS = 'text-[14px] font-medium text-[#18181a]';
 const FIELD_LABEL_CLASS = 'text-[13px] font-medium text-[#18181a]';
 const SUBSECTION_TITLE_CLASS = 'text-[13px] font-medium text-[#18181a]';
-const HINT_CLASS = 'text-[12px] leading-[1.55] text-[#858b9c]';
+const HINT_CLASS = 'text-[12px] leading-[1.55] text-muted-foreground/80';
 const MONO_INPUT_CLASS = 'font-mono text-[12px] leading-[1.65]';
 const RETURN_BUTTON_CLASS =
-  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]';
+  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6] hover:bg-white hover:text-[#18181a]';
 const PRIMARY_BUTTON_CLASS =
   'h-8 gap-1 rounded-[10px] bg-[#18181a] px-5 text-[12px] font-normal text-white hover:bg-[#303030]';
 
@@ -1379,7 +1379,7 @@ function SectionCard({
       )}
       <div className={cn('p-[20px]', bodyClassName)}>
         {loading ? (
-          <div className="py-[24px] text-center text-[13px] text-[#858b9c]">加载中…</div>
+          <div className="py-[24px] text-center text-[13px] text-muted-foreground/80">加载中…</div>
         ) : (
           children
         )}
@@ -1466,7 +1466,7 @@ export function ToolTestPage({ currentUser, onLogout }: ToolPageProps = {}) {
                   <h4 className="my-[4px] text-[18px] font-semibold wrap-break-word text-[#18181a]">
                     {tool.display_name || tool.name}
                   </h4>
-                  <p className="mb-[10px] text-[13px] leading-[1.65] wrap-break-word text-[#858b9c]">
+                  <p className="mb-[10px] text-[13px] leading-[1.65] wrap-break-word text-muted-foreground/80">
                     {tool.description || '暂无描述'}
                   </p>
                   <div className="flex flex-wrap items-center gap-[6px]">
@@ -1489,7 +1489,7 @@ export function ToolTestPage({ currentUser, onLogout }: ToolPageProps = {}) {
                     key={item.label}
                     className="flex min-h-[78px] flex-col gap-[8px] rounded-[12px] border border-[#eceef1] bg-white px-[14px] py-[13px]"
                   >
-                    <span className="text-[12px] font-semibold text-[#858b9c]">{item.label}</span>
+                    <span className="text-[12px] font-semibold text-muted-foreground/80">{item.label}</span>
                     <strong
                       className="min-w-0 truncate text-[14px] leading-[1.35] text-[#18181a]"
                       title={String(item.value)}
@@ -1501,7 +1501,7 @@ export function ToolTestPage({ currentUser, onLogout }: ToolPageProps = {}) {
               </div>
 
               <div className="flex flex-col gap-[8px] rounded-[12px] border border-[#eceef1] bg-[#fafbfc] px-[16px] py-[14px]">
-                <span className="text-[12px] font-semibold text-[#858b9c]">调用地址</span>
+                <span className="text-[12px] font-semibold text-muted-foreground/80">调用地址</span>
                 <code className="block font-mono text-[13px] leading-[1.6] wrap-break-word text-[#18181a]">
                   {tool.method} {tool.url}
                 </code>
@@ -1593,7 +1593,7 @@ function A2ARunsPanel({ tool }: { tool: ToolRead }) {
       </div>
 
       {runs.length === 0 ? (
-        <div className="rounded-[14px] border border-dashed border-[#dfe3ea] px-[20px] py-[28px] text-center text-[12px] text-[#858b9c]">尚无 A2A 调用记录。测试或正式调用后，长任务状态会保留在这里。</div>
+        <div className="rounded-[14px] border border-dashed border-[#dfe3ea] px-[20px] py-[28px] text-center text-[12px] text-muted-foreground/80">尚无 A2A 调用记录。测试或正式调用后，长任务状态会保留在这里。</div>
       ) : runs.map((run) => {
         const open = expanded === run.id;
         const terminal = A2A_TERMINAL_STATES.has(run.status);
@@ -1602,11 +1602,11 @@ function A2ARunsPanel({ tool }: { tool: ToolRead }) {
             <button type="button" className="flex w-full items-center gap-[12px] px-[16px] py-[14px] text-left hover:bg-[#fafbfc]" onClick={() => setExpanded(open ? null : run.id)}>
               <span className={cn('size-[9px] shrink-0 rounded-full', run.status === 'completed' ? 'bg-emerald-400' : run.status === 'failed' ? 'bg-red-400' : terminal ? 'bg-slate-400' : 'animate-pulse bg-sky-400')} />
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-[10px] gap-y-[4px]"><strong className="text-[13px] text-[#2f3442]">{a2aStatusLabel(run.status)}</strong><span className="font-mono text-[11px] text-[#858b9c]">{run.remote_task_id || run.id}</span></div>
-                <p className="mt-[3px] text-[11px] text-[#858b9c]">更新于 {formatDateTime(run.updated_at)} · {run.events.length} 个事件 · {run.artifacts.length} 个产物{run.recovery_attempts ? ` · 恢复 ${run.recovery_attempts} 次` : ''}</p>
+                <div className="flex flex-wrap items-center gap-x-[10px] gap-y-[4px]"><strong className="text-[13px] text-[#2f3442]">{a2aStatusLabel(run.status)}</strong><span className="font-mono text-[11px] text-muted-foreground/80">{run.remote_task_id || run.id}</span></div>
+                <p className="mt-[3px] text-[11px] text-muted-foreground/80">更新于 {formatDateTime(run.updated_at)} · {run.events.length} 个事件 · {run.artifacts.length} 个产物{run.recovery_attempts ? ` · 恢复 ${run.recovery_attempts} 次` : ''}</p>
               </div>
               {!terminal && <UIButton variant="outline" size="sm" onClick={(event) => { event.stopPropagation(); void cancel(run); }}><XCircle className="size-[13px]" />取消</UIButton>}
-              <IconChevronDown className={cn('size-[14px] text-[#858b9c] transition-transform', open && 'rotate-180')} />
+              <IconChevronDown className={cn('size-[14px] text-muted-foreground/80 transition-transform', open && 'rotate-180')} />
             </button>
             {open && <div className="grid gap-[14px] border-t border-[#eceef1] bg-[#fafbfc] p-[16px] lg:grid-cols-2">
               <div><span className={SUBSECTION_TITLE_CLASS}>事件时间线</span><div className="mt-[10px] flex max-h-[280px] flex-col gap-[8px] overflow-auto pr-[4px]">{run.events.map((event) => <div key={`${run.id}-${event.sequence}`} className="grid grid-cols-[34px_minmax(0,1fr)] gap-[8px] text-[11px]"><span className="font-mono text-[#9aa0af]">#{event.sequence}</span><div><strong className="text-[#464c5e]">{event.event_type}</strong><span className="ml-[8px] text-[#9aa0af]">{formatDateTime(event.created_at)}</span></div></div>)}</div></div>
@@ -1886,7 +1886,7 @@ function McpServerEditorPage({ mode, currentUser, onLogout }: { mode: 'new' | 'e
       title: '描述',
       className: 'whitespace-normal',
       render: (row) => (
-        <span className="block wrap-break-word text-[#858b9c]">{row.description || '暂无描述'}</span>
+        <span className="block wrap-break-word text-muted-foreground/80">{row.description || '暂无描述'}</span>
       ),
     },
     {
@@ -2137,7 +2137,7 @@ function McpServerEditorPage({ mode, currentUser, onLogout }: { mode: 'new' | 'e
               emptyText="未发现工具"
             />
           ) : (
-            <div className="grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[#eceef1] p-[20px] text-center text-[13px] text-[#858b9c]">
+            <div className="grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[#eceef1] p-[20px] text-center text-[13px] text-muted-foreground/80">
               点击「发现工具」后，这里会列出该 MCP Server 提供的工具。
             </div>
           )}
@@ -2163,7 +2163,7 @@ function ToolFormFields({
       <div className="grid grid-cols-1 gap-[16px] sm:grid-cols-2">
         <Field label="工具名称" htmlFor="tool-name">
           <div className="relative">
-            <ToolOutlined className="pointer-events-none absolute left-[10px] top-1/2 -translate-y-1/2 text-[#858b9c]" />
+            <ToolOutlined className="pointer-events-none absolute left-[10px] top-1/2 -translate-y-1/2 text-muted-foreground/80" />
             <Input
               id="tool-name"
               className="pl-[30px]"
@@ -2503,7 +2503,7 @@ function A2AConnectionFields({
 }
 
 function SwitchRowCompact({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (checked: boolean) => void }) {
-  return <label className="flex min-h-[58px] items-center justify-between gap-[12px] rounded-[12px] border border-white bg-white/80 px-[13px] py-[10px]"><span><span className="block text-[12px] font-medium text-[#464c5e]">{label}</span><span className="mt-[2px] block text-[10px] leading-[15px] text-[#858b9c]">{hint}</span></span><Switch checked={checked} onCheckedChange={onChange} /></label>;
+  return <label className="flex min-h-[58px] items-center justify-between gap-[12px] rounded-[12px] border border-white bg-white/80 px-[13px] py-[10px]"><span><span className="block text-[12px] font-medium text-[#464c5e]">{label}</span><span className="mt-[2px] block text-[10px] leading-[15px] text-muted-foreground/80">{hint}</span></span><Switch checked={checked} onCheckedChange={onChange} /></label>;
 }
 
 function ToolProbeCard({ values }: { values: ToolFormValues }) {
@@ -2646,7 +2646,7 @@ function SavedToolTestCard({ tool, standalone = false }: { tool: ToolRead; stand
       )}
     >
       <div className="flex items-start justify-between gap-[12px] rounded-[12px] border border-[#eceef1] bg-[#fafbfc] px-[14px] py-[12px]">
-        <span className="min-w-0 flex-1 wrap-break-word text-[13px] leading-[1.65] text-[#858b9c]">
+        <span className="min-w-0 flex-1 wrap-break-word text-[13px] leading-[1.65] text-muted-foreground/80">
           调用已保存的「{tool.display_name || tool.name}」，用于验证员工实际可用的工具返回。
         </span>
         <span className="shrink-0">
@@ -2673,7 +2673,7 @@ function SavedToolTestCard({ tool, standalone = false }: { tool: ToolRead; stand
         {testResult ? (
           <CodeBlock className="max-h-[340px] whitespace-pre-wrap wrap-break-word" code={testResult} language="json" />
         ) : (
-          <div className="grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[#eceef1] p-[20px] text-center text-[13px] text-[#858b9c]">
+          <div className="grid min-h-[180px] place-items-center rounded-[12px] border border-dashed border-[#eceef1] p-[20px] text-center text-[13px] text-muted-foreground/80">
             点击调用后，这里会显示工具返回、错误信息和原始 data。
           </div>
         )}

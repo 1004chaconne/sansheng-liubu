@@ -5,7 +5,7 @@ export const SECTION_CARD_CLASS =
   'flex flex-col gap-[24px] rounded-[20px_20px_0_0] bg-[#FFF] p-[18px] shadow-[0_-4px_16px_0_rgba(0,0,0,0.05)]';
 export const SECTION_CARD_TITLE_CLASS = 'text-[14px] font-medium text-[#18181a]';
 export const RETURN_BUTTON_CLASS =
-  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-[#757f9c] hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]! data-[state=open]:border-[#cbd3e6]! data-[state=open]:bg-white! data-[state=open]:text-[#18181a]!';
+  'h-8 gap-1 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-5 text-[12px] font-normal text-muted-foreground hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]! data-[state=open]:border-[#cbd3e6]! data-[state=open]:bg-white! data-[state=open]:text-[#18181a]!';
 export const PRIMARY_BUTTON_CLASS =
   'h-8 gap-1 rounded-[10px] bg-[#18181a] px-5 text-[12px] font-normal text-white hover:bg-[#303030]';
 
@@ -68,7 +68,7 @@ export const CHAT_THINKING_BLOCK_CLASS = 'mb-[10px] min-w-0 max-w-full';
 export const CHAT_THINKING_BUTTON_CLASS =
   'inline-flex cursor-pointer items-center gap-[7px] border-0 bg-transparent p-0 text-[13px] font-semibold leading-[1.5] text-[#62625e] hover:text-[#18181a]';
 export const CHAT_THINKING_DETAILS_CLASS =
-  'mb-[4px] mt-[10px] box-border grid max-w-full min-w-0 gap-[6px] rounded-[10px] border border-[#eceef1] bg-[#fafafa] p-[10px_12px] text-[12px] leading-[1.55] text-[#858b9c]';
+  'mb-[4px] mt-[10px] box-border grid max-w-full min-w-0 gap-[6px] rounded-[10px] border border-[#eceef1] bg-[#fafafa] p-[10px_12px] text-[12px] leading-[1.55] text-muted-foreground/80';
 export const CHAT_THINKING_DETAIL_CLASS =
   'relative min-w-0 pl-[14px] wrap-anywhere before:absolute before:left-0 before:top-[0.72em] before:size-[5px] before:rounded-full before:bg-[#d1d5db] before:content-[""]';
 
@@ -103,7 +103,7 @@ export const CHAT_ATTACHMENT_ICON_CLASS =
 export const CHAT_ATTACHMENT_MAIN_CLASS = 'grid min-w-0 gap-px';
 export const CHAT_ATTACHMENT_NAME_CLASS =
   'min-w-0 truncate text-[12px] font-semibold leading-[1.35]';
-export const CHAT_ATTACHMENT_TYPE_CLASS = 'text-[11px] leading-[1.2] text-[#858b9c]';
+export const CHAT_ATTACHMENT_TYPE_CLASS = 'text-[11px] leading-[1.2] text-muted-foreground/80';
 
 export const CHAT_EDIT_PANEL_CLASS = 'grid gap-[10px]';
 export const CHAT_EDIT_PANEL_USER_ATTACHMENTS_CLASS =
@@ -113,10 +113,10 @@ export const CHAT_EDIT_TEXTAREA_CLASS =
 export const CHAT_EDIT_ACTIONS_CLASS = 'flex justify-end gap-[7px]';
 
 export const CHAT_HOVER_ACTIONS_CLASS =
-  'absolute right-[10px] bottom-[-26px] inline-flex items-center gap-[9px] text-[#858b9c] opacity-0 transition-opacity duration-150 group-hover/bubble:opacity-100 group-focus-within/bubble:opacity-100';
-export const CHAT_TIME_CLASS = 'text-[12px] leading-none text-[#858b9c]';
+  'absolute right-[10px] bottom-[-26px] inline-flex items-center gap-[9px] text-muted-foreground/80 opacity-0 transition-opacity duration-150 group-hover/bubble:opacity-100 group-focus-within/bubble:opacity-100';
+export const CHAT_TIME_CLASS = 'text-[12px] leading-none text-muted-foreground/80';
 export const CHAT_HOVER_BUTTON_CLASS =
-  'inline-flex size-[17px] items-center justify-center border-0 bg-transparent p-0 text-[#858b9c] hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-45';
+  'inline-flex size-[17px] items-center justify-center border-0 bg-transparent p-0 text-muted-foreground/80 hover:text-[#18181a] disabled:cursor-not-allowed disabled:opacity-45';
 
 export const CHAT_WARNING_CLASS =
   'mt-[12px] grid gap-[6px] rounded-[8px] border border-[#fed7aa] bg-[#fff7ed] p-[10px_12px] text-[12px] leading-[1.55] text-[#7c2d12]';
@@ -126,7 +126,7 @@ export const CHAT_WARNING_ITEM_CLASS =
   'relative whitespace-normal wrap-anywhere pl-[18px] before:absolute before:left-[6px] before:top-[0.72em] before:size-[4px] before:rounded-full before:bg-[#fb923c] before:content-[""]';
 
 export const CHAT_CONFIRM_CLASS = 'mt-[12px] flex gap-[8px]';
-export const CHAT_DECISION_CLASS = 'mt-[10px] text-[12px] text-[#858b9c]';
+export const CHAT_DECISION_CLASS = 'mt-[10px] text-[12px] text-muted-foreground/80';
 
 // Upload list
 export const UPLOAD_LIST_CLASS =
@@ -135,7 +135,7 @@ export const UPLOAD_ITEM_BASE_CLASS =
   'grid min-h-[34px] min-w-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-[8px] rounded-[10px] border border-[#eceef1] bg-[#fafafa] p-[6px_8px] text-[12px] text-[#18181a]';
 export const UPLOAD_ITEM_ERROR_CLASS = 'border-[#fecaca] bg-[#fef2f2] text-[#d20b0b]';
 export const UPLOAD_NAME_CLASS = 'min-w-0 truncate';
-export const UPLOAD_STATUS_CLASS = 'max-w-[160px] truncate whitespace-nowrap text-[#858b9c]';
+export const UPLOAD_STATUS_CLASS = 'max-w-[160px] truncate whitespace-nowrap text-muted-foreground/80';
 
 // Tool suggestions
 export const TOOL_SUGGESTIONS_CLASS = 'mt-[12px] grid w-full min-w-0 max-w-full gap-[8px]';
@@ -146,9 +146,9 @@ export const TOOL_SUGGESTION_HEAD_CLASS = 'mb-[4px] flex min-w-0 items-center ga
 export const TOOL_SUGGESTION_TITLE_CLASS =
   'min-w-0 truncate text-[13px] font-semibold text-[#18181a]';
 export const TOOL_SUGGESTION_DESC_CLASS =
-  'min-w-0 text-[12px] leading-[1.55] wrap-anywhere text-[#858b9c]';
+  'min-w-0 text-[12px] leading-[1.55] wrap-anywhere text-muted-foreground/80';
 export const TOOL_SUGGESTION_META_CLASS =
-  'mt-[7px] flex min-w-0 max-w-full items-center gap-[6px] text-[11px] text-[#858b9c]';
+  'mt-[7px] flex min-w-0 max-w-full items-center gap-[6px] text-[11px] text-muted-foreground/80';
 export const TOOL_METHOD_CLASS =
   'min-w-[44px] shrink-0 rounded-full border border-[#eceef1] bg-white px-[7px] py-px text-center text-[11px] font-semibold text-[#18181a]';
 export const TOOL_SUGGESTION_ACTIONS_CLASS = 'absolute right-[12px] top-[10px] inline-flex items-center justify-end gap-[8px]';
@@ -156,7 +156,7 @@ export const TOOL_ACTION_GROUP_CLASS =
   'inline-flex items-center justify-center gap-[4px] rounded-full border border-[#e2dacd]/90 bg-white/78 p-[2px] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]';
 export const TOOL_ACTION_GROUP_DETAIL_CLASS = 'size-[32px]';
 export const TOOL_ACTION_BUTTON_CLASS =
-  'size-[26px] min-w-[26px] rounded-full p-0 text-[#858b9c] hover:bg-[#f3f1eb] hover:text-[#18181a]';
+  'size-[26px] min-w-[26px] rounded-full p-0 text-muted-foreground/80 hover:bg-[#f3f1eb] hover:text-[#18181a]';
 export const TOOL_ACTION_CONFIRM_CLASS = 'text-[#166534] hover:bg-[#dcfce7] hover:text-[#14532d] disabled:text-[#166534]/32';
 export const TOOL_ACTION_REJECT_CLASS = 'text-[#991b1b] hover:bg-[#fee2e2] hover:text-[#7f1d1d]';
 
@@ -167,7 +167,7 @@ const TOOL_STATUS_BADGE_VARIANTS: Record<ToolStatusBadgeVariant, string> = {
   error: 'text-[#991b1b] bg-[#fef2f2] border-[#fecaca]',
   running: 'text-[#854d0e] bg-[#fefce8] border-[#fde68a]',
   pending: 'text-[#92400e] bg-[#fffbeb] border-[#fed7aa]',
-  muted: 'text-[#858b9c] bg-[#f7f5ef] border-[#eceef1]',
+  muted: 'text-muted-foreground/80 bg-[#f7f5ef] border-[#eceef1]',
 };
 
 export const TOOL_STATUS_BADGE_BASE_CLASS =
@@ -179,14 +179,14 @@ export function toolStatusBadgeClass(status: ToolStatusBadgeVariant): string {
 
 // Rewrite model button (DropdownMenuTrigger — override outline variant ring/expanded state)
 export const REWRITE_MODEL_BUTTON_CLASS =
-  'inline-flex h-8 max-w-[220px] min-w-0 items-center gap-2 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] text-[12px] font-normal text-[#757f9c] shadow-none hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]! data-[state=open]:border-[#cbd3e6]! data-[state=open]:bg-white! data-[state=open]:text-[#18181a]! [&>span:first-child]:min-w-0 [&>span:first-child]:truncate';
+  'inline-flex h-8 max-w-[220px] min-w-0 items-center gap-2 rounded-[10px] border-[0.5px] border-[#e3e7f1] bg-white px-[12px] text-[12px] font-normal text-muted-foreground shadow-none hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 aria-expanded:border-[#cbd3e6]! aria-expanded:bg-white! aria-expanded:text-[#18181a]! data-[state=open]:border-[#cbd3e6]! data-[state=open]:bg-white! data-[state=open]:text-[#18181a]! [&>span:first-child]:min-w-0 [&>span:first-child]:truncate';
 
 // Source toolbar + editor
 export const SOURCE_TOOLBAR_CLASS =
   'mb-[12px] flex shrink-0 flex-wrap items-center gap-[8px] rounded-[10px] bg-[#fafafa] p-[8px]';
 export const SOURCE_EMPTY_STATE_CLASS =
   'flex min-h-[240px] flex-1 flex-col items-center justify-center gap-[10px] rounded-[12px] border border-dashed border-[#e3e7f1] bg-[#fbfcfd] px-[24px] py-[32px] text-center';
-export const SOURCE_EMPTY_TEXT_CLASS = 'text-[13px] leading-[20px] text-[#858b9c]';
+export const SOURCE_EMPTY_TEXT_CLASS = 'text-[13px] leading-[20px] text-muted-foreground/80';
 export const SOURCE_MD_CLASS =
   'box-border grid min-h-0 min-w-0 w-full max-w-full flex-1 content-start gap-[14px] self-stretch overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-gutter:stable] pr-[clamp(6px,1vw,14px)]';
 export const SOURCE_GROUP_TITLE_CLASS =
@@ -210,7 +210,7 @@ export const SOURCE_LINE_CLASS =
   'grid min-h-[1.7em] min-w-0 max-w-full grid-cols-[132px_minmax(0,1fr)] items-start gap-[10px] max-[760px]:grid-cols-1';
 export const SOURCE_LINE_COLLAPSIBLE_CLASS = '[&_.source-edit-field]:w-full';
 export const SOURCE_LINE_READONLY_CLASS = '';
-export const SOURCE_KEY_CLASS = 'text-[12px] font-semibold text-[#858b9c]';
+export const SOURCE_KEY_CLASS = 'text-[12px] font-semibold text-muted-foreground/80';
 export const SOURCE_VALUE_CLASS = 'min-w-0 w-full max-w-full whitespace-pre-wrap text-[#18181a]';
 export const SOURCE_READONLY_VALUE_CLASS = 'block';
 export const SOURCE_JSON_INLINE_CLASS =
@@ -218,7 +218,7 @@ export const SOURCE_JSON_INLINE_CLASS =
 export const SOURCE_EDIT_FIELD_CLASS = 'flex min-w-0 w-full max-w-full items-start';
 
 const PILL_OUTLINE_BUTTON_BASE =
-  'inline-flex cursor-pointer items-center justify-center gap-1 rounded-full border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal leading-none text-[#858b9c] shadow-none transition-colors hover:border-[#04756f]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#04756f]! focus-visible:ring-0 focus-visible:outline-none focus-visible:text-[#18181a]! [&_.anticon]:inline-flex [&_.anticon]:shrink-0 [&_.anticon]:items-center [&_.anticon]:justify-center [&_.anticon_svg]:block';
+  'inline-flex cursor-pointer items-center justify-center gap-1 rounded-full border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal leading-none text-muted-foreground/80 shadow-none transition-colors hover:border-[#04756f]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#04756f]! focus-visible:ring-0 focus-visible:outline-none focus-visible:text-[#18181a]! [&_.anticon]:inline-flex [&_.anticon]:shrink-0 [&_.anticon]:items-center [&_.anticon]:justify-center [&_.anticon_svg]:block';
 
 export const NODE_INSERT_ROW_CLASS = 'flex justify-center';
 export const NODE_INSERT_ROW_EDGE_CLASS = 'my-[2px]';
@@ -235,11 +235,11 @@ export const SOURCE_EDIT_INPUT_CLASS =
 
 export const SOURCE_COLLAPSIBLE_EDITOR_CLASS = 'grid min-w-0 w-full max-w-full gap-[8px]';
 export const SOURCE_COLLAPSIBLE_HEAD_CLASS =
-  'grid min-h-[38px] w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-[10px] rounded-[10px] border border-[#eceef1] bg-linear-to-b from-[#f8f7f4]/96 to-[#f4f2ed]/78 px-[12px] py-[6px] text-left text-[#858b9c] shadow-[inset_0_1px_0_rgba(255,255,255,0.74)] hover:border-[#d1d5db] hover:bg-white hover:text-[#18181a] focus-visible:outline-none';
+  'grid min-h-[38px] w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-[10px] rounded-[10px] border border-[#eceef1] bg-linear-to-b from-[#f8f7f4]/96 to-[#f4f2ed]/78 px-[12px] py-[6px] text-left text-muted-foreground/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.74)] hover:border-[#d1d5db] hover:bg-white hover:text-[#18181a] focus-visible:outline-none';
 export const SOURCE_COLLAPSIBLE_PREVIEW_CLASS = 'min-w-0 truncate text-[12px] leading-[1.5]';
-export const SOURCE_COLLAPSIBLE_PREVIEW_MUTED_CLASS = 'text-[#858b9c]';
+export const SOURCE_COLLAPSIBLE_PREVIEW_MUTED_CLASS = 'text-muted-foreground/80';
 export const SOURCE_COLLAPSIBLE_TOGGLE_CLASS =
-  'inline-flex h-[26px] shrink-0 items-center gap-[5px] rounded-full border border-[#eceef1] bg-white px-[9px] text-[12px] font-semibold leading-none text-[#858b9c]';
+  'inline-flex h-[26px] shrink-0 items-center gap-[5px] rounded-full border border-[#eceef1] bg-white px-[9px] text-[12px] font-semibold leading-none text-muted-foreground/80';
 
 export const SOURCE_ACTION_EDITOR_CLASS = 'grid w-[min(820px,100%)] gap-[6px]';
 export const SOURCE_ACTION_LIST_CLASS = 'flex max-h-[84px] flex-wrap gap-[6px] overflow-auto';
@@ -250,36 +250,36 @@ export const SOURCE_ACTION_EDIT_BUTTON_CLASS =
 export const SOURCE_ACTION_REMOVE_CLASS =
   'absolute top-1/2 right-[5px] grid size-[14px] -translate-y-1/2 place-items-center rounded-full border-0 bg-transparent p-0 leading-none text-[#9399a8] opacity-0 transition-[color,background,opacity] duration-140 group-hover/token:opacity-100 group-focus-within/token:opacity-100 hover:bg-black/[0.055] hover:text-[#d20b0b] focus-visible:opacity-100 focus-visible:text-[#d20b0b] focus-visible:outline-none [&_svg]:block [&_svg]:size-[9px]';
 export const SOURCE_ACTION_EMPTY_CLASS =
-  'flex min-h-[42px] w-full min-w-0 items-center justify-between gap-[10px] rounded-[10px] border border-dashed border-[#dfe4eb] bg-[#fafbfc] px-[11px] py-[7px] text-[11px] leading-[1.45] text-[#858b9c]';
+  'flex min-h-[42px] w-full min-w-0 items-center justify-between gap-[10px] rounded-[10px] border border-dashed border-[#dfe4eb] bg-[#fafbfc] px-[11px] py-[7px] text-[11px] leading-[1.45] text-muted-foreground/80';
 export const SOURCE_ACTION_ADD_CLASS = PILL_OUTLINE_BUTTON_SM_CLASS;
 export const SOURCE_ACTION_PICKER_CLASS = 'inline-flex min-w-[min(280px,100%)] max-w-full';
 export const SOURCE_ACTION_SELECT_CLASS =
   'h-[26px] min-w-0 w-full max-w-full rounded-full border border-[#eceef1] bg-white px-2 text-[12px] leading-[1.4] shadow-none';
 export const SOURCE_EDIT_HINT_CLASS =
-  'shrink-0 text-[11px] text-[#858b9c] opacity-0 group/action-editor:opacity-100';
+  'shrink-0 text-[11px] text-muted-foreground/80 opacity-0 group/action-editor:opacity-100';
 
 export const SOURCE_SELECT_CLASS = 'min-w-[168px]';
 export const CONDITION_EDITOR_CLASS =
   'grid min-w-0 w-full max-w-full grid-cols-1 items-start gap-x-[10px] gap-y-[8px]';
 export const CONDITION_READABLE_CLASS =
-  'col-span-full text-[12px] leading-[1.55] text-[#858b9c]';
+  'col-span-full text-[12px] leading-[1.55] text-muted-foreground/80';
 export const CONDITION_PRESET_CLASS = 'min-w-[168px]';
 export const CONDITION_INPUT_CLASS = 'w-full! min-w-0';
 
 export const RETRY_POLICY_EDITOR_CLASS =
   'grid min-w-0 w-full max-w-full grid-cols-1 items-start gap-x-[10px] gap-y-[8px]';
-export const RETRY_POLICY_FIELD_CLASS = 'grid min-w-0 gap-[4px] [&>span]:text-[11px] [&>span]:font-semibold [&>span]:leading-[1.3] [&>span]:text-[#858b9c]';
+export const RETRY_POLICY_FIELD_CLASS = 'grid min-w-0 gap-[4px] [&>span]:text-[11px] [&>span]:font-semibold [&>span]:leading-[1.3] [&>span]:text-muted-foreground/80';
 
 export const FLOW_RULE_EDITOR_CLASS = 'grid w-[min(1120px,100%)] gap-[10px]';
 export const FLOW_RULE_HEAD_CLASS =
-  'flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold text-[#858b9c]';
+  'flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold text-muted-foreground/80';
 export const FLOW_RULE_LIST_CLASS = 'grid gap-[10px]';
 export const FLOW_RULE_ITEM_CLASS =
   'grid min-w-0 max-w-full gap-x-[10px] gap-y-[10px] rounded-[14px] border border-[#e5e8ee] bg-[#fbfcfd] p-[12px] shadow-[0_4px_14px_rgba(24,31,45,0.035)] [grid-template-areas:"target_delete"_"label_label"_"priority_priority"_"condition_condition"] [grid-template-columns:minmax(0,1fr)_32px]';
-export const FLOW_RULE_FIELD_CLASS = 'grid min-w-0 gap-[4px] [&>span]:text-[11px] [&>span]:font-semibold [&>span]:leading-[1.3] [&>span]:text-[#858b9c]';
+export const FLOW_RULE_FIELD_CLASS = 'grid min-w-0 gap-[4px] [&>span]:text-[11px] [&>span]:font-semibold [&>span]:leading-[1.3] [&>span]:text-muted-foreground/80';
 export const FLOW_RULE_FIELD_TARGET_CLASS = '[grid-area:target]';
 export const FLOW_RULE_FIELD_LABEL_CLASS = '[grid-area:label]';
-export const FLOW_RULE_FIELD_CONDITION_CLASS = '[grid-area:condition] [&_em]:text-[11px] [&_em]:not-italic [&_em]:leading-[1.45] [&_em]:text-[#858b9c]';
+export const FLOW_RULE_FIELD_CONDITION_CLASS = '[grid-area:condition] [&_em]:text-[11px] [&_em]:not-italic [&_em]:leading-[1.45] [&_em]:text-muted-foreground/80';
 export const FLOW_RULE_FIELD_PRIORITY_CLASS = '[grid-area:priority]';
 export const FLOW_RULE_CONDITION_CONTROLS_CLASS =
   'grid min-w-0 max-w-full grid-cols-1 items-start gap-[8px]';
@@ -289,7 +289,7 @@ export const FLOW_RULE_CONDITION_INPUT_CLASS = 'w-full min-w-0 resize-none';
 export const FLOW_RULE_PRIORITY_CLASS = 'w-full min-w-0';
 export const FLOW_RULE_DELETE_CLASS = '[grid-area:delete] mt-[19px] self-start';
 export const FLOW_RULE_EMPTY_CLASS =
-  'rounded-[12px] border border-dashed border-[#eceef1] bg-[#fafafa] p-[10px_12px] text-[12px] text-[#858b9c]';
+  'rounded-[12px] border border-dashed border-[#eceef1] bg-[#fafafa] p-[10px_12px] text-[12px] text-muted-foreground/80';
 
 export const NODE_DELETE_CONFIRM_CLASS = 'grid gap-[8px] [&_p]:m-0 [&_ul]:m-0 [&_ul]:pl-[18px]';
 
@@ -304,15 +304,15 @@ export const FLOW_VIEWER_TITLE_CLASS = 'flex min-w-0 items-center gap-[10px]';
 export const FLOW_VIEWER_TITLE_MARK_CLASS =
   'grid size-[30px] shrink-0 place-items-center rounded-[9px] bg-[#edf8f5] text-[#04756f]';
 export const FLOW_VIEWER_TITLE_META_CLASS =
-  'min-w-0 truncate text-[11px] font-normal text-[#858b9c]';
+  'min-w-0 truncate text-[11px] font-normal text-muted-foreground/80';
 export const FLOW_ZOOM_TOOLBAR_CLASS =
-  '-mt-[2px] mb-[12px] flex min-h-[40px] shrink-0 flex-wrap items-center gap-[8px] text-[12px] text-[#858b9c]';
+  '-mt-[2px] mb-[12px] flex min-h-[40px] shrink-0 flex-wrap items-center gap-[8px] text-[12px] text-muted-foreground/80';
 export const FLOW_ZOOM_TOOLBAR_FULLSCREEN_CLASS =
   'm-0 min-h-[58px] justify-between border-b border-[#eceef1] px-[18px] py-[10px]';
 export const FLOW_ZOOM_CONTROLS_CLASS = 'flex flex-wrap items-center gap-[8px]';
 
 const FLOW_ZOOM_BUTTON_BASE =
-  'inline-flex shrink-0 items-center justify-center rounded-[9px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal leading-none text-[#757f9c] shadow-none transition-colors hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 focus-visible:outline-none aria-pressed:border-[#04756f]! aria-pressed:bg-[#f3fbf8]! aria-pressed:font-medium aria-pressed:text-[#18181a]!';
+  'inline-flex shrink-0 items-center justify-center rounded-[9px] border-[0.5px] border-[#e3e7f1] bg-white text-[12px] font-normal leading-none text-muted-foreground shadow-none transition-colors hover:border-[#cbd3e6]! hover:bg-white! hover:text-[#18181a]! focus-visible:border-[#cbd3e6]! focus-visible:ring-0 focus-visible:outline-none aria-pressed:border-[#04756f]! aria-pressed:bg-[#f3fbf8]! aria-pressed:font-medium aria-pressed:text-[#18181a]!';
 
 export const FLOW_ZOOM_STEP_BUTTON_CLASS = cn(FLOW_ZOOM_BUTTON_BASE, 'size-7 min-w-[34px] px-0');
 export const FLOW_ZOOM_PRESET_BUTTON_CLASS = cn(FLOW_ZOOM_BUTTON_BASE, 'h-7 min-w-[34px] px-2.5');
@@ -339,7 +339,7 @@ export const FLOW_INSPECTOR_HEADER_CLASS =
   'flex shrink-0 items-start justify-between gap-[12px] border-b border-[#eceef1] px-[18px] py-[14px]';
 export const FLOW_INSPECTOR_BODY_CLASS = 'min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-[16px] py-[16px]';
 export const FLOW_INSPECTOR_EMPTY_CLASS =
-  'grid min-h-0 flex-1 place-items-center px-[28px] text-center text-[13px] leading-[1.7] text-[#858b9c]';
+  'grid min-h-0 flex-1 place-items-center px-[28px] text-center text-[13px] leading-[1.7] text-muted-foreground/80';
 export const FLOW_NODE_CONNECT_HANDLE_CLASS =
   'absolute bottom-[-9px] left-1/2 z-[12] grid size-[18px] cursor-crosshair place-items-center rounded-full border-2 border-white bg-[#04756f] text-[10px] text-white shadow-[0_3px_10px_rgba(4,117,111,0.26)] transition-[background,box-shadow,transform] hover:bg-[#035f5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#04756f]';
 export const FLOW_NODE_CONNECT_HANDLE_ACTIVE_CLASS = 'bg-[#18181a] shadow-[0_0_0_4px_rgba(4,117,111,0.18)]';
@@ -373,28 +373,28 @@ export const FLOW_NODE_SUMMARY_CLASS =
   'm-[2px_0_0] whitespace-pre-wrap text-[13px] leading-[1.55] wrap-anywhere text-[#687184]!';
 export const FLOW_COMPACT_META_CLASS = 'grid min-h-0 content-start gap-[7px]';
 export const FLOW_COMPACT_ROW_CLASS =
-  'grid min-w-0 grid-cols-[34px_minmax(0,1fr)] items-start gap-[8px] [&>span:first-child]:text-[12px] [&>span:first-child]:font-semibold [&>span:first-child]:leading-[24px] [&>span:first-child]:text-[#858b9c]';
+  'grid min-w-0 grid-cols-[34px_minmax(0,1fr)] items-start gap-[8px] [&>span:first-child]:text-[12px] [&>span:first-child]:font-semibold [&>span:first-child]:leading-[24px] [&>span:first-child]:text-muted-foreground/80';
 export const FLOW_ROUTE_COUNT_CLASS =
-  'w-fit rounded-full border border-dashed border-[#eceef1] bg-[#fafafa] px-2 py-[3px] text-[11px] leading-[1.3] text-[#858b9c]';
+  'w-fit rounded-full border border-dashed border-[#eceef1] bg-[#fafafa] px-2 py-[3px] text-[11px] leading-[1.3] text-muted-foreground/80';
 export const FLOW_META_CLASS = 'mt-[6px] grid gap-[8px]';
 export const FLOW_META_ROW_CLASS = 'grid gap-[5px]';
-export const FLOW_META_LABEL_CLASS = 'text-[11px] font-semibold text-[#858b9c]';
+export const FLOW_META_LABEL_CLASS = 'text-[11px] font-semibold text-muted-foreground/80';
 export const FLOW_CHIP_LIST_CLASS = 'flex flex-wrap gap-[6px]';
 export const FLOW_CHIP_CLASS =
-  'max-w-full overflow-hidden rounded-full border border-[#eceef1] bg-[#fafafa] px-2 py-[4px] text-[11px] leading-[1.4] wrap-anywhere text-[#858b9c]';
-export const FLOW_CHIP_MUTED_CLASS = 'text-[#858b9c]';
+  'max-w-full overflow-hidden rounded-full border border-[#eceef1] bg-[#fafafa] px-2 py-[4px] text-[11px] leading-[1.4] wrap-anywhere text-muted-foreground/80';
+export const FLOW_CHIP_MUTED_CLASS = 'text-muted-foreground/80';
 export const FLOW_CHIP_TERMINAL_CLASS = '';
 
 // Action chips
 export const ACTION_LIST_CLASS = 'flex max-h-[84px] flex-wrap gap-[6px] overflow-auto';
-export const ACTION_EMPTY_CLASS = 'text-[#858b9c]';
+export const ACTION_EMPTY_CLASS = 'text-muted-foreground/80';
 export const ACTION_CHIP_BASE_CLASS =
-  'max-w-full overflow-hidden rounded-full border border-[#eceef1] bg-[#fafafa] px-2 py-[4px] text-[11px] leading-[1.4] wrap-anywhere text-[#858b9c]';
+  'max-w-full overflow-hidden rounded-full border border-[#eceef1] bg-[#fafafa] px-2 py-[4px] text-[11px] leading-[1.4] wrap-anywhere text-muted-foreground/80';
 export const ACTION_CHIP_TOOL_CLASS = 'cursor-help border-[#b9ded5] bg-[#e9f6f2] text-[#075f59]';
 export const ACTION_CHIP_TOOL_EXISTING_CLASS = 'border-[#bbf7d0] bg-[#f0fdf4] text-[#166534]';
 export const ACTION_CHIP_TOOL_PENDING_CLASS = 'border-[#fed7aa] bg-[#fffbeb] text-[#92400e]';
 export const ACTION_CHIP_TOOL_REJECTED_CLASS = 'border-[#fecaca] bg-[#fef2f2] text-[#991b1b]';
-export const ACTION_CHIP_TOOL_INCOMPLETE_CLASS = 'border-[#eceef1] bg-[#f7f5ef] text-[#858b9c]';
+export const ACTION_CHIP_TOOL_INCOMPLETE_CLASS = 'border-[#eceef1] bg-[#f7f5ef] text-muted-foreground/80';
 export const ACTION_CHIP_ADDED_CLASS = 'border-[#9bd3b0] bg-[#e8f6ee] text-[#135f36]';
 export const ACTION_CHIP_ADDED_TYPING_CLASS = 'shadow-[inset_0_-2px_0_rgba(19,95,54,0.22)]';
 export const ACTION_CHIP_ADDED_SETTLED_CLASS = 'bg-[#eef9f2]';
@@ -412,12 +412,12 @@ export const SELECTION_MARK_CLASS =
 export const SAVE_REVIEW_FORM_CLASS =
   'mb-[16px] grid grid-cols-3 gap-[12px] min-[0px]:max-[640px]:grid-cols-1';
 export const SAVE_REVIEW_FORM_LABEL_CLASS =
-  'grid gap-[6px] text-[12px] text-[#858b9c]';
+  'grid gap-[6px] text-[12px] text-muted-foreground/80';
 export const SAVE_REVIEW_DIFF_CLASS = 'grid max-h-[420px] gap-[10px] overflow-auto';
 export const SAVE_REVIEW_DIFF_ROW_CLASS =
   'rounded-[10px] border border-[#eceef1] bg-[#fafafa] p-[10px_12px]';
 export const SAVE_REVIEW_DIFF_PATH_CLASS =
-  'mb-[6px] text-[12px] font-semibold text-[#858b9c]';
+  'mb-[6px] text-[12px] font-semibold text-muted-foreground/80';
 export const SAVE_REVIEW_ACTION_DIFF_CLASS = 'mt-[4px] flex items-start gap-[8px]';
 export const SAVE_REVIEW_ACTION_DIFF_OLD_CLASS = '';
 export const SAVE_REVIEW_ACTION_DIFF_NEW_CLASS = '';

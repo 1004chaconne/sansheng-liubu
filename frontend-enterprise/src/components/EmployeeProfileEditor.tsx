@@ -151,7 +151,7 @@ export default function EmployeeProfileEditor({
         aria-describedby={undefined}
         className="employee-profile-modal flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] flex-col gap-[16px] overflow-hidden rounded-[14px] px-[20px] py-[16px] sm:max-w-[860px]"
       >
-        <DialogTitle className="px-[12px] text-[14px] font-normal leading-none text-[#757f9c]">
+        <DialogTitle className="px-[12px] text-[14px] font-normal leading-none text-muted-foreground">
           {agent ? `编辑数字员工档案：${employeeDisplayName(agent)}` : '编辑数字员工档案'}
         </DialogTitle>
 
@@ -315,7 +315,7 @@ function TagsField({
               type="button"
               aria-label={`移除 ${tag}`}
               onClick={() => removeTag(tag)}
-              className="grid place-items-center text-[#858b9c] hover:text-[#18181a]"
+              className="grid place-items-center text-muted-foreground/80 hover:text-[#18181a]"
             >
               <XIcon className="size-[12px]" />
             </button>
@@ -348,7 +348,7 @@ function TagsField({
               key={item}
               type="button"
               onClick={() => addTags(item)}
-              className="rounded-[6px] border-[0.5px] border-[#e3e7f1] px-[8px] py-[2px] text-[12px] text-[#858b9c] hover:border-[#18181a] hover:text-[#18181a]"
+              className="rounded-[6px] border-[0.5px] border-[#e3e7f1] px-[8px] py-[2px] text-[12px] text-muted-foreground/80 hover:border-[#18181a] hover:text-[#18181a]"
             >
               + {item}
             </button>

@@ -346,7 +346,7 @@ export default function TeamsPage({
                 <span className="shrink-0 text-[34px] font-semibold leading-none text-[#18181A]">{stat.value}</span>
                 <span className="flex min-w-0 flex-col gap-[4px]">
                   <span className="whitespace-nowrap text-[14px] text-[#464C5E]">{stat.label}</span>
-                  <span className="whitespace-nowrap text-[12px] text-[#757F9C]">{stat.sub}</span>
+                  <span className="whitespace-nowrap text-[12px] text-muted-foreground">{stat.sub}</span>
                 </span>
               </div>
             ))}
@@ -361,7 +361,7 @@ export default function TeamsPage({
               </span>
               <span className="flex min-w-0 flex-col gap-[4px]">
                 <span className="whitespace-nowrap text-[14px] text-[#464C5E]">创建新团队</span>
-                <span className="whitespace-nowrap text-[12px] text-[#757F9C]">几步搭好你的团队</span>
+                <span className="whitespace-nowrap text-[12px] text-muted-foreground">几步搭好你的团队</span>
               </span>
             </button>
           </div>
@@ -430,7 +430,7 @@ export default function TeamsPage({
                 <span className="min-w-0 truncate text-[16px] font-medium tracking-[-0.01em] text-[#18181a]" title={team.name}>
                   {team.name}
                 </span>
-                <p className="line-clamp-2 min-h-[34px] text-[12px] leading-[17px] text-[#757f9c]">
+                <p className="line-clamp-2 min-h-[34px] text-[12px] leading-[17px] text-muted-foreground">
                   {team.description || '暂无描述'}
                 </p>
                 <div className="flex flex-wrap items-center gap-[6px]">
@@ -449,7 +449,7 @@ export default function TeamsPage({
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-[10px] border-t border-[#f2f4f8] pt-[10px]">
-                  <span className="min-w-0 truncate text-[12px] text-[#757f9c]">
+                  <span className="min-w-0 truncate text-[12px] text-muted-foreground">
                     {`项目领导：${leader?.agent_name || '未设置'}`}
                   </span>
                   <div className="flex shrink-0 items-center gap-[4px]">
@@ -503,7 +503,7 @@ export default function TeamsPage({
                     type="button"
                     aria-label={isExpanded ? `收起团队 ${node.teamName}` : `展开团队 ${node.teamName}`}
                     onClick={() => toggleTeamExpand(node.teamId)}
-                    className="inline-grid size-[24px] shrink-0 place-items-center rounded-[8px] text-[#858b9c] transition-colors hover:bg-[#eef1f6]"
+                    className="inline-grid size-[24px] shrink-0 place-items-center rounded-[8px] text-muted-foreground/80 transition-colors hover:bg-[#eef1f6]"
                   >
                     {isExpanded ? <ChevronDown className="size-[14px]" /> : <ChevronRight className="size-[14px]" />}
                   </button>
