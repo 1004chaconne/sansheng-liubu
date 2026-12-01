@@ -1589,6 +1589,12 @@ def test_wecom_endpoint_restart_flow_via_spy_manager(monkeypatch) -> None:
     observed_sessions: list[Session] = []
 
     class SpyManager:
+        def pause_binding(self, bid):
+            calls.append(f"pause:{bid}")
+
+        def resume_binding(self, bid, start=False):
+            calls.append(f"resume:{bid}:{start}")
+
         def stop_binding(self, bid):
             assert observed_sessions
             assert observed_sessions[-1].in_transaction() is False
@@ -1616,8 +1622,12 @@ def test_wecom_endpoint_restart_flow_via_spy_manager(monkeypatch) -> None:
         headers=_auth(users["owner"]),
     )
     assert response.status_code == 200
-    # stop → wait → start 顺序
-    assert calls == [f"stop:{binding_id}", f"wait:{binding_id}", f"ensure:{binding_id}"]
+    # 重启改为暂停式：pause → wait → resume(start=True)，不再显式 stop/ensure
+    assert calls == [
+        f"pause:{binding_id}",
+        f"wait:{binding_id}",
+        f"resume:{binding_id}:True",
+    ]
 
 
 def test_wecom_credentials_rejects_bot_change_without_stopping_ingress(monkeypatch) -> None:
@@ -1904,7 +1914,12 @@ def test_concurrent_wecom_secret_rotations_serialize_and_match_running_config(
 
     assert all(not thread.is_alive() for thread in threads)
     assert sorted(status for status, _body in responses) == [200, 200], responses
-    assert _wait_for(lambda: len(created) == 3 and manager.get_stream(binding_id) is not None)
+    # 并发快速轮换时，中间代可能被后一代"合法取代"（还没 connect 就被停掉，不建连接）。
+    # 正确的契约是：最终运行的代必须带着最新密钥，而不是"每个请求各建一个客户端"。
+    assert _wait_for(lambda: len(created) >= 2 and created[-1][1] == "s2" and (
+        manager._streams.get(binding_id) is not None
+        and manager._streams[binding_id].config_revision == 2
+    )), (len(created), [(c[0], c[1]) for c in created])
     with Session(engine) as db:
         binding = db.get(ChannelBinding, binding_id)
         assert binding.config_revision == 2

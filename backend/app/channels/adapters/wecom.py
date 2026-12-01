@@ -654,23 +654,50 @@ class WeComStreamManager:
             for state in states
         ) and not (reconcile_thread and reconcile_thread.is_alive())
 
-    def ensure_binding(self, binding_id: str) -> None:
+    def ensure_binding(self, binding_id: str, *, wait_worker_exit: bool = False) -> None:
         with channel_session(self._engine) as db:
             binding = db.get(ChannelBinding, binding_id)
             if not binding or binding.status != "active":
                 return
             config_revision = binding.config_revision
+        while True:
+            thread = None
+            worker = None
+            with self._lock:
+                if binding_id in self._paused:
+                    return
+                state = self._streams.get(binding_id)
+                if state and state.thread and state.thread.is_alive():
+                    if not wait_worker_exit:
+                        return
+                    # 显式恢复必须等旧代际真正退役，锁外等待
+                    thread = state.thread
+                elif state and state.worker and state.worker.is_alive():
+                    if not wait_worker_exit:
+                        # stream 死 + worker 活:视为待回收——强制退役让 worker 完成当前条后
+                        # 退出并清理(退出路径会从 _streams 清除该 state),本轮不新建,
+                        # 下轮 reconcile 即可正常重建
+                        state.retired.set()
+                        return
+                    # 显式恢复(resume start=True)必须真正重建:否则并发轮换时
+                    # 第二轮会卡在这里,跑着的流一直用旧密钥。锁外等 worker 退出。
+                    worker = state.worker
+                else:
+                    break
+            if thread is not None:
+                thread.join(timeout=10.0)
+                if thread.is_alive():
+                    return
+                continue
+            if worker is not None:
+                worker.join(timeout=10.0)
+                if worker.is_alive():
+                    with self._lock:
+                        state.retired.set()
+                    return
+                continue
         with self._lock:
             if binding_id in self._paused:
-                return
-            state = self._streams.get(binding_id)
-            if state and state.thread and state.thread.is_alive():
-                return
-            if state and state.worker and state.worker.is_alive():
-                # stream 死 + worker 活:视为待回收——强制退役让 worker 完成当前条后
-                # 退出并清理(退出路径会从 _streams 清除该 state),本轮不新建,
-                # 下轮 reconcile 即可正常重建
-                state.retired.set()
                 return
             state = _StreamState()
             state.config_revision = config_revision
@@ -708,7 +735,8 @@ class WeComStreamManager:
         with self._lock:
             self._paused.discard(binding_id)
         if start:
-            self.ensure_binding(binding_id)
+            # 显式恢复必须等到流真正重建（凭证轮换后旧流必须退役）
+            self.ensure_binding(binding_id, wait_worker_exit=True)
 
     def _join_worker(self, state: _StreamState) -> None:
         worker = state.worker
