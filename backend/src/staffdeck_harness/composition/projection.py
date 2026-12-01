@@ -87,6 +87,27 @@ def runtime_staff_ref(db: Session, ref: ResourceRef, session: ChatSession) -> Re
     """Only a verified live channel binding can supply the OSS channel-use path."""
     from dataclasses import replace
 
+    # 🔴 2026-12-01 用户拍板：团队会话视为通道绑定。团队房间本意就是成员共用 TL，
+    # 租户成员在 team_id 非空的会话里可以使用「属于该团队」的员工（TL 或成员 agent）。
+    # 安全面收口在：session.user_id 必须是本租户用户 + 该员工确实挂在团队里。
+    if getattr(session, "team_id", None) and not getattr(session, "channel_binding_id", None):
+        from app.db.models import Team, TeamMember, User as UserModel
+        from app.teams.service import get_team_leader as _team_leader
+
+        team_user = db.get(UserModel, session.user_id) if session.user_id else None
+        team = db.get(Team, session.team_id) if hasattr(Team, "__table__") else None
+        if team is not None and team_user is not None and team_user.tenant_id == ref.tenant_id == team.tenant_id:
+            member_agent = db.exec(
+                select(TeamMember).where(
+                    TeamMember.team_id == team.id,
+                    TeamMember.agent_id == ref.id,
+                )
+            ).first()
+            leader = _team_leader(db, team.id)
+            is_team_agent = member_agent is not None or bool(leader and leader.agent_id == ref.id)
+            if is_team_agent:
+                return replace(ref, attributes={**ref.attributes, "channel_bound_agent": True})
+
     binding_id = getattr(session, "channel_binding_id", None)
     binding = db.get(ChannelBinding, binding_id) if binding_id else None
     if binding is None or binding.tenant_id != ref.tenant_id or binding.status != "active":

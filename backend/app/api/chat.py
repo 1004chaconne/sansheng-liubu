@@ -2692,6 +2692,7 @@ def _ensure_chat_agent_available(
     tenant_id: str,
     agent_id: str | None,
     current_user: User,
+    session_id: str | None = None,
 ):
     if not agent_id:
         raise HTTPException(status_code=400, detail="Agent is required")
@@ -2704,8 +2705,10 @@ def _ensure_chat_agent_available(
     from app.config import get_settings
     settings = get_settings()
     try:
+        # 传 session_id：投影层（runtime_staff_ref）要靠它识别团队会话并放行成员
         _, _, ref = authorize_staff(get_registry(settings), db,
-            SourceContext(tenant_id, agent_id, user_id=current_user.id), get_profile(settings))
+            SourceContext(tenant_id, agent_id, user_id=current_user.id, session_id=session_id),
+            get_profile(settings))
     except PermissionDenied as exc:
         if _is_chat_agent_unavailable(exc, agent_id):
             code = 404 if exc.message == "target Staff unavailable" else 403
@@ -2738,10 +2741,12 @@ def _bind_request_to_session_agent(
     if chat_session.agent_id:
         if request.agent_id and request.agent_id != chat_session.agent_id:
             raise HTTPException(status_code=409, detail="Session is already bound to another agent")
-        _ensure_chat_agent_available(db, request.tenant_id, chat_session.agent_id, current_user)
+        _ensure_chat_agent_available(db, request.tenant_id, chat_session.agent_id, current_user,
+                                     session_id=chat_session.id)
         return request.model_copy(update={"agent_id": chat_session.agent_id})
 
-    agent = _ensure_chat_agent_available(db, request.tenant_id, request.agent_id, current_user)
+    agent = _ensure_chat_agent_available(db, request.tenant_id, request.agent_id, current_user,
+                                         session_id=chat_session.id)
     chat_session.agent_id = agent.id
     chat_session.updated_at = utc_now()
     db.add(chat_session)
