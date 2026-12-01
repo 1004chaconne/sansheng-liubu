@@ -64,6 +64,42 @@ def ensure_open_gallery_admin(tenant_id: str, current_user: User) -> None:
     ensure_tenant_admin(tenant_id, current_user)
 
 
+def ensure_open_gallery_publisher(
+    db: Session,
+    tenant_id: str,
+    current_user: User,
+    agent: AgentProfile,
+) -> None:
+    """允许把某个员工的私有资源上架开放广场：管理员，或该员工的所有者。
+
+    与 ``general_skills.publish_general_skill_to_gallery`` 的既有范式一致——
+    技能模块早已按"创建者自助上架"实现，SOP/知识库/工具沿用同一口径，
+    避免同一动作在不同资源类型上有两套权限语义。
+    """
+    ensure_agent_scope_manager(db, tenant_id, agent.id, current_user)
+
+
+def ensure_open_gallery_governor(
+    db: Session,
+    tenant_id: str,
+    current_user: User,
+    resource_type: str,
+    resource: object,
+) -> None:
+    """下架/撤回广场资源：管理员，或该资源在广场上的发布者本人。"""
+    ensure_current_user_tenant(tenant_id, current_user)
+    if is_admin_user(current_user):
+        return
+    from app.agents.branching import gallery_publisher_id
+
+    if gallery_publisher_id(db, tenant_id, resource_type, resource) == current_user.id:
+        return
+    raise HTTPException(
+        status_code=403,
+        detail="Only administrator or the publisher can manage this gallery resource",
+    )
+
+
 def ensure_agent_scope_manager(
     db: Session,
     tenant_id: str,

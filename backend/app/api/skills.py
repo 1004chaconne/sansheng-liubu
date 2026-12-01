@@ -21,6 +21,7 @@ from app.agents.branching import (
     ensure_agent_skill_branch,
     ensure_open_gallery_binding,
     ensure_private_resource_binding,
+    gallery_publisher_metadata,
     get_agent,
     hide_open_gallery_binding,
     is_bound_resource_visible_for_agent,
@@ -58,6 +59,7 @@ from app.security.auth import ensure_current_user_tenant, get_current_user
 from app.security.permissions import (
     ensure_agent_scope_manager,
     ensure_open_gallery_admin,
+    ensure_open_gallery_governor,
     require_agent_scope_viewer,
 )
 from app.security.tenant import ensure_tenant
@@ -563,7 +565,7 @@ def publish_skill(
     ensure_open_gallery_admin(tenant_id, current_user)
     row.status = "published"
     _sync_skill_tool_bindings(db, tenant_id, row.skill_id, row.content_json)
-    mark_resource_open_gallery(row)
+    mark_resource_open_gallery(row, gallery_publisher_metadata(current_user))
     row.updated_at = utc_now()
     db.add(row)
     db.flush()
@@ -596,7 +598,7 @@ def archive_skill(
         projected = project_skill_with_branch(row, branch, "inactive")
         stats = _skill_stats(db, tenant_id)
         return skill_read(projected, stats, _recent_skill_stats(db, tenant_id, stats))
-    ensure_open_gallery_admin(tenant_id, current_user)
+    ensure_open_gallery_governor(db, tenant_id, current_user, "skill", row)
     row.status = "archived"
     row.updated_at = utc_now()
     db.add(row)

@@ -35,6 +35,7 @@ from app.llm.model_config_resolver import (
 DEFAULT_AGENT_ROLES = ("default", "router", "step", "response", "general_skill")
 OPEN_GALLERY_SCOPE = "open_gallery"
 AGENT_PRIVATE_SCOPE = "agent_private"
+GALLERY_PUBLISHER_KEY = "gallery_published_by_user_id"
 STANDARD_CREATOR_METADATA_KEYS = (
     "creator_name",
     "created_by",
@@ -180,6 +181,53 @@ def open_gallery_metadata(extra: dict[str, Any] | None = None) -> dict[str, Any]
     metadata.pop("created_from_agent", None)
     metadata.pop("created_from_upload", None)
     return metadata
+
+
+def gallery_publisher_metadata(user: object | None) -> dict[str, Any]:
+    """记录是谁把资源上架到广场——下架时据此判断"是否发布者本人"。"""
+    user_id = getattr(user, "id", None)
+    if not user_id:
+        return {}
+    metadata: dict[str, Any] = {GALLERY_PUBLISHER_KEY: str(user_id)}
+    username = getattr(user, "username", None)
+    if username:
+        metadata["gallery_published_by_username"] = str(username)
+    return metadata
+
+
+def gallery_publisher_id(
+    db: Session, tenant_id: str, resource_type: str, resource: object
+) -> str | None:
+    """资源在广场上的发布者。
+
+    多数资源把标记写在自身 ``metadata_json``；Tool 没有这个字段，标记只能落在
+    广场（整体员工）的绑定上，所以这里再回落查一次绑定。
+    """
+    metadata = getattr(resource, "metadata_json", None)
+    if isinstance(metadata, dict):
+        value = metadata.get(GALLERY_PUBLISHER_KEY)
+        if value:
+            return str(value)
+    resource_id = getattr(resource, "id", None)
+    if not resource_id:
+        return None
+    overall = get_overall_agent(db, tenant_id)
+    if not overall:
+        return None
+    binding = db.exec(
+        select(AgentResourceBinding).where(
+            AgentResourceBinding.tenant_id == tenant_id,
+            AgentResourceBinding.agent_id == overall.id,
+            AgentResourceBinding.resource_type == resource_type,
+            AgentResourceBinding.resource_id == resource_id,
+        )
+    ).first()
+    binding_metadata = binding.metadata_json if binding else None
+    if isinstance(binding_metadata, dict):
+        value = binding_metadata.get(GALLERY_PUBLISHER_KEY)
+        if value:
+            return str(value)
+    return None
 
 
 def agent_private_metadata(agent_id: str, extra: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -626,7 +674,9 @@ def sync_branch_from_overall(
     return branch
 
 
-def promote_branch_to_overall(db: Session, tenant_id: str, branch: AgentSkillBranch) -> Skill:
+def promote_branch_to_overall(
+    db: Session, tenant_id: str, branch: AgentSkillBranch, publisher: object | None = None
+) -> Skill:
     skill = db.exec(
         select(Skill).where(Skill.tenant_id == tenant_id, Skill.skill_id == branch.skill_id)
     ).first()
@@ -650,8 +700,15 @@ def promote_branch_to_overall(db: Session, tenant_id: str, branch: AgentSkillBra
     skill.content_json = content
     skill.status = "published"
     skill.updated_at = utc_now()
-    mark_resource_open_gallery(skill)
-    ensure_open_gallery_binding(db, tenant_id, "skill", skill.id, "active")
+    mark_resource_open_gallery(skill, gallery_publisher_metadata(publisher))
+    ensure_open_gallery_binding(
+        db,
+        tenant_id,
+        "skill",
+        skill.id,
+        "active",
+        metadata_json=gallery_publisher_metadata(publisher),
+    )
     db.add(
         SkillVersion(
             tenant_id=tenant_id,
@@ -951,6 +1008,7 @@ def promote_knowledge_branch_to_overall(
     tenant_id: str,
     agent_id: str,
     knowledge_base_id: str,
+    publisher: object | None = None,
 ) -> KnowledgeBaseVersion:
     kb = _get_knowledge_base(db, tenant_id, knowledge_base_id)
     branch = db.exec(
@@ -978,8 +1036,14 @@ def promote_knowledge_branch_to_overall(
     kb.description = source.description
     kb.capability_scope = source.capability_scope
     kb.metadata_json = open_gallery_metadata(
-        {**(kb.metadata_json or {}), "current_version": next_version}
+        {
+            **(kb.metadata_json or {}),
+            "current_version": next_version,
+            **gallery_publisher_metadata(publisher),
+        }
     )
+    # 曾经下架（archived）的知识库重新发布时要恢复可见，否则广场里"复活"不了。
+    kb.status = "active"
     kb.updated_at = utc_now()
     ensure_open_gallery_binding(db, tenant_id, "knowledge_base", kb.id, "active")
     branch.base_version = next_version

@@ -23,6 +23,7 @@ from sqlmodel import Session, select, or_
 from app.agents.branching import (
     ensure_open_gallery_binding,
     ensure_private_resource_binding,
+    gallery_publisher_metadata,
     get_agent,
     hide_open_gallery_binding,
     is_bound_resource_visible_for_agent,
@@ -67,6 +68,7 @@ from app.config import get_settings
 from app.security.permissions import (
     ensure_agent_scope_manager,
     ensure_open_gallery_admin,
+    ensure_open_gallery_governor,
     require_agent_scope_viewer,
 )
 from app.security.tenant import ensure_tenant
@@ -640,7 +642,7 @@ def archive_general_skill(
         db.add(binding)
         db.commit()
         return general_skill_read(row, status_override="archived")
-    ensure_open_gallery_admin(tenant_id, current_user)
+    ensure_open_gallery_governor(db, tenant_id, current_user, "general_skill", row)
     row.status = "archived"
     row.updated_at = utc_now()
     db.add(row)
@@ -670,7 +672,9 @@ def publish_general_skill_to_gallery(
         raise HTTPException(status_code=403, detail="Only the skill owner can publish it")
 
     row.status = "published"
-    mark_resource_open_gallery(row, row.metadata_json or {})
+    mark_resource_open_gallery(
+        row, {**(row.metadata_json or {}), **gallery_publisher_metadata(current_user)}
+    )
     row.updated_at = utc_now()
     db.add(row)
     db.flush()

@@ -2,7 +2,7 @@ import { ApiOutlined, CheckOutlined, ExperimentOutlined, ToolOutlined } from '..
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Activity, Copy, FlaskConical, RotateCcw, TerminalSquare, Users, XCircle } from 'lucide-react';
+import { Activity, Copy, FlaskConical, RotateCcw, TerminalSquare, Upload, Users, XCircle } from 'lucide-react';
 import { pinyin } from 'pinyin-pro';
 
 import { api, TENANT_ID } from '../api/client';
@@ -150,6 +150,10 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
   const [importSelectedToolIds, setImportSelectedToolIds] = useState<string[]>([]);
   const [importLoading, setImportLoading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ToolRead | null>(null);
+  const [promoteTarget, setPromoteTarget] = useState<ToolRead | null>(null);
+  const [promoting, setPromoting] = useState(false);
+  const [demoteTarget, setDemoteTarget] = useState<ToolRead | null>(null);
+  const [demoting, setDemoting] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [servers, setServers] = useState<MCPServerRead[]>([]);
   const [serverDeleteTarget, setServerDeleteTarget] = useState<MCPServerRead | null>(null);
@@ -366,9 +370,46 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
     }
   }
 
+  async function confirmPromote() {
+    const row = promoteTarget;
+    if (!row || !agentId) return;
+    setPromoting(true);
+    try {
+      await api.post(
+        `/api/enterprise/agents/${encodeURIComponent(agentId)}/tools/${encodeURIComponent(row.id)}/promote-to-overall?tenant_id=${TENANT_ID}`,
+      );
+      notify.success('已发布到广场');
+      announceEnterpriseCapabilityCatalogChange({ resourceType: 'tool', agentId });
+      setPromoteTarget(null);
+      await load();
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : '发布失败');
+    } finally {
+      setPromoting(false);
+    }
+  }
+
+  async function confirmDemote() {
+    const row = demoteTarget;
+    if (!row || !agentId) return;
+    setDemoting(true);
+    try {
+      await api.post(
+        `/api/enterprise/agents/${encodeURIComponent(agentId)}/tools/${encodeURIComponent(row.id)}/demote-from-overall?tenant_id=${TENANT_ID}`,
+      );
+      notify.success('已从广场下架');
+      announceEnterpriseCapabilityCatalogChange({ resourceType: 'tool', agentId });
+      setDemoteTarget(null);
+      await load();
+    } catch (error) {
+      notify.error(error instanceof Error ? error.message : '下架失败');
+    } finally {
+      setDemoting(false);
+    }
+  }
+
   function handleCreateAction(key: string) {
-    if (key === 'blank') {
-      navigate('/enterprise/tools/new');
+    if (key === 'blank') {      navigate('/enterprise/tools/new');
       return;
     }
     if (key === 'mcp') {
@@ -546,6 +587,18 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
             <FlaskConical />
             测试
           </DropdownMenuItem>
+          {!isOverallAgent && canManageCurrentScope && !isMcpChild && (
+            <DropdownMenuItem className={MENU_ITEM_CLASS} onSelect={() => setPromoteTarget(row)}>
+              <Upload />
+              发布到广场
+            </DropdownMenuItem>
+          )}
+          {!isOverallAgent && canManageCurrentScope && !isMcpChild && row.metadata?.gallery_published === true && (
+            <DropdownMenuItem className={MENU_ITEM_CLASS} onSelect={() => setDemoteTarget(row)}>
+              <RotateCcw />
+              从广场下架
+            </DropdownMenuItem>
+          )}
           {canManageCurrentScope && !isMcpChild && (
             <>
               <DropdownMenuSeparator className="my-[2px] bg-[#eef0f4]" />
@@ -1034,6 +1087,27 @@ export default function ToolsPage({ currentUser, onLogout }: ToolPageProps = {})
         onSelectedChange={setImportSelectedToolIds}
         onClose={() => setImportOpen(false)}
         onSubmit={() => void submitImportTools()}
+      />
+
+      <ConfirmDialog
+        open={Boolean(promoteTarget)}
+        onOpenChange={(open) => !open && setPromoteTarget(null)}
+        loading={promoting}
+        destructive={false}
+        title={promoteTarget ? `将「${promoteTarget.display_name || promoteTarget.name}」发布到广场？` : ''}
+        description="发布后，其他同事的数字员工可以从开放广场复制这个工具来用。"
+        confirmText="发布"
+        onConfirm={() => void confirmPromote()}
+      />
+
+      <ConfirmDialog
+        open={Boolean(demoteTarget)}
+        onOpenChange={(open) => !open && setDemoteTarget(null)}
+        loading={demoting}
+        title={demoteTarget ? `把「${demoteTarget.display_name || demoteTarget.name}」从广场下架？` : ''}
+        description="下架后其他同事将无法再从开放广场复制这个工具。工具本身和当前员工的绑定都会保留，随时可以重新发布。"
+        confirmText="下架"
+        onConfirm={() => void confirmDemote()}
       />
 
       <ConfirmDialog

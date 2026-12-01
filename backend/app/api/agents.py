@@ -35,7 +35,9 @@ from app.agents.branching import (
     copy_overall_scope_to_agent,
     ensure_agent_skill_branch,
     ensure_knowledge_base_version,
+    ensure_open_gallery_binding,
     get_overall_agent,
+    hide_open_gallery_binding,
     is_bound_resource_visible_for_agent,
     is_open_gallery_resource,
     promote_branch_to_overall,
@@ -81,6 +83,8 @@ from app.public_api.credential_profiles import (
 )
 from app.security.auth import get_current_user
 from app.security.permissions import agent_owned_by_user as _agent_owned_by_user
+from app.security.permissions import ensure_open_gallery_governor
+from app.security.permissions import ensure_open_gallery_publisher
 from app.security.permissions import is_admin_user as _is_admin_user
 from app.security.tenant import ensure_tenant
 from app.session.cleanup import (
@@ -722,7 +726,7 @@ def _import_agent_resources_once(
         dependency_warning = None
         if target_agent.is_overall:
             if not _import_resource_to_overall(
-                db, request.tenant_id, source_agent, request.resource_type, resolved
+                db, request.tenant_id, source_agent, request.resource_type, resolved, user
             ):
                 missing.append({"resource_id": identifier, "reason": "sop_branch_not_found"})
                 continue
@@ -807,12 +811,12 @@ def promote_agent_skill_to_overall(
     db: Session = Depends(get_session),
     current_user: User = Depends(get_current_user),
 ) -> dict[str, object]:
-    _ensure_admin_user(tenant_id, current_user)
     agent = _get_agent(db, tenant_id, agent_id)
     if agent.is_overall:
         raise HTTPException(
             status_code=400, detail="Overall agent does not have a branch to promote"
         )
+    ensure_open_gallery_publisher(db, tenant_id, current_user, agent)
     branch = db.exec(
         select(AgentSkillBranch).where(
             AgentSkillBranch.tenant_id == tenant_id,
@@ -822,9 +826,89 @@ def promote_agent_skill_to_overall(
     ).first()
     if not branch:
         raise HTTPException(status_code=404, detail="Branch not found")
-    skill = _publish_branch_in_gallery(db, tenant_id, branch)
+    skill = _publish_branch_in_gallery(db, tenant_id, branch, publisher=current_user)
     db.commit()
     return {"status": "promoted", "skill_id": skill_id, "version": skill.version}
+
+
+@enterprise_router.post("/{agent_id}/tools/{tool_id}/promote-to-overall")
+def promote_agent_tool_to_overall(
+    agent_id: str,
+    tool_id: str,
+    tenant_id: str = Query(...),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+) -> dict[str, object]:
+    """把员工私有的工具提升到开放广场。
+
+    与 ``general_skills.publish_general_skill_to_gallery`` 同一口径：管理员或该员工
+    的所有者可以上架；工具必须确实绑定在本员工下。
+    """
+    agent = _get_agent(db, tenant_id, agent_id)
+    if agent.is_overall:
+        raise HTTPException(
+            status_code=400, detail="Overall agent does not have a private tool to promote"
+        )
+    ensure_open_gallery_publisher(db, tenant_id, current_user, agent)
+    tool = db.get(Tool, tool_id)
+    if not tool or tool.tenant_id != tenant_id:
+        raise HTTPException(status_code=404, detail="Tool not found")
+    if is_open_gallery_resource(db, tenant_id, "tool", tool):
+        return {"status": "promoted", "tool_id": tool.id, "already_published": True}
+    binding = db.exec(
+        select(AgentResourceBinding).where(
+            AgentResourceBinding.tenant_id == tenant_id,
+            AgentResourceBinding.agent_id == agent.id,
+            AgentResourceBinding.resource_type == "tool",
+            AgentResourceBinding.resource_id == tool.id,
+        )
+    ).first()
+    if binding is None or binding.status == "deleted":
+        raise HTTPException(status_code=403, detail="Only the tool owner can publish it")
+    # Tool 模型没有 metadata_json，广场标记只能落在绑定上：由
+    # ensure_open_gallery_binding 把绑定元数据标成 open_gallery scope。
+    tool.updated_at = utc_now()
+    db.add(tool)
+    db.flush()
+    ensure_open_gallery_binding(
+        db,
+        tenant_id,
+        "tool",
+        tool.id,
+        "active" if tool.enabled else "inactive",
+        metadata_json={"gallery_published_by_user_id": current_user.id},
+        revive=True,
+    )
+    db.commit()
+    db.refresh(tool)
+    return {"status": "promoted", "tool_id": tool.id}
+
+
+@enterprise_router.post("/{agent_id}/tools/{tool_id}/demote-from-overall")
+def demote_agent_tool_from_overall(
+    agent_id: str,
+    tool_id: str,
+    tenant_id: str = Query(...),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+) -> dict[str, object]:
+    """把工具从开放广场撤回（只撤广场绑定，工具和员工私有绑定都保留）。"""
+    agent = _get_agent(db, tenant_id, agent_id)
+    if agent.is_overall:
+        raise HTTPException(
+            status_code=400, detail="Overall agent does not have a private tool to demote"
+        )
+    tool = db.get(Tool, tool_id)
+    if not tool or tool.tenant_id != tenant_id:
+        raise HTTPException(status_code=404, detail="Tool not found")
+    ensure_open_gallery_governor(db, tenant_id, current_user, "tool", tool)
+    if not is_open_gallery_resource(db, tenant_id, "tool", tool):
+        return {"status": "demoted", "tool_id": tool.id, "already_demoted": True}
+    hide_open_gallery_binding(db, tenant_id, "tool", tool.id)
+    tool.updated_at = utc_now()
+    db.add(tool)
+    db.commit()
+    return {"status": "demoted", "tool_id": tool.id}
 
 
 @enterprise_router.post("/{agent_id}/skills/{skill_id}/rollback")
@@ -1560,12 +1644,12 @@ def _open_gallery_resource_enabled(
 
 
 def _publish_branch_in_gallery(
-    db: Session, tenant_id: str, branch: AgentSkillBranch,
+    db: Session, tenant_id: str, branch: AgentSkillBranch, publisher: object | None = None,
 ) -> Skill:
     from app.api.skills import validate_published_sop
 
     validate_published_sop(db, tenant_id, branch.agent_id, branch.skill_id)
-    skill = promote_branch_to_overall(db, tenant_id, branch)
+    skill = promote_branch_to_overall(db, tenant_id, branch, publisher=publisher)
     validate_published_sop(db, tenant_id, None, skill.skill_id, gallery_template=True)
     return skill
 
@@ -1621,6 +1705,7 @@ def _import_resource_to_overall(
     source_agent: AgentProfile,
     resource_type: str,
     resolved: AgentResource,
+    publisher: object | None = None,
 ) -> bool:
     if source_agent.is_overall:
         return False
@@ -1634,10 +1719,12 @@ def _import_resource_to_overall(
         ).first()
         if branch is None:
             return False
-        _publish_branch_in_gallery(db, tenant_id, branch)
+        _publish_branch_in_gallery(db, tenant_id, branch, publisher=publisher)
         return True
     if resource_type == "knowledge_base" and isinstance(resolved, KnowledgeBase):
-        promote_knowledge_branch_to_overall(db, tenant_id, source_agent.id, resolved.id)
+        promote_knowledge_branch_to_overall(
+            db, tenant_id, source_agent.id, resolved.id, publisher=publisher
+        )
         return True
     return False
 

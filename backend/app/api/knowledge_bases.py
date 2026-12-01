@@ -60,6 +60,8 @@ from app.security.auth import get_current_user
 from app.security.permissions import (
     ensure_agent_scope_manager,
     ensure_open_gallery_admin,
+    ensure_open_gallery_governor,
+    ensure_open_gallery_publisher,
     require_agent_scope_viewer,
 )
 from app.security.tenant import ensure_tenant
@@ -321,7 +323,18 @@ def update_knowledge_base(
                 "status": branch.status,
             },
         )
-    ensure_open_gallery_admin(request.tenant_id, current_user)
+    # 下架（只改 status）允许发布者撤回自己上传的广场知识库；其余编辑仍仅管理员。
+    only_archiving = (
+        request.status == "archived"
+        and request.name is None
+        and request.description is None
+        and request.capability_scope is None
+        and request.metadata is None
+    )
+    if only_archiving:
+        ensure_open_gallery_governor(db, request.tenant_id, current_user, "knowledge_base", row)
+    else:
+        ensure_open_gallery_admin(request.tenant_id, current_user)
     version = ensure_knowledge_base_version(db, row)
     if request.name is not None:
         name = request.name.strip()
@@ -687,8 +700,22 @@ def promote_knowledge_base_to_overall(
         raise HTTPException(
             status_code=400, detail="Overall agent does not have a branch to promote"
         )
-    ensure_open_gallery_admin(tenant_id, current_user)
-    version = promote_knowledge_branch_to_overall(db, tenant_id, agent_id, knowledge_base_id)
+    ensure_open_gallery_publisher(db, tenant_id, current_user, agent)
+    # 知识库下架 = 逻辑删除（_get_knowledge_base 会把 archived 当不存在）。
+    # 发布者重新上架自己的知识库时先复活，避免"下架后再也传不上去"。
+    archived_row = db.get(KnowledgeBase, knowledge_base_id)
+    if (
+        archived_row is not None
+        and archived_row.tenant_id == tenant_id
+        and archived_row.status == "archived"
+    ):
+        archived_row.status = "active"
+        archived_row.updated_at = utc_now()
+        db.add(archived_row)
+        db.flush()
+    version = promote_knowledge_branch_to_overall(
+        db, tenant_id, agent_id, knowledge_base_id, publisher=current_user
+    )
     db.commit()
     return {
         "status": "promoted",

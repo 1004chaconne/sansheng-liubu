@@ -11,6 +11,7 @@ from app.agents.branching import (
     ensure_open_gallery_binding,
     ensure_private_resource_binding,
     get_agent,
+    get_overall_agent,
     hide_open_gallery_binding,
     is_bound_resource_visible_for_agent,
     is_open_gallery_resource,
@@ -199,6 +200,27 @@ def list_tools(
         for row in visible_tool_rows(db, tenant_id, agent_id, include_inactive=False)
     }
     metadata_by_id = resource_binding_metadata(db, tenant_id, agent_id, "tool")
+    if agent_id:
+        # 员工视图要能区分"这个工具是否已经在广场上"，前端据此显示"从广场下架"。
+        overall = get_overall_agent(db, tenant_id)
+        if overall:
+            published_ids = {
+                binding.resource_id
+                for binding in db.exec(
+                    select(AgentResourceBinding).where(
+                        AgentResourceBinding.tenant_id == tenant_id,
+                        AgentResourceBinding.agent_id == overall.id,
+                        AgentResourceBinding.resource_type == "tool",
+                        AgentResourceBinding.status != "deleted",
+                    )
+                ).all()
+            }
+            for row in rows:
+                if row.id in published_ids:
+                    metadata_by_id[row.id] = {
+                        **(metadata_by_id.get(row.id) or {}),
+                        "gallery_published": True,
+                    }
     return [
         tool_read(row, metadata_by_id.get(row.id), executable=row.id in executable_ids)
         for row in rows
