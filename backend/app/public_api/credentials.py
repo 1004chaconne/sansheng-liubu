@@ -97,12 +97,28 @@ def create_api_client(
     ).first()
     if existing:
         raise PublicAPIError(409, "API_CLIENT_EXISTS", "An API client with this name exists.")
+    owner_user_id = principal.actor_user.id
+    if request.owner_username:
+        from app.security.permissions import is_admin_user
+        if not is_admin_user(principal.actor_user):
+            raise PublicAPIError(403, "ADMIN_REQUIRED", "只有管理员可以指定凭据归属人")
+        from app.db.models import User as _User
+        owner = db.exec(
+            select(_User).where(
+                _User.tenant_id == principal.tenant_id,
+                _User.username == request.owner_username.strip(),
+            )
+        ).first()
+        if owner is None:
+            raise PublicAPIError(400, "OWNER_NOT_FOUND", f"找不到用户 {request.owner_username}")
+        owner_user_id = owner.id
     row = APIClient(
         tenant_id=principal.tenant_id,
         name=request.name.strip(),
         description=request.description,
         scopes_json=sorted(set(request.scopes)),
         created_by_user_id=principal.actor_user.id,
+        owner_user_id=owner_user_id,
         metadata_json={key: value for key, value in request.metadata.items() if key != "_runtime_binding"},
     )
     from app.public_api.runtime import stamp_client

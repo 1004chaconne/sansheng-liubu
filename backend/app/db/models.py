@@ -80,6 +80,9 @@ class APIClient(SQLModel, table=True):
     scopes_json: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     status: str = Field(default="active", index=True)
     created_by_user_id: Optional[str] = Field(default=None, index=True)
+    # 该 client 代表哪个人。为空时回退到 created_by_user_id,保持旧行为不变。
+    # 派工单场景下每个同事一个 client,owner 指向他本人,才能"只看自己的活"。
+    owner_user_id: Optional[str] = Field(default=None, index=True)
     metadata_json: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
@@ -1691,4 +1694,67 @@ class TeamTaskBid(SQLModel, table=True):
     # TL 裁决后回写的分数与理由,未裁决前为 None
     score: Optional[float] = None
     score_rationale: Optional[str] = None
+    created_at: datetime = Field(default_factory=utc_now)
+
+
+class WorkTask(SQLModel, table=True):
+    """派工单:老板把一件业务活派给真人或数字员工,完成后回写结果。
+
+    与 TeamTask 的区别:TeamTask 属于某个 AI 团队、由 TL 调度、assignee 必为
+    agent;WorkTask 属于某个真人老板,assignee 可以是人也可以是数字员工,
+    且记录产物路径,供 WorkBuddy 这类外部执行端通过 public API 读写。
+
+    状态机:pending -> accepted -> doing -> done
+                       \\-> blocked / cancelled (任一状态可进)
+    """
+
+    __tablename__ = "work_tasks"
+
+    id: str = Field(default_factory=lambda: new_id("worktask"), primary_key=True)
+    tenant_id: str = Field(index=True)
+
+    title: str
+    description: Optional[str] = None
+    priority: str = Field(default="normal", index=True)
+
+    status: str = Field(default="pending", index=True)
+
+    # 派单人(老板)与承接人。assignee_type: user(真人) / agent(数字员工)
+    created_by_user_id: Optional[str] = Field(default=None, index=True)
+    assignee_type: str = Field(default="user", index=True)
+    assignee_id: Optional[str] = Field(default=None, index=True)
+
+    # 任务上下文与产出:job/customer/route 等结构化信息,产物路径列表
+    context_json: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    result_json: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    artifacts_json: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+
+    # 外部执行端(WorkBuddy)侧的可追溯标识
+    source_session_id: Optional[str] = Field(default=None, index=True)
+    source_machine: Optional[str] = Field(default=None)
+    external_ref: Optional[str] = Field(default=None, index=True)
+
+    # 乐观锁:并发认领/验收时防覆盖
+    version: int = 0
+
+    accepted_at: Optional[datetime] = None
+    finished_at: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
+
+
+class WorkTaskEvent(SQLModel, table=True):
+    """派工单审计流水:谁在什么时候把状态改成了什么。"""
+
+    __tablename__ = "work_task_events"
+
+    id: str = Field(default_factory=lambda: new_id("worktaskevt"), primary_key=True)
+    tenant_id: str = Field(index=True)
+    task_id: str = Field(index=True)
+    # actor_type: user / agent / system
+    actor_type: str = Field(default="user", index=True)
+    actor_id: Optional[str] = Field(default=None, index=True)
+    # event_type: created / accepted / started / reported / reviewed / blocked / cancelled
+    event_type: str = Field(index=True)
+    payload_json: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
     created_at: datetime = Field(default_factory=utc_now)

@@ -17,6 +17,9 @@ class APIClientCreate(BaseModel):
     description: str | None = Field(default=None, max_length=500)
     scopes: list[str] = Field(default_factory=lambda: ["agents:read", "runs:*"])
     metadata: dict[str, Any] = Field(default_factory=dict)
+    # 可选:让这组凭据代表某个具体用户(派工单场景下每台同事电脑一个)。
+    # 只有管理员能指定;不传则代表创建者本人。
+    owner_username: str | None = Field(default=None, max_length=120)
 
 
 class APIClientUpdate(BaseModel):

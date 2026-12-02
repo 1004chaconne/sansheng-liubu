@@ -53,6 +53,10 @@ USER_FULL_ACCESS_SCOPES = frozenset(
         "tools:test",
         "scheduled_tasks:write",
         "scheduled_tasks:run",
+        # 派工单:老板建/验收,同事领/报。两者共用同一组 scope,
+        # 具体能碰哪条由 assignee 与角色在接口层判定。
+        "tasks:read",
+        "tasks:write",
     }
 )
 

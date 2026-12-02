@@ -83,7 +83,7 @@ def principal_for_credential(db: Session, credential_id: str) -> PublicPrincipal
     client = db.get(APIClient, credential.client_id)
     if not client or client.tenant_id != credential.tenant_id or client.status != "active":
         raise PublicAPIError(401, "API_CLIENT_INACTIVE", "The API client is inactive.")
-    actor = db.get(User, client.created_by_user_id or "")
+    actor = db.get(User, client.owner_user_id or client.created_by_user_id or "")
     if not actor or actor.tenant_id != client.tenant_id:
         raise PublicAPIError(401, "API_CLIENT_OWNER_MISSING", "The API client owner is unavailable.")
     from app.public_api.runtime import bind_actor, check_client

@@ -62,3 +62,7 @@ harness-engine/**/.cache/
 
 # 本地备份文件（对比用，不进库）
 *.bak-*
+
+# 构建/测试产物与工具临时输出
+.hallmark/
+docs-work/*.txt

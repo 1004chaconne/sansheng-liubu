@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from difflib import SequenceMatcher
 import json
+import os
 import re
 from typing import Iterable
 
@@ -12,7 +13,11 @@ from app.core.task_request_compiler import (
 )
 
 
-CAPABILITY_CATALOG_BUDGET_CHARS = 8_000
+# 工具变多后 8000 字符会把目录描述压到 0 甚至直接丢条目，模型看不到完整
+# 工具清单就容易选错工具/填错参数。默认放宽到 20000，仍可用环境变量覆盖。
+CAPABILITY_CATALOG_BUDGET_CHARS = int(
+    os.environ.get("CAPABILITY_CATALOG_BUDGET_CHARS", "20000")
+)
 CAPABILITY_SEARCH_MAX_RESULTS = 20
 
 # These are the small, high-leverage Harness kernel.  Everything else remains
