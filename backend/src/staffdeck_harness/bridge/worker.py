@@ -189,6 +189,19 @@ class HarnessV3Process:
         self.cwd = cwd
         self._sdk = _import_sdk(config)
         patch = materialize_home(config, mcp_url=mcp_url)
+        # worker 是独立进程、环境白名单重建，不继承主进程。ModelGateway 在 worker 里用
+        # APP_SECRET 解密模型密钥、用 ULTRARAG_DOTENV 定位配置，两者必须显式传过去。
+        # APP_SECRET 优先取进程环境；没有就回落到主进程已解析好的配置（settings 与主进程
+        # 共享同一份 .env，值一定一致），避免因启动方式不同而漏传。
+        _secret = os.environ.get("APP_SECRET", "")
+        if not _secret:
+            try:
+                from app.config import get_settings
+
+                _secret = get_settings().app_secret or ""
+            except Exception:  # noqa: BLE001 — 配置不可用时宁可不传，让上层报明确错误
+                _secret = ""
+        _dotenv = os.environ.get("ULTRARAG_DOTENV", "")
         env = {
             # The engine resolves its home from $DSH_HOME (its profiles live under it) — upstream
             # env contract, kept as-is. We call the concept Harness v3 home in our own config.
@@ -196,6 +209,11 @@ class HarnessV3Process:
             "DSH_TELEMETRY_DISABLED": "1",
             "STAFFDECK_ACTIVATION_TOKEN": activation_token,
             "STAFFDECK_MODEL_NAME": config.model,
+            # worker 是独立进程，环境在这里白名单式重建、不继承主进程。模型密钥由
+            # ModelGateway 用 APP_SECRET 解密；APP_SECRET 与微信副驾等配置都来自数据
+            # 目录的 .env，所以这个指针也必须传过去，否则 worker 读不到 .env。
+            **({"ULTRARAG_DOTENV": _dotenv} if _dotenv else {}),
+            **({"APP_SECRET": _secret} if _secret else {}),
             **({"STAFFDECK_MODEL_THINKING": config.thinking} if config.thinking else {}),
             **({"STAFFDECK_MODEL_REASONING_EFFORT": config.reasoning_effort} if config.reasoning_effort else {}),
             **({"STAFFDECK_MODEL_BASE_URL": config.model_base_url} if config.model_base_url else {}),

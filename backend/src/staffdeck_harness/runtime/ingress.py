@@ -22,7 +22,9 @@ def accept(registry: Any, request: Any) -> Any:
         else "public_api"
         if channel == "public_api"
         else "web"
-        if channel in {"web", "human_handoff_resume", "skill_test", "enterprise_debug", "team"}
+        # wechat_draft 是内部只读渠道：草稿只供人工预览、不对外发送，
+        # 没有也不应该有 channel adapter，走 web ingress 即可。
+        if channel in {"web", "human_handoff_resume", "skill_test", "enterprise_debug", "team", "wechat_draft"}
         else None
     )
     if name is None:
