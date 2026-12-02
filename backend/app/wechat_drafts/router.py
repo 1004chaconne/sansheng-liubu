@@ -78,4 +78,4 @@ def create_draft(
         _raise_client_error(exc)
     if payload.account and window.account and payload.account != window.account:
         raise HTTPException(status_code=409, detail="微信账号已切换，请刷新会话列表")
-    return generate_draft(db, current_user, payload, window)
+    return generate_draft(db, current_user, payload, window, client)

@@ -114,6 +114,25 @@ class WechatVibeClient:
         except ValidationError as exc:
             raise WechatVibeError("微信消息数据格式不正确", status_code=502, code="WECHATVIBE_INVALID") from exc
 
+    def media(self, user: str, message_id: str) -> tuple[bytes, str] | None:
+        """取一条图片消息的原图。失败一律返回 None —— 图片只是线索，不能阻塞草稿。"""
+        if not self.settings.wechatvibe_enabled or not user or not message_id:
+            return None
+        try:
+            response = self._client.get(
+                f"{self.base_url}/api/media",
+                params={"user": user, "id": message_id},
+                headers={"X-WechatVibe-Control-Token": self.token},
+            )
+        except httpx.HTTPError:
+            return None
+        if response.status_code != 200:
+            return None
+        content_type = (response.headers.get("content-type") or "").split(";")[0].strip().lower()
+        if not content_type.startswith("image/") or not response.content:
+            return None
+        return response.content, content_type
+
     def close(self) -> None:
         self._client.close()
 

@@ -316,7 +316,7 @@ export default function WechatDraftWorkbench({
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col gap-[20px] p-[24px] max-[900px]:p-[16px]">
+    <div className="flex h-full min-h-0 flex-1 flex-col gap-[20px] p-[24px] max-[900px]:h-auto max-[900px]:min-h-full max-[900px]:p-[16px]">
       <AppHeader
         title="微信草稿"
         description="读取微信会话上下文，由数字员工生成可编辑的回复预览"
@@ -338,7 +338,7 @@ export default function WechatDraftWorkbench({
       )}
 
       <div className="grid min-h-0 flex-1 grid-cols-[280px_minmax(0,1fr)_360px] items-stretch gap-[16px] max-[1200px]:grid-cols-[240px_minmax(0,1fr)_320px] max-[900px]:grid-cols-1">
-        <aside className={cn(PANEL_CLASS, 'min-h-[360px]')} aria-label="会话列表">
+        <aside className={cn(PANEL_CLASS, 'min-h-0 max-[900px]:min-h-[360px]')} aria-label="会话列表">
           <div className="flex shrink-0 items-center justify-between border-b border-[var(--border)] px-[16px] py-[14px]">
             <h2 className="text-[14px] font-medium text-[var(--foreground)]">会话</h2>
             <button type="button" aria-label="刷新会话" title="刷新会话" className="text-[var(--muted-foreground)] transition-opacity hover:opacity-60" onClick={() => void loadSessions()} disabled={sessionsLoading}>
@@ -385,7 +385,7 @@ export default function WechatDraftWorkbench({
           )}
         </aside>
 
-        <section className={cn(PANEL_CLASS, 'min-h-[480px]')} aria-label="只读消息流">
+        <section className={cn(PANEL_CLASS, 'min-h-0 max-[900px]:min-h-[480px]')} aria-label="只读消息流">
           <div className="flex min-h-[61px] shrink-0 items-center gap-[8px] border-b border-[var(--border)] px-[16px] py-[12px]">
             <MessageCircle className="size-[16px] shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
@@ -422,7 +422,7 @@ export default function WechatDraftWorkbench({
           )}
         </section>
 
-        <aside className={cn(PANEL_CLASS, 'min-h-[480px] overflow-y-auto')} aria-label="草稿生成面板">
+        <aside className={cn(PANEL_CLASS, 'min-h-0 overflow-y-auto max-[900px]:min-h-[480px]')} aria-label="草稿生成面板">
           <div className="shrink-0 border-b border-[var(--border)] px-[16px] py-[14px]">
             <h2 className="text-[14px] font-medium text-[var(--foreground)]">生成回复草稿</h2>
             <p className="mt-[4px] text-[11px] leading-[1.6] text-[var(--muted-foreground)]">基于最近 {MESSAGE_LIMIT} 条消息，结果可继续编辑。</p>
